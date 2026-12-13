@@ -175,6 +175,10 @@ a:hover{color:#8FCDF2}
 
 /* Tools */
 .tools{width:100%;border-collapse:collapse}
+.tools td.t-name a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
+.tools td.t-name a:hover{border-bottom-color:currentColor}
+.tools-more{margin-top:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.tools-note{color:var(--muted);font-size:14px}
 .tools th{padding:0 20px 12px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:.85rem;font-weight:600;font-stretch:80%;text-align:left}
 .tools td{padding:18px 20px 18px 0;border-bottom:1px solid var(--line-soft);color:var(--body);vertical-align:top}
 .tools td.t-name{color:var(--text);font-weight:650}
@@ -509,15 +513,41 @@ a:hover{color:#8FCDF2}
           </div>
         </article>
       </div>
-      <h3 class="subhead">More tools from my projects</h3>
+      <h3 class="subhead" id="tools-head">More tools from my projects</h3>
       <table class="tools">
-        <thead><tr><th scope="col">Tool</th><th scope="col">What it does</th><th scope="col">Scale</th></tr></thead>
-        <tbody>
+        <thead><tr><th scope="col">Tool</th><th scope="col">What it does</th><th scope="col">Area</th></tr></thead>
+        <tbody id="tools-body">
           <tr><td class="t-name">AI-assisted SEQ and BOQ review</td><td>Combines AI with rule-based checks to review sequences of operation and bills of quantities.</td><td class="t-scale">Multi-parcel reviews at KAFD</td></tr>
           <tr><td class="t-name">Alerton to Niagara graphics converter</td><td>Converts Alerton Compass .dvtx displays into Niagara .px graphics.</td><td class="t-scale">KAFD graphics migration</td></tr>
           <tr><td class="t-name">Point-naming compliance checker</td><td>Checks BACnet point names against the project's master naming convention.</td><td class="t-scale">15,339 records in one parcel</td></tr>
         </tbody>
       </table>
+      <p class="tools-more"><a class="btn btn-line" id="tools-hub" href="https://script.google.com/macros/s/AKfycby-eXTtRmtSANs6RhXNKge28mqydNLKMsjGfY71a9M1Enlt8Ok8imIAqnb-yZguAWbytw/exec" target="_blank" rel="noopener">See all my tools</a> <span class="tools-note" id="tools-note"></span></p>
+      <script>
+      /* Tools table syncs itself from the Mohamed Zakaria Tools hub (public team tools only). If the hub can't be reached, the rows above stay as they are. */
+      (function () {
+        var HUB = 'https://script.google.com/macros/s/AKfycby-eXTtRmtSANs6RhXNKge28mqydNLKMsjGfY71a9M1Enlt8Ok8imIAqnb-yZguAWbytw/exec';
+        var ORDER = ['BMS', 'DMS', 'Production', 'PMP', 'Games'];
+        function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+        window.mzTools = function (d) {
+          if (!d || !d.tools || !d.tools.length) return;
+          var list = d.tools.slice().sort(function (a, b) { return ORDER.indexOf(a.cat) - ORDER.indexOf(b.cat); });
+          var rows = list.map(function (t) {
+            var name = t.url ? '<a href="' + esc(t.url) + '" target="_blank" rel="noopener">' + esc(t.name) + '</a>' : esc(t.name);
+            return '<tr class="live"><td class="t-name">' + name + '</td><td>' + esc(t.desc) + '</td><td class="t-scale">' + esc(t.cat) + '</td></tr>';
+          }).join('');
+          var body = document.getElementById('tools-body');
+          body.insertAdjacentHTML('afterbegin', rows);
+          var n = body.querySelectorAll('tr').length;
+          document.getElementById('tools-head').textContent = 'More tools from my projects (' + n + ')';
+          document.getElementById('tools-note').textContent = 'Live list from my tools hub. Team tools need a sign-in.';
+        };
+        var s = document.createElement('script');
+        s.src = HUB + '?tools=1&cb=mzTools';
+        s.async = true;
+        document.body.appendChild(s);
+      })();
+      </script>
     </div>
   </section>
 
