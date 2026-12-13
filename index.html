@@ -536,7 +536,7 @@ a:hover{color:#8FCDF2}
     [].forEach.call(groups, function (gEl) { gEl.parentNode.removeChild(gEl); });
     [].forEach.call(box.querySelectorAll('[data-ask]'), function (a) { a.addEventListener('click', function () { var m = document.querySelector('#contact textarea, #contact [name=message]'); if (m && !m.value) m.value = 'Hi Mohamed, I’d like a walkthrough of the ' + a.getAttribute('data-ask') + '.'; }); });
     var n = d.tools.length + priv.length;
-    document.getElementById('toolsIntro').innerHTML = 'All ' + n + ' tools, live from my <a href="' + HUB + '" target="_blank" rel="noopener">tools hub</a>. Tap a tool to open it (team tools need a sign-in). Private tools: ask for a walkthrough.';
+    document.getElementById('toolsIntro').innerHTML = 'All ' + n + ' tools, live from my <a href="tools/" target="_blank" rel="noopener">tools hub</a>. Tap a tool to open it (team tools need a sign-in). Private tools: ask for a walkthrough.';
   };
   var s = document.createElement('script'); s.src = HUB + '?tools=1&cb=mzTools'; s.async = true; document.body.appendChild(s);
 })();
