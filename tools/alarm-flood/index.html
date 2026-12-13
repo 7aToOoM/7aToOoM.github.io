@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Alarm flood analyzer | Mohamed Zakaria Tools</title><meta name="viewport" content="width=device-width, initial-scale=1"><!-- GitHub copy of a Mohamed Zakaria Tools page; built by build.py --><script>window.MZ_API="https://script.google.com/macros/s/AKfycby-eXTtRmtSANs6RhXNKge28mqydNLKMsjGfY71a9M1Enlt8Ok8imIAqnb-yZguAWbytw/exec";window.MZ_HOME="../";</script><script src="../gas.js"></script><link rel="icon" href="../photo.jpg"><base target="_top">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--navy:#0b1f3a;--navy2:#132d52;--bg:#f3f5f9;--card:#fff;--tx:#14202f;--mu:#5d6b7d;--bd:#e1e6ee;--ac:#1d6fd6;--acbg:#e7f0fc;--gold:#f2a516;--ok:#13804b;--okbg:#e3f5ea;--warn:#a05a00;--warnbg:#fff2dc;--bad:#b42323;--badbg:#fde8e8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'DM Sans',system-ui,sans-serif;font-size:15px}
+a{color:var(--ac)}
+.topbar{background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px}
+.topbar a{color:#cfe0f7;text-decoration:none;font-size:14px;display:flex;align-items:center;gap:4px}
+.topbar h1{margin:0;font-size:18px;font-weight:500}
+.topbar .sp{flex:1}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 48px}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;margin-bottom:16px}
+.panel h2{margin:0 0 10px;font-size:16px;font-weight:500;display:flex;align-items:center;gap:8px}
+.panel h2 i{color:var(--ac);font-size:20px}
+.muted{color:var(--mu);font-size:13px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.row>label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mu)}
+input,select,textarea{font:inherit;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:#fff;color:var(--tx)}
+input[type=checkbox]{width:auto;padding:0}
+button,.btn{font:inherit;font-weight:500;padding:9px 16px;border-radius:9px;border:1px solid var(--ac);background:var(--ac);color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+button.ghost,.btn.ghost{background:#fff;color:var(--ac)}
+button:disabled{opacity:.5;cursor:default}
+.drop{border:2px dashed #b9c7da;border-radius:12px;padding:22px;text-align:center;color:var(--mu);cursor:pointer;background:#fafcff}
+.drop.over{border-color:var(--ac);background:var(--acbg)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.kpi .l{font-size:12px;color:var(--mu)}
+.kpi .v{font-size:24px;font-weight:700;margin-top:4px}
+.kpi.bad .v{color:var(--bad)}.kpi.warn .v{color:var(--warn)}.kpi.ok .v{color:var(--ok)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{background:#f7f9fc;font-weight:500;color:var(--mu);position:sticky;top:0}
+.tbl{max-height:460px;overflow:auto;border:1px solid var(--bd);border-radius:10px}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:6px;font-weight:500}
+.pill.bad{background:var(--badbg);color:var(--bad)}.pill.warn{background:var(--warnbg);color:var(--warn)}.pill.ok{background:var(--okbg);color:var(--ok)}.pill.info{background:var(--acbg);color:var(--ac)}
+.err{color:var(--bad);font-size:13px;margin-top:6px}
+.hide{display:none!important}
+pre.code{background:#0f1b2d;color:#d8e4f5;font-family:'JetBrains Mono',monospace;font-size:12.5px;padding:14px;border-radius:10px;overflow:auto;white-space:pre}
+.foot{text-align:center;font-size:12px;color:var(--mu);margin-top:28px}
+@media(max-width:600px){.topbar h1{font-size:16px}.wrap{padding:14px 10px 40px}}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head><body>
+<div class="topbar"><a href="../"><i class="ti ti-arrow-left"></i> All tools</a><span class="sp"></span><h1><i class="ti ti-bell-ringing"></i> Alarm flood analyzer</h1><span class="sp"></span></div>
+<div class="wrap">
+  <div class="panel">
+    <h2><i class="ti ti-upload"></i>1. Load the Niagara alarm export</h2>
+    <p class="muted">In Workbench, open the Alarm Database (or Console) view, select a date range and export to CSV. Several files can be loaded together. Everything runs in your browser; nothing is uploaded.</p>
+    <div class="drop" id="drop"><i class="ti ti-file-type-csv" style="font-size:30px"></i><br>Drop CSV files here or tap to choose<input type="file" id="file" accept=".csv,.txt" multiple class="hide"></div>
+    <div class="row" style="margin-top:10px"><button class="ghost" id="demo"><i class="ti ti-flask"></i> Try with sample data</button><span class="muted" id="loaded"></span></div>
+    <div class="err" id="err"></div>
+  </div>
+
+  <div class="panel hide" id="mapP">
+    <h2><i class="ti ti-arrows-exchange"></i>2. Check the columns</h2>
+    <p class="muted">I matched the columns automatically. Change any that look wrong.</p>
+    <div class="row" id="maps"></div>
+    <div class="row" style="margin-top:12px">
+      <label><span><input type="checkbox" id="onlyOff" checked> Count only transitions into alarm (Offnormal / Fault)</span></label>
+      <label>Flood limit (alarms per 10 min)<input type="number" id="floodN" value="10" min="1" style="width:110px"></label>
+      <label>Chattering (alarms within)<span><input type="number" id="chatN" value="3" min="2" style="width:60px"> in <input type="number" id="chatS" value="60" min="5" style="width:70px"> s</span></label>
+      <button id="run"><i class="ti ti-player-play"></i> Analyze</button>
+    </div>
+  </div>
+
+  <div id="out" class="hide">
+    <div class="kpis" id="kpis"></div>
+    <div class="panel"><h2><i class="ti ti-chart-bar"></i>Alarm rate</h2><div style="height:260px"><canvas id="chart"></canvas></div><p class="muted" id="rateNote"></p></div>
+    <div class="panel"><h2><i class="ti ti-list-numbers"></i>Top 20 sources (bad actors)</h2><div class="tbl"><table id="tTop"></table></div></div>
+    <div class="panel"><h2><i class="ti ti-wave-sine"></i>Chattering points</h2><div class="tbl"><table id="tChat"></table></div></div>
+    <div class="panel"><h2><i class="ti ti-flame"></i>Flood periods</h2><div class="tbl"><table id="tFlood"></table></div></div>
+    <div class="panel"><h2><i class="ti ti-clock-exclamation"></i>Standing alarms (not back to normal for 24 h+)</h2><div class="tbl"><table id="tStand"></table></div></div>
+    <div class="row"><button id="xls"><i class="ti ti-download"></i> Download Excel report</button></div>
+  </div>
+  <p class="foot">Mohamed Zakaria tools · Benchmarks per ISA-18.2 / EEMUA 191</p>
+</div>
+<script>
+var ROWS=[],HEAD=[],RES=null,chart=null;
+var FIELDS=[['ts','Timestamp',true,/^time ?stamp$|^timestamp|date|time/i],['src','Source',true,/^source$|source name|point|^source(?! state)/i],['state','Source state',false,/source state|^state$|transition/i],['normal','Normal time',false,/normal ?time|return/i],['cls','Alarm class',false,/alarm ?class|class/i],['msg','Message',false,/message|msg|alarm data|text/i]];
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var MON={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+function parseTs(s){
+  if(s==null)return NaN;s=String(s).trim();if(!s||/^null$/i.test(s))return NaN;
+  var m=s.match(/^(\d{1,2})-([A-Za-z]{3})-(\d{2,4})\s+(\d{1,2}):(\d{2})(?::(\d{2}))?(?:\.\d+)?\s*(AM|PM)?/i);
+  if(m){var y=+m[3];if(y<100)y+=2000;var h=+m[4];if(m[7]){var pm=/pm/i.test(m[7]);if(h==12)h=pm?12:0;else if(pm)h+=12;}return new Date(y,MON[m[2].toLowerCase()],+m[1],h,+m[5],+(m[6]||0)).getTime();}
+  m=s.match(/^(\d{1,2})[\/.](\d{1,2})[\/.](\d{4})\s+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?/i);
+  if(m){var h2=+m[4];if(m[7]){var p2=/pm/i.test(m[7]);if(h2==12)h2=p2?12:0;else if(p2)h2+=12;}return new Date(+m[3],+m[2]-1,+m[1],h2,+m[5],+(m[6]||0)).getTime();}
+  m=s.match(/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2}))?/);
+  if(m)return new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+(m[6]||0)).getTime();
+  var t=Date.parse(s.replace(/\s+[A-Z]{2,5}$/,''));return t;
+}
+function shortSrc(s){s=String(s||'');var p=s.split(/[\/|]/).filter(Boolean);return p.length>1?p[p.length-2]+' / '+p[p.length-1]:(p[0]||s)}
+function loadText(txt,name){
+  var r=Papa.parse(txt.replace(/^﻿/,''),{skipEmptyLines:true});
+  var d=r.data;if(!d.length)return;
+  var hi=0;for(var i=0;i<Math.min(10,d.length);i++){if(d[i].some(function(c){return /time ?stamp|source/i.test(c)})){hi=i;break}}
+  var h=d[hi].map(function(c){return String(c).trim()});
+  if(!HEAD.length)HEAD=h;
+  for(var j=hi+1;j<d.length;j++){var o={};h.forEach(function(k,x){o[k]=d[j][x]});ROWS.push(o)}
+}
+function showMap(){
+  $('mapP').classList.remove('hide');var html='';
+  FIELDS.forEach(function(f){
+    var g=HEAD.find(function(h){return f[3].test(h)&&!(f[0]=='src'&&/state|class/i.test(h))&&!(f[0]=='ts'&&/normal|ack/i.test(h))})||'';
+    html+='<label>'+f[1]+(f[2]?' *':'')+'<select id="m_'+f[0]+'"><option value="">(none)</option>'+HEAD.map(function(h){return '<option'+(h==g?' selected':'')+'>'+esc(h)+'</option>'}).join('')+'</select></label>';
+  });
+  $('maps').innerHTML=html;
+  $('loaded').textContent=ROWS.length.toLocaleString()+' rows loaded';
+  if(!$('m_state').value)$('onlyOff').checked=false;
+}
+function files(fl){
+  $('err').textContent='';var n=fl.length,done=0;if(!n)return;
+  Array.prototype.forEach.call(fl,function(f){var rd=new FileReader();rd.onload=function(){loadText(rd.result,f.name);if(++done==n){if(!ROWS.length){$('err').textContent='No rows found in that file.';return}showMap()}};rd.readAsText(f)});
+}
+$('drop').onclick=function(){$('file').click()};
+$('file').onchange=function(e){ROWS=[];HEAD=[];files(e.target.files)};
+['dragover','dragenter'].forEach(function(ev){$('drop').addEventListener(ev,function(e){e.preventDefault();$('drop').classList.add('over')})});
+['dragleave','drop'].forEach(function(ev){$('drop').addEventListener(ev,function(e){e.preventDefault();$('drop').classList.remove('over')})});
+$('drop').addEventListener('drop',function(e){ROWS=[];HEAD=[];files(e.dataTransfer.files)});
+$('demo').onclick=function(){
+  ROWS=[];HEAD=[];var lines=['Timestamp,Source State,Ack State,Source,Alarm Class,Normal Time,Alarm Data'];
+  var t0=new Date(2026,10,24,0,0,0).getTime(),pts=['P214/AHU-4.08-L3-01/SAT','P214/AHU-4.08-L3-01/FILTER_DPS','P214/FCU-L05-12/RM_TEMP','P214/CHWP-01/TRIP','P214/EF-B1-03/FAN_FAIL','P214/JF-B2-07/CO_HIGH','P214/DDC_214300/OFFLINE','P214/BTU-L02-04/COMM'];
+  function f(t){var d=new Date(t);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+':'+('0'+d.getSeconds()).slice(-2)}
+  var seed=7;function rnd(){seed=(seed*9301+49297)%233280;return seed/233280}
+  for(var t=t0;t<t0+7*864e5;t+=60e3*(5+rnd()*40)){var p=pts[Math.floor(rnd()*pts.length)];lines.push(f(t)+',Offnormal,Unacked,'+p+',Critical,'+f(t+300e3)+',High limit');lines.push(f(t+300e3)+',Normal,Unacked,'+p+',Critical,,Return to normal')}
+  for(var k=0;k<60;k++){var tc=t0+2*864e5+k*20e3;lines.push(f(tc)+',Offnormal,Unacked,P214/FCU-L05-12/RM_TEMP,Low,'+f(tc+8e3)+',High limit')}
+  for(var q=0;q<25;q++){var tf=t0+4*864e5+36e6+q*15e3;lines.push(f(tf)+',Fault,Unacked,P214/FLR-'+(q%9)+'/DDC_2143'+q+'/OFFLINE,Critical,'+f(tf+600e3)+',Device offline')}
+  lines.push(f(t0+3600e3)+',Offnormal,Unacked,P214/CHWP-02/VFD_FAULT,Critical,null,VFD fault');
+  loadText(lines.join('\n'),'sample.csv');showMap();
+};
+$('run').onclick=run;
+function run(){
+  $('err').textContent='';
+  var m={};FIELDS.forEach(function(f){m[f[0]]=$('m_'+f[0]).value});
+  if(!m.ts||!m.src){$('err').textContent='Pick the Timestamp and Source columns first.';return}
+  var onlyOff=$('onlyOff').checked&&m.state,floodN=+$('floodN').value||10,chatN=+$('chatN').value||3,chatS=+$('chatS').value||60;
+  var al=[],bad=0;
+  ROWS.forEach(function(r){var t=parseTs(r[m.ts]);if(isNaN(t)){bad++;return}
+    var st=m.state?String(r[m.state]||''):'';
+    if(onlyOff&&!/offnormal|fault|alarm|high|low/i.test(st))return;
+    al.push({t:t,src:String(r[m.src]||'(blank)'),st:st,cls:m.cls?r[m.cls]:'',nt:m.normal?r[m.normal]:undefined,msg:m.msg?r[m.msg]:''})});
+  if(!al.length){$('err').textContent='No alarm rows after filtering'+(bad?' ('+bad+' rows had a date I could not read)':'')+'.';return}
+  al.sort(function(a,b){return a.t-b.t});
+  var t0=al[0].t,t1=al[al.length-1].t,days=Math.max((t1-t0)/864e5,1/24),hours=days*24;
+  var by={};al.forEach(function(a){(by[a.src]=by[a.src]||[]).push(a)});
+  var srcs=Object.keys(by).map(function(s){return{src:s,n:by[s].length,list:by[s]}}).sort(function(a,b){return b.n-a.n});
+  var cum=0;srcs.forEach(function(s){cum+=s.n;s.pct=s.n/al.length*100;s.cum=cum/al.length*100});
+  var chat=[];srcs.forEach(function(s){var L=s.list,ev=0,j=0,maxIn=0;for(var i=0;i<L.length;i++){while(L[i].t-L[j].t>chatS*1000)j++;var c=i-j+1;if(c>maxIn)maxIn=c;if(c==chatN)ev++}if(maxIn>=chatN){s.chat=true;chat.push({src:s.src,n:s.n,ev:ev,max:maxIn})}});
+  var win={};al.forEach(function(a){var k=Math.floor(a.t/600e3);win[k]=(win[k]||0)+1});
+  var floods=[],fl=null;Object.keys(win).map(Number).sort(function(a,b){return a-b}).forEach(function(k){if(win[k]>floodN){if(fl&&fl.end==k){fl.end=k+1;fl.n+=win[k];fl.peak=Math.max(fl.peak,win[k])}else{fl={start:k,end:k+1,n:win[k],peak:win[k]};floods.push(fl)}}});
+  floods.forEach(function(f){var c={};al.forEach(function(a){if(a.t>=f.start*600e3&&a.t<f.end*600e3)c[a.src]=(c[a.src]||0)+1});f.top=Object.keys(c).sort(function(a,b){return c[b]-c[a]}).slice(0,3).map(function(s){return shortSrc(s)+' ('+c[s]+')'}).join(', ')});
+  var floodMin=floods.reduce(function(s,f){return s+(f.end-f.start)*10},0),floodAl=floods.reduce(function(s,f){return s+f.n},0);
+  var stand=[];if(m.normal){al.forEach(function(a){var nt=parseTs(a.nt);if(isNaN(nt)&&t1-a.t>864e5)stand.push(a)})}
+  var perDay=al.length/days,perHr=al.length/hours;
+  var rating=perDay<=150?['Acceptable','ok']:perDay<=300?['Manageable','warn']:['Overloaded','bad'];
+  RES={al:al,srcs:srcs,chat:chat,floods:floods,stand:stand,perDay:perDay,perHr:perHr,t0:t0,t1:t1,days:days,floodMin:floodMin,floodAl:floodAl,rating:rating,bad:bad};
+  var top10=srcs.slice(0,10).reduce(function(s,x){return s+x.n},0)/al.length*100;
+  $('kpis').innerHTML=[
+    ['Alarms analyzed',al.length.toLocaleString(),''],
+    ['Average per day',perDay.toFixed(0),rating[1]],
+    ['Operator load',rating[0],rating[1]],
+    ['Time in flood',(floodMin/(days*1440)*100).toFixed(1)+'%',floodMin?'bad':'ok'],
+    ['Chattering points',chat.length,chat.length?'warn':'ok'],
+    ['Top 10 share',top10.toFixed(0)+'%',top10>50?'warn':'ok'],
+    ['Standing 24 h+',m.normal?stand.length:'n/a',stand.length?'bad':'ok']
+  ].map(function(k){return '<div class="kpi '+k[2]+'"><div class="l">'+k[0]+'</div><div class="v">'+k[1]+'</div></div>'}).join('');
+  var byDay=days>3,bucket=byDay?864e5:3600e3,cnt={};
+  al.forEach(function(a){var d=new Date(a.t);var k=byDay?new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime():new Date(d.getFullYear(),d.getMonth(),d.getDate(),d.getHours()).getTime();cnt[k]=(cnt[k]||0)+1});
+  var keys=Object.keys(cnt).map(Number).sort(function(a,b){return a-b});
+  var lim=byDay?150:6;
+  if(chart)chart.destroy();
+  chart=new Chart($('chart'),{type:'bar',data:{labels:keys.map(function(k){var d=new Date(k);return byDay?d.toLocaleDateString('en-GB',{day:'2-digit',month:'short'}):d.toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit'})}),datasets:[{label:'Alarms per '+(byDay?'day':'hour'),data:keys.map(function(k){return cnt[k]}),backgroundColor:keys.map(function(k){return cnt[k]>lim*2?'#d64545':cnt[k]>lim?'#f2a516':'#1d6fd6'})}]},options:{maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true}}}});
+  $('rateNote').textContent='Blue: within the ISA-18.2 target ('+lim+' per '+(byDay?'day':'hour')+' per operator is "acceptable" at '+(byDay?'150/day':'6/hour')+'). Amber: above it. Red: more than double. Period: '+new Date(t0).toLocaleString('en-GB')+' to '+new Date(t1).toLocaleString('en-GB')+(bad?' · '+bad+' rows skipped (unreadable date)':'');
+  $('tTop').innerHTML='<tr><th>#</th><th>Source</th><th>Alarms</th><th>% of all</th><th>Cumulative</th><th>Suggested action</th></tr>'+srcs.slice(0,20).map(function(s,i){return '<tr><td>'+(i+1)+'</td><td title="'+esc(s.src)+'"><b>'+esc(shortSrc(s.src))+'</b><div class="muted">'+esc(s.src)+'</div></td><td>'+s.n+'</td><td>'+s.pct.toFixed(1)+'%</td><td>'+s.cum.toFixed(0)+'%</td><td>'+advice(s,by[s.src])+'</td></tr>'}).join('');
+  $('tChat').innerHTML=chat.length?'<tr><th>Source</th><th>Total alarms</th><th>Chatter bursts</th><th>Most in '+chatS+' s</th><th>Fix</th></tr>'+chat.sort(function(a,b){return b.ev-a.ev}).map(function(c){return '<tr><td><b>'+esc(shortSrc(c.src))+'</b><div class="muted">'+esc(c.src)+'</div></td><td>'+c.n+'</td><td>'+c.ev+'</td><td>'+c.max+'</td><td>Add an alarm delay (on-delay 30–60 s) and a deadband on the limit, or check the sensor/wiring.</td></tr>'}).join(''):'<tr><td>No chattering points found.</td></tr>';
+  $('tFlood').innerHTML=floods.length?'<tr><th>Start</th><th>Duration</th><th>Alarms</th><th>Peak / 10 min</th><th>Main sources</th></tr>'+floods.sort(function(a,b){return b.n-a.n}).slice(0,50).map(function(f){return '<tr><td>'+new Date(f.start*600e3).toLocaleString('en-GB')+'</td><td>'+(f.end-f.start)*10+' min</td><td>'+f.n+'</td><td>'+f.peak+'</td><td>'+esc(f.top)+'</td></tr>'}).join(''):'<tr><td>No floods (no 10-minute window above '+floodN+' alarms).</td></tr>';
+  $('tStand').innerHTML=!m.normal?'<tr><td>Pick the Normal time column to check standing alarms.</td></tr>':stand.length?'<tr><th>Since</th><th>Source</th><th>Message</th></tr>'+stand.slice(0,200).map(function(a){return '<tr><td>'+new Date(a.t).toLocaleString('en-GB')+'</td><td><b>'+esc(shortSrc(a.src))+'</b><div class="muted">'+esc(a.src)+'</div></td><td>'+esc(a.msg)+'</td></tr>'}).join(''):'<tr><td>No standing alarms.</td></tr>';
+  $('out').classList.remove('hide');$('out').scrollIntoView({behavior:'smooth'});
+}
+function advice(s,list){
+  if(s.chat)return '<span class="pill warn">Chattering</span> add on-delay and deadband';
+  if(/offline|comm|device/i.test(s.src+list[0].msg))return '<span class="pill bad">Comms</span> check network/power of this device';
+  if(s.pct>10)return '<span class="pill bad">Bad actor</span> review limit and suppress when equipment is off';
+  if(s.n/RES.days>24)return '<span class="pill warn">Frequent</span> review alarm limit';
+  return '<span class="pill info">Review</span>';
+}
+$('xls').onclick=function(){
+  if(!RES)return;var wb=XLSX.utils.book_new();
+  var sum=[['Alarm flood analysis','',''],['Period',new Date(RES.t0).toLocaleString('en-GB')+' to '+new Date(RES.t1).toLocaleString('en-GB')],['Alarms analyzed',RES.al.length],['Average per day',+RES.perDay.toFixed(1)],['Average per hour',+RES.perHr.toFixed(2)],['Operator load (ISA-18.2)',RES.rating[0]],['Flood periods',RES.floods.length],['Minutes in flood',RES.floodMin],['Chattering points',RES.chat.length],['Standing alarms',RES.stand.length]];
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(sum),'Summary');
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(RES.srcs.map(function(s,i){return{'#':i+1,Point:shortSrc(s.src),Source:s.src,Alarms:s.n,'% of all':+s.pct.toFixed(2),'Cumulative %':+s.cum.toFixed(1),Chattering:s.chat?'Yes':''}})),'Sources');
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(RES.chat.map(function(c){return{Point:shortSrc(c.src),Source:c.src,Alarms:c.n,'Chatter bursts':c.ev,'Max in window':c.max}})),'Chattering');
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(RES.floods.map(function(f){return{Start:new Date(f.start*600e3).toLocaleString('en-GB'),'Duration min':(f.end-f.start)*10,Alarms:f.n,'Peak per 10 min':f.peak,'Main sources':f.top}})),'Floods');
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(RES.stand.map(function(a){return{Since:new Date(a.t).toLocaleString('en-GB'),Point:shortSrc(a.src),Source:a.src,Message:a.msg}})),'Standing');
+  XLSX.writeFile(wb,'Alarm_Analysis_'+new Date().toISOString().slice(0,10)+'.xlsx');
+};
+</script>
+<script>window.MZ_TOOL='Alarm flood analyzer';</script>
+<script>window.MZ_TOOL="Alarm flood analyzer";</script><!-- Mohamed Zakaria tools: shared login screen (email code) and activity logger.
+     Set window.MZ_TOOL = 'Tool name' before including this. Events go to the hub's log (Google Sheet). -->
+<style>
+#mzlg{position:fixed;inset:0;z-index:99999;background:rgba(8,20,38,.92);display:flex;align-items:center;justify-content:center;padding:16px;font-family:'DM Sans',system-ui,sans-serif}
+#mzlg .bx{background:#fff;color:#14202f;border-radius:16px;max-width:380px;width:100%;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+#mzlg h2{margin:0 0 4px;font-size:20px}
+#mzlg p{margin:0 0 16px;color:#5d6b7d;font-size:13px;line-height:1.5}
+#mzlg label{display:block;font-size:12px;color:#5d6b7d;margin:10px 0 4px}
+#mzlg input{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid #d6dde8;border-radius:9px}
+#mzlg button{width:100%;margin-top:16px;font:inherit;font-weight:600;font-size:15px;padding:12px;border:none;border-radius:10px;background:#0b1f3a;color:#fff;cursor:pointer}
+#mzlg .er{color:#b42323;font-size:13px;min-height:18px;margin-top:8px}
+#mzlg .nt{font-size:11px;color:#7b8798;margin-top:12px;line-height:1.4}
+#mzme{position:fixed;right:10px;bottom:10px;z-index:9999;background:#0b1f3a;color:#fff;font:12px 'DM Sans',system-ui,sans-serif;padding:6px 10px;border-radius:20px;display:none;align-items:center;gap:8px;opacity:.9}
+#mzme a{color:#f2a516;cursor:pointer;text-decoration:none}
+</style>
+<div id="mzlg" style="display:none"><form class="bx" id="mzlf" autocomplete="on">
+  <h2>Welcome</h2>
+  <div id="mzs1">
+  <p>Mohamed Zakaria tools are for the project team. Tell us who you are and we'll email you a 6-digit code.</p>
+  <label for="mzn">Full name *</label><input id="mzn" name="name" autocomplete="name" required maxlength="80">
+  <label for="mzc">Company *</label><input id="mzc" name="organization" autocomplete="organization" required maxlength="80">
+  <label for="mze">Work email *</label><input id="mze" name="email" type="email" autocomplete="email" required maxlength="120">
+  </div>
+  <div id="mzs2" style="display:none">
+  <p>We sent a code to <b id="mzto"></b>. It expires in 10 minutes. Check your spam folder if you don't see it.</p>
+  <label for="mzk">6-digit code *</label><input id="mzk" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}">
+  <div style="font-size:12px;margin-top:8px"><a id="mzre" style="color:#1f5fae;cursor:pointer">Send a new code</a> · <a id="mzbk" style="color:#1f5fae;cursor:pointer">Change email</a></div>
+  </div>
+  <div class="er" id="mzer"></div>
+  <button type="submit" id="mzgo">Email me a code</button>
+  <div class="nt">Your name, company and what you do in the tools (pages opened, file names, buttons used) are logged for access control. File contents are never sent.</div>
+</form></div>
+<div id="mzme"><span id="mzwho"></span><a id="mzout">Log out</a></div>
+<script>
+(function(){
+  var LOG_URL = 'https://script.google.com/macros/s/AKfycby-eXTtRmtSANs6RhXNKge28mqydNLKMsjGfY71a9M1Enlt8Ok8imIAqnb-yZguAWbytw/exec';
+  var KEY = 'mz_user_v2', TOOL = window.MZ_TOOL || document.title || 'Tool', DAYS = 14;
+  var sid = Math.random().toString(36).slice(2, 10), t0 = Date.now(), act = Date.now(), user = null, last = {}, pend = null, busy = false;
+  function $(id){ return document.getElementById(id); }
+  function load(){ try { var u = JSON.parse(localStorage.getItem(KEY)); if (u && u.email && u.tok && Date.now() - u.ts < DAYS * 864e5) return u; } catch (e) {} return null; }
+  function save(u){ try { localStorage.setItem(KEY, JSON.stringify(u)); localStorage.removeItem('mz_user_v1'); } catch (e) {} }
+  function enc(u){ try { return btoa(unescape(encodeURIComponent(JSON.stringify({ n: u.name, c: u.company, e: u.email, t: u.tok })))); } catch (e) { return ''; } }
+  function dec(s){ try { var o = JSON.parse(decodeURIComponent(escape(atob(s)))); if (o.e && o.t) return { name: o.n, company: o.c, email: o.e, tok: o.t, ts: Date.now() }; } catch (e) {} return null; }
+  /* Calls the hub (JSONP), used for the email code */
+  function call(q, cb){
+    var name = 'mzcb' + Math.random().toString(36).slice(2, 9), sc = document.createElement('script'), done = false;
+    var tm = setTimeout(function(){ if (!done) { done = true; cb({ ok: false, msg: 'No answer from the server. Check your connection and try again.' }); } }, 25000);
+    window[name] = function(r){ if (done) return; done = true; clearTimeout(tm); try { delete window[name]; } catch (e) {} sc.remove(); cb(r || {}); };
+    sc.onerror = function(){ window[name]({ ok: false, msg: 'Could not reach the server. Try again.' }); };
+    sc.src = LOG_URL + '?' + q + '&cb=' + name + '&_=' + Date.now(); document.head.appendChild(sc);
+  }
+  function mins(){ return Math.max(0, Math.round((Math.min(Date.now(), act + 60000) - t0) / 60000)); }
+  function send(action, detail, beacon){
+    if (!user) return;
+    var ev = { tool: TOOL, action: action, detail: String(detail || '').slice(0, 500), name: user.name, company: user.company, email: user.email, tok: user.tok, sid: sid, ua: navigator.userAgent.slice(0, 160) };
+    var body = JSON.stringify(ev);
+    try {
+      if (beacon && navigator.sendBeacon) { navigator.sendBeacon(LOG_URL, new Blob([body], { type: 'text/plain' })); return; }
+      fetch(LOG_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: body, keepalive: true });
+    } catch (e) {}
+  }
+  window.mzLog = function(action, detail){ var k = action + '|' + detail, n = Date.now(); if (last[k] && n - last[k] < 2500) return; last[k] = n; send(action, detail); };
+  ['click', 'keydown', 'scroll', 'touchstart', 'change'].forEach(function(ev){ document.addEventListener(ev, function(){ act = Date.now(); }, { passive: true, capture: true }); });
+  function start(how){
+    $('mzlg').style.display = 'none';
+    $('mzwho').textContent = user.name + ' · ' + user.company;
+    $('mzme').style.display = 'flex';
+    if (how) send('login', how);
+    send('open', TOOL);
+    document.querySelectorAll('a[href*="script.google.com/macros/s/"]').forEach(function(a){
+      a.addEventListener('click', function(){ try { var u = new URL(a.href); u.searchParams.set('u', enc(user)); a.href = u.toString(); } catch (e) {} });
+    });
+  }
+  function step(n){ $('mzs1').style.display = n == 1 ? '' : 'none'; $('mzs2').style.display = n == 2 ? '' : 'none'; $('mzgo').textContent = n == 1 ? 'Email me a code' : 'Verify and continue'; $('mzer').textContent = ''; setTimeout(function(){ (n == 1 ? $('mzn') : $('mzk')).focus(); }, 50); }
+  function sendCode(){
+    if (busy) return; busy = true; $('mzer').textContent = 'Sending the code...';
+    call('otp=send&email=' + encodeURIComponent(pend.email) + '&name=' + encodeURIComponent(pend.name), function(r){
+      busy = false;
+      if (r.ok) { $('mzto').textContent = pend.email; step(2); } else $('mzer').textContent = r.msg || 'Could not send the code.';
+    });
+  }
+  $('mzlf').addEventListener('submit', function(e){
+    e.preventDefault(); if (busy) return;
+    if ($('mzs2').style.display == 'none') {
+      var n = $('mzn').value.trim(), c = $('mzc').value.trim(), m = $('mze').value.trim().toLowerCase();
+      if (!n || !c || !m) { $('mzer').textContent = 'Fill in your name, company and email.'; return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)) { $('mzer').textContent = 'Check your email address.'; $('mze').focus(); return; }
+      pend = { name: n, company: c, email: m }; sendCode(); return;
+    }
+    var k = $('mzk').value.replace(/\D/g, '');
+    if (k.length != 6) { $('mzer').textContent = 'Enter the 6 digits from the email.'; return; }
+    busy = true; $('mzer').textContent = 'Checking...';
+    call('otp=check&email=' + encodeURIComponent(pend.email) + '&code=' + k, function(r){
+      busy = false;
+      if (!r.ok) { $('mzer').textContent = r.msg || 'Wrong code.'; return; }
+      user = { name: pend.name, company: pend.company, email: pend.email, tok: r.tok, ts: Date.now() }; save(user); start('email code');
+    });
+  });
+  $('mzre').addEventListener('click', function(){ if (pend) sendCode(); });
+  $('mzbk').addEventListener('click', function(){ step(1); });
+  $('mzout').addEventListener('click', function(){ send('logout', mins() + ' min'); try { localStorage.removeItem(KEY); } catch (e) {} user = null; $('mzme').style.display = 'none'; ask(); });
+  function ask(){ $('mzlg').style.display = 'flex'; try { var o = JSON.parse(localStorage.getItem('mz_user_v1') || '{}'); if (o.name && !$('mzn').value) { $('mzn').value = o.name; $('mzc').value = o.company || ''; $('mze').value = o.email || ''; } } catch (e) {} step(1); }
+  user = load();
+  function viaUrl(cb){ try { google.script.url.getLocation(function(l){ cb(l && l.parameter && l.parameter.u); }); } catch (e) { cb(null); } }
+  if (user) start(''); else viaUrl(function(u){ var p = u && dec(u); if (p) { user = p; save(user); start('link from hub'); } else ask(); });
+  /* Generic activity: files chosen and buttons used (inside [data-mz-ignore] is skipped) */
+  document.addEventListener('change', function(e){
+    var t = e.target; if (!t || t.type !== 'file' || !t.files || !t.files.length) return;
+    window.mzLog('file', t.files.length + ' file(s): ' + [].map.call(t.files, function(f){ return f.name; }).join(', '));
+  }, true);
+  document.addEventListener('drop', function(e){
+    var f = e.dataTransfer && e.dataTransfer.files; if (!f || !f.length) return;
+    window.mzLog('file', f.length + ' file(s) dropped: ' + [].map.call(f, function(x){ return x.name; }).join(', '));
+  }, true);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('button, a.btn, a.go, [role=button]');
+    if (!b || b.closest('#mzlg, #mzme, [data-mz-ignore]')) return;
+    var txt = (b.innerText || b.getAttribute('aria-label') || b.value || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+    var card = b.closest('.card, article, .panel'), ttl = card && card.querySelector('b, h2, h3');
+    if (txt) window.mzLog('click', txt + (ttl ? ' → ' + ttl.innerText.replace(/\s+/g, ' ').trim().slice(0, 60) : ''));
+  }, true);
+  window.addEventListener('pagehide', function(){ if (user) send('close', mins() + ' min active', true); });
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Career game: Job Hunter to PM | Mohamed Zakaria Tools</title><meta name="viewport" content="width=device-width, initial-scale=1"><!-- GitHub copy of a Mohamed Zakaria Tools page; built by build.py --><script>window.MZ_API="https://script.google.com/macros/s/AKfycby-eXTtRmtSANs6RhXNKge28mqydNLKMsjGfY71a9M1Enlt8Ok8imIAqnb-yZguAWbytw/exec";window.MZ_HOME="../";</script><script src="../gas.js"></script><link rel="icon" href="../photo.jpg"><base target="_top">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--navy:#0b1f3a;--navy2:#132d52;--bg:#f3f5f9;--card:#fff;--tx:#14202f;--mu:#5d6b7d;--bd:#e1e6ee;--ac:#1d6fd6;--acbg:#e7f0fc;--gold:#f2a516;--ok:#13804b;--okbg:#e3f5ea;--warn:#a05a00;--warnbg:#fff2dc;--bad:#b42323;--badbg:#fde8e8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'DM Sans',system-ui,sans-serif;font-size:15px}
+a{color:var(--ac)}
+.topbar{background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px}
+.topbar a{color:#cfe0f7;text-decoration:none;font-size:14px;display:flex;align-items:center;gap:4px}
+.topbar h1{margin:0;font-size:18px;font-weight:500}
+.topbar .sp{flex:1}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 48px}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;margin-bottom:16px}
+.panel h2{margin:0 0 10px;font-size:16px;font-weight:500;display:flex;align-items:center;gap:8px}
+.panel h2 i{color:var(--ac);font-size:20px}
+.muted{color:var(--mu);font-size:13px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.row>label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mu)}
+input,select,textarea{font:inherit;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:#fff;color:var(--tx)}
+input[type=checkbox]{width:auto;padding:0}
+button,.btn{font:inherit;font-weight:500;padding:9px 16px;border-radius:9px;border:1px solid var(--ac);background:var(--ac);color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+button.ghost,.btn.ghost{background:#fff;color:var(--ac)}
+button:disabled{opacity:.5;cursor:default}
+.drop{border:2px dashed #b9c7da;border-radius:12px;padding:22px;text-align:center;color:var(--mu);cursor:pointer;background:#fafcff}
+.drop.over{border-color:var(--ac);background:var(--acbg)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.kpi .l{font-size:12px;color:var(--mu)}
+.kpi .v{font-size:24px;font-weight:700;margin-top:4px}
+.kpi.bad .v{color:var(--bad)}.kpi.warn .v{color:var(--warn)}.kpi.ok .v{color:var(--ok)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{background:#f7f9fc;font-weight:500;color:var(--mu);position:sticky;top:0}
+.tbl{max-height:460px;overflow:auto;border:1px solid var(--bd);border-radius:10px}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:6px;font-weight:500}
+.pill.bad{background:var(--badbg);color:var(--bad)}.pill.warn{background:var(--warnbg);color:var(--warn)}.pill.ok{background:var(--okbg);color:var(--ok)}.pill.info{background:var(--acbg);color:var(--ac)}
+.err{color:var(--bad);font-size:13px;margin-top:6px}
+.hide{display:none!important}
+pre.code{background:#0f1b2d;color:#d8e4f5;font-family:'JetBrains Mono',monospace;font-size:12.5px;padding:14px;border-radius:10px;overflow:auto;white-space:pre}
+.foot{text-align:center;font-size:12px;color:var(--mu);margin-top:28px}
+@media(max-width:600px){.topbar h1{font-size:16px}.wrap{padding:14px 10px 40px}}
+</style>
+
+<style>
+body{background:#0b1f3a}
+.gw{max-width:760px;margin:0 auto;padding:18px 14px 50px;color:#14202f}
+.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.st{background:#132d52;border-radius:12px;padding:8px 10px;color:#fff}
+.st .l{font-size:11.5px;color:#b8c9e2;display:flex;justify-content:space-between}
+.st .b{height:7px;background:rgba(255,255,255,.12);border-radius:4px;margin-top:5px;overflow:hidden}
+.st .b div{height:100%;border-radius:4px;transition:width .5s}
+.lv{display:flex;gap:4px;margin-bottom:12px}
+.lv div{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.15)}
+.lv div.d{background:#f2a516}.lv div.c{background:#fff}
+.card{background:#fff;border-radius:18px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.tag{display:inline-block;background:#e7f0fc;color:#1d6fd6;font-size:12px;font-weight:700;padding:3px 9px;border-radius:6px}
+.card h2{margin:10px 0 6px;font-size:21px}
+.card p{line-height:1.6;margin:0 0 10px}
+.ch{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.ch button{background:#f3f6fb;color:#14202f;border:1px solid #d9e1ec;text-align:left;padding:13px 14px;font-weight:400;font-size:15px;line-height:1.45;border-radius:12px}
+.ch button:hover{border-color:#1d6fd6;background:#e7f0fc}
+.fb{border-radius:12px;padding:12px 14px;margin-top:12px;line-height:1.55}
+.fb.g{background:#e3f5ea}.fb.o{background:#fff2dc}.fb.b{background:#fde8e8}
+.fb .ls{margin-top:8px;font-size:13.5px;color:#334;border-top:1px dashed rgba(0,0,0,.15);padding-top:8px}
+.dl{font-size:13px;margin-top:6px;display:flex;gap:10px;flex-wrap:wrap}
+.meet{background:#f7f9fc;border:1px solid #e1e6ee;border-radius:12px;padding:10px 12px;margin:8px 0}
+.meet .who{font-size:12px;font-weight:700;color:#5d6b7d}
+.meet .say{margin:2px 0 8px}
+.big{font-size:44px;text-align:center;margin:6px 0}
+.ctr{text-align:center}
+.lessons li{margin-bottom:6px;line-height:1.5}
+.top{display:flex;align-items:center;gap:10px;color:#fff;margin-bottom:12px}
+.top a{color:#cfe0f7;text-decoration:none;font-size:14px}
+.top b{flex:1;text-align:center;font-size:16px}
+textarea.share{width:100%;height:110px;font-size:13px}
+@media(max-width:520px){.hud{grid-template-columns:repeat(2,1fr)}.card{padding:16px}.card h2{font-size:18px}}
+</style>
+</head><body>
+<div class="gw">
+  <div class="top"><a href="../"><i class="ti ti-arrow-left"></i> Tools</a><b><i class="ti ti-tower"></i> From Job Hunter to PM</b><a href="#" id="rst" style="font-size:12px">Restart</a></div>
+  <div class="hud" id="hud"></div>
+  <div class="lv" id="lvb"></div>
+  <div class="card" id="card"></div>
+  <p class="foot" style="color:#8aa0bf">A career game by Eng. Mohamed Hatem Zakaria · Smart Buildings PM · Inspired by a real path from job hunting to managing a mega smart-buildings project.</p>
+</div>
+<script>
+var STATS=[['rep','Reputation','#f2a516','ti-star'],['skl','Skills','#3b9eff','ti-tool'],['nrg','Energy','#22c55e','ti-bolt'],['mny','Savings','#c084fc','ti-coin']];
+var LV=[
+{t:'Job Hunter',sal:'0 SAR',intro:'You just graduated in electrical engineering. No job, a thin CV and a lot of energy. Every engineer starts here.',sc:[
+ {t:'Your first CV',p:'You have 10 days to apply for jobs. Your CV is one page of courses and a graduation project.',c:[
+  ['Send the same CV to 200 companies in one night.',0,{rep:-2,nrg:-8},'You got 3 auto-replies and no calls. Mass applying feels busy but proves nothing.'],
+  ['Pick 15 companies in meters, BMS and MEP. Tailor each CV with one real project and numbers.',2,{rep:6,skl:3,nrg:-5},'Four companies call you back. Tailored, specific CVs beat volume.'],
+  ['Wait until you finish a few more online courses.',1,{skl:5,mny:-4},'You learn, but the market does not wait. Learn and apply in parallel.']],l:'A CV is a sales document for one reader. Show one real result, with a number, for the job they posted.'},
+ {t:'The technical interview',p:'A smart-meter manufacturer asks: "What is power factor and why does a utility care?" You half remember.',c:[
+  ['Guess something confident and move on.',0,{rep:-6},'The interviewer knows the answer. Confident and wrong is worse than honest.'],
+  ['Explain what you know: P = V × I × PF, low PF means more current for the same work, so bigger losses. Say what you are not sure about.',2,{rep:7,skl:3},'They like the honesty and the reasoning. You get a second interview.'],
+  ['Say "I will learn it on the job."',1,{rep:1},'Polite, but they wanted to see how you think.']],l:'In interviews, show your reasoning out loud. Say clearly what you know, what you think, and what you would check.'},
+ {t:'Two offers',p:'Offer A: big consultancy, good brand, you would mostly update drawings. Offer B: meter factory, lower pay, you would test and configure meters from day one.',c:[
+  ['Take A for the brand name.',1,{mny:6,skl:1},'Good salary, slow learning. Fine, but you will be a drawing updater for a while.'],
+  ['Take B: hands on equipment, tests, real customers.',2,{skl:8,mny:2,rep:3},'Hard work, but you touch real hardware every day. Your learning curve is steep.'],
+  ['Refuse both and wait for a "perfect" job.',0,{mny:-8,nrg:-6},'Months pass. The perfect job does not come.']],l:'Early in your career, pick the job where you learn fastest, not the one with the best logo.'},
+ {t:'First day',p:'Your manager gives you a manual, a 40-position test bench and says "Ask if you need anything." Then he disappears.',c:[
+  ['Sit and read the full manual for a week before touching anything.',1,{skl:4,rep:-1},'You know the theory, but the line is waiting.'],
+  ['Read the safety and set-up parts, shadow a technician on the bench, and keep a notebook of every step.',2,{skl:7,rep:4,nrg:-4},'In two weeks you run tests alone. Your notebook becomes the team reference.'],
+  ['Start pressing buttons to learn fast.',0,{rep:-6,skl:2},'You reset a calibrated meter by mistake. Lesson learned the expensive way.']],l:'Write everything down from day one. Your notes become your knowledge base, and later your tools.'}]},
+{t:'Junior Engineer',sal:'Junior salary',intro:'You are now a junior engineer in a smart prepaid-meter factory. STS meters for Africa: Burundi, Togo, Nigeria, Madagascar.',sc:[
+ {t:'Meters without firmware',p:'A batch of 3,000 meters for Burundi arrives without firmware. The client inspector comes in 4 days.',c:[
+  ['Report it, install the released firmware, run a global reset, then the mode and key change tokens, and log every step.',2,{rep:7,skl:6,nrg:-6},'The batch is ready in time and your step list is now the standard work instruction.'],
+  ['Flash any firmware version you find on the shared drive.',0,{rep:-10},'Wrong version. 600 meters must be redone.'],
+  ['Wait for the senior engineer to come back from leave.',1,{rep:-2,nrg:2},'Safe, but you lose two days and the plan slips.']],l:'Never guess a firmware or token. Use the released version, follow the sequence, write it down.'},
+ {t:'The MPL test fails',p:'In the MPL test, the relay does not reconnect after 5 minutes on 20 meters. Production wants to ship anyway.',c:[
+  ['Ship them. It is only 20 meters.',0,{rep:-12,mny:2},'The customer finds it on site. Your company pays for a full re-test of the order.'],
+  ['Hold the 20, retest the setting (MPL 18.4 kW, trip 1 min, reconnect 5 min), find the wrong parameter, fix and document.',2,{rep:8,skl:6,nrg:-5},'It was one parameter in the SM list. You catch it before 3,000 meters ship wrong.'],
+  ['Hold all 3,000 meters until a full investigation.',1,{rep:1,mny:-3},'Safe, but you stopped the whole line for a problem in 20 units.']],l:'Quality issues are cheapest at the factory. Contain the problem to the affected units, find the root cause, then release.'},
+ {t:'The production target',p:'The line makes about 236 meters an hour at best, but averages much less. Your manager asks why.',c:[
+  ['Blame the operators.',0,{rep:-6},'They stop telling you about problems.'],
+  ['Log the serial reached every hour, calculate takt time and OEE, and show where the line stops.',2,{skl:8,rep:6},'The data shows the calibration station is the bottleneck. A second shift there lifts output.'],
+  ['Ask for a new production line.',1,{mny:-2,rep:1},'Expensive, and nobody knows if it is the real problem.']],l:'Measure before you ask for money. Takt time and OEE turn "we are slow" into a decision.'},
+ {t:'A new opportunity',p:'A recruiter calls: a BMS integrator in the Gulf needs engineers who understand meters, BACnet and testing.',c:[
+  ['Ignore it. You are comfortable now.',1,{nrg:3},'Comfortable, but your skills start to plateau.'],
+  ['Say yes, but first learn the basics of BACnet and BMS controllers in the evenings for a month.',2,{skl:7,rep:4,nrg:-6},'You walk into the interview speaking their language. You get the job.'],
+  ['Quit today and figure it out later.',0,{mny:-10,nrg:-4},'Risky. You burn savings before the offer is signed.']],l:'Never quit before the offer is signed. Prepare for the next role while you still have the current one.'}]},
+{t:'BMS Engineer',sal:'Engineer salary',intro:'You move to building management systems. Controllers, BACnet, Alerton and Niagara, sequences of operation. The site is hot and the deadlines are hotter.',sc:[
+ {t:'The AHU that will not hold temperature',p:'An AHU supply air temperature swings ±3 °C every few minutes. The client is complaining.',c:[
+  ['Raise the deadband until the alarm stops.',0,{rep:-6,skl:1},'The alarm stops. The comfort problem stays.'],
+  ['Trend SAT, valve and setpoint, see the valve hunting, and retune the PID (lower gain, longer integral time).',2,{skl:8,rep:6,nrg:-4},'SAT is steady within 0.5 °C. The client stops calling.'],
+  ['Replace the valve actuator.',1,{mny:-3,rep:1},'Expensive and it did not fix it, because the problem was tuning.']],l:'Trend first, change second. Most "bad equipment" on BMS is bad tuning or bad sequence.'},
+ {t:'Thousands of points',p:'You must create 22,000 BACnet points from an Excel list into Niagara before integration starts.',c:[
+  ['Type them in Workbench by hand.',0,{nrg:-15,skl:2},'Three weeks of typing and many typos.'],
+  ['Build a converter from Excel to a .bog file, validate duplicates and naming, and import in one go.',2,{skl:10,rep:8,nrg:-6},'The import works in an afternoon. Your converter becomes a team tool.'],
+  ['Ask for two more technicians to type them.',1,{mny:-3,rep:1},'Faster, but costly, and errors multiply.']],l:'If a task repeats more than three times, automate it. Your tools will outlive the project.'},
+ {t:'Commissioning shortcut',p:'The contractor asks you to sign the T&C sheets for 40 FCUs you have not tested yet, "to save time".',c:[
+  ['Sign. Everyone does it.',0,{rep:-15},'Two FCUs fail at handover. Your signature is on the sheet.'],
+  ['Refuse, then offer a fast test plan: 10 FCUs a day with a phone checklist.',2,{rep:9,skl:3,nrg:-5},'The FCUs are tested in 4 days. The client trusts your signature from now on.'],
+  ['Sign only the ones that "look fine".',0,{rep:-8},'Looking fine is not a test result.']],l:'Your signature is your reputation. Never sign a test you did not witness.'},
+ {t:'The language gap',p:'The site team mixes Arabic, English and Hindi. Your instructions get lost.',c:[
+  ['Send long technical emails in English only.',1,{rep:1},'Some read them. Most do not.'],
+  ['Use short checklists with pictures, explain in both Arabic and English, and confirm on site.',2,{rep:7,skl:3},'Mistakes drop. Technicians start coming to you first.'],
+  ['Shout louder on site.',0,{rep:-6,nrg:-5},'Nobody learns anything from shouting.']],l:'Clear, short, visual instructions beat long emails. Confirm understanding on site.'}]},
+{t:'Senior Engineer',sal:'Senior salary',intro:'You join a mega smart-district project: a central BMS for 45+ buildings and more than a million points, across Honeywell, Alerton and Niagara.',sc:[
+ {t:'Three platforms, one system',p:'Each building contractor used a different BMS. The client wants one central view.',c:[
+  ['Ask every contractor to replace their system.',0,{rep:-8,mny:-5},'Impossible on cost and time. You lose credibility.'],
+  ['Integrate over BACnet into one Niagara supervisor, with one naming convention and one points list format.',2,{skl:9,rep:8,nrg:-6},'The standard makes 45 buildings look like one system.'],
+  ['Integrate each building its own way and fix naming later.',1,{nrg:-4,rep:-1},'It works, but "later" never comes. Searching points is painful.']],l:'At scale, standards are the product: naming convention, points list format, graphics template.'},
+ {t:'Not your scope',p:'In one parcel, a chilled-water pump does not run. It is a mechanical issue, not BMS. The client blames BMS.',c:[
+  ['Argue in the meeting that it is not your problem.',0,{rep:-5},'True, but now you look defensive.'],
+  ['Show the BMS command and the pump status trend, write a short non-BMS email with photos, and ask to be told when it is fixed.',2,{rep:8,skl:2},'Facts end the argument. The mechanical contractor fixes it in two days.'],
+  ['Fix it yourself to keep the client happy.',1,{rep:2,nrg:-8},'Client happy, but you are now responsible for mechanical work you do not own.']],l:'Separate BMS issues from non-BMS issues with evidence, not opinions. Track every non-BMS issue in writing.'},
+ {t:'A junior makes a mistake',p:'A junior engineer overwrote a parcel\'s station database. Two hours of work are lost.',c:[
+  ['Report him to management.',0,{rep:-4},'The team stops admitting mistakes.'],
+  ['Restore from backup, then set up automatic nightly backups and show him how to check.',2,{rep:6,skl:4,nrg:-3},'Nothing is lost next time, and he becomes your most careful engineer.'],
+  ['Fix it quietly and say nothing.',1,{nrg:-4},'Fixed, but the cause is still there.']],l:'Treat mistakes as system failures. Fix the system (backups, checks), not just the person.'},
+ {t:'Alarm flood',p:'The control room gets 3,000 alarms a day. Operators ignore them all.',c:[
+  ['Disable all alarms except fire.',0,{rep:-10},'A real chiller trip goes unnoticed.'],
+  ['Analyse the alarm log, find the top 10 bad actors and chattering points, add delays and deadbands, and set priorities.',2,{skl:8,rep:7,nrg:-5},'Alarms drop by 80 %. Operators trust the screen again.'],
+  ['Hire more operators.',1,{mny:-4},'More people ignoring the same noise.']],l:'Alarms must be actionable. Fix the top bad actors first; they cause most of the flood.'}]},
+{t:'Lead Engineer',sal:'Lead salary',intro:'You are now the ELV lead. Snags, handover, a team, and a client who wants to see progress every week.',sc:[
+ {t:'1,000 open snags',p:'Handover is in 8 weeks. There are 1,000 open snags spread over many Excel files.',c:[
+  ['Ask the team to work harder.',0,{nrg:-10,rep:-3},'Effort without a plan. The number barely moves.'],
+  ['Build one live snag dashboard by parcel and owner, then close the highest-impact snags first.',2,{rep:9,skl:6,nrg:-6},'The client sees the trend every week. Snags fall steadily and trust rises.'],
+  ['Hide the real number and report only closed snags.',0,{rep:-15},'The client finds out. Trust is gone.']],l:'Make the work visible. One live source of truth beats ten spreadsheets.'},
+ {t:'Team tools',p:'Your team spends hours making the same commissioning packs by hand.',c:[
+  ['Keep doing it manually. It works.',1,{nrg:-6},'It works, slowly.'],
+  ['Build a small tools hub: PX pack generator, test runner, calculators, with a login and usage log.',2,{skl:8,rep:8,nrg:-6},'Hours become minutes. Other teams ask to use your tools.'],
+  ['Buy expensive software without testing it.',0,{mny:-8},'Nobody uses it.']],l:'A lead multiplies the team. Small tools that remove repeat work are the best investment.'},
+ {t:'Burnout',p:'You work 14-hour days for a month. Your family barely sees you.',c:[
+  ['Keep going. Rest is for after handover.',0,{nrg:-18,rep:2},'You make mistakes from tiredness. Handover gets worse, not better.'],
+  ['Delegate parcels to two seniors, protect one day off a week, and plan your week on Sunday.',2,{nrg:15,rep:4},'The team grows, and you come back sharper.'],
+  ['Take a week off with no handover.',1,{nrg:12,rep:-4},'You rest, but the team is lost without a plan.']],l:'Your energy is a project resource. Delegate, plan, and protect rest, or the project pays for it.'},
+ {t:'The pay talk',p:'You are doing a lead job on a senior salary. Review time.',c:[
+  ['Say nothing and hope they notice.',0,{mny:-3,nrg:-3},'They do not notice.'],
+  ['Bring facts: scope you lead, money and time your tools saved, market rate. Ask for a written review clause.',2,{mny:10,rep:3},'You get a raise and a written review date.'],
+  ['Threaten to resign.',1,{mny:4,rep:-5},'You get something, but the relationship is damaged.']],l:'Negotiate with evidence of value, not emotion. Get the agreement in writing.'}]},
+{t:'Project Manager',sal:'PM salary',intro:'You are now the Smart Buildings PM. Your job is decisions, people and money. Most of it happens in meetings.',meet:true,sc:[
+ {t:'Weekly progress meeting',m:[['Client PM','We are two weeks behind. I want to know why, today.'],['Contractor','The site was not ready. It is not our fault.'],['Consultant','And the graphics are still not approved.']],p:'All eyes are on you.',c:[
+  ['Defend your team and blame the other contractors.',0,{rep:-8},'The meeting turns into a fight. Nothing is decided.'],
+  ['Show the schedule: critical path, the 3 causes of delay with owners, and a recovery plan with dates. Ask for one decision: graphics approval by Thursday.',2,{rep:10,skl:4},'The client approves the plan. The meeting ends with actions, owners and dates.'],
+  ['Promise to recover everything next week.',0,{rep:-6,nrg:-6},'You cannot deliver it. Next week is worse.']],l:'Come to every meeting with facts, a plan and one clear ask. End with actions, owners and dates.'},
+ {t:'Scope creep',m:[['Client FM','Can you also add the lighting system to the dashboard? It is small.']],p:'It is not in the contract. It is about 3 weeks of work.',c:[
+  ['Say yes to keep the client happy.',0,{nrg:-10,mny:-6},'"Small" becomes 6 weeks. Your margin is gone.'],
+  ['Say: "Yes, we can. I will send a change request with cost and time impact by Sunday."',2,{rep:6,mny:8},'The client approves a paid variation. Everyone knows the impact.'],
+  ['Say no, it is not in the contract.',1,{rep:-3},'Correct, but you lost a chance to add value and revenue.']],l:'Never say no to scope, and never say free yes. Say yes with a change request: cost, time, risk.'},
+ {t:'Budget overrun',m:[['Finance','The project is 12 % over budget on labour.']],p:'You check: overtime on graphics and rework on snags.',c:[
+  ['Cut all overtime immediately.',1,{mny:4,rep:-3},'Cost drops, but handover slips.'],
+  ['Find the root cause: rework from unclear graphics standard. Fix the standard, automate the checks, and re-forecast.',2,{mny:8,rep:6,skl:4},'Rework halves. The re-forecast shows you finish 4 % over instead of 12 %.'],
+  ['Hide it until the end of the project.',0,{rep:-15},'The surprise at the end costs you the client.']],l:'Report bad news early with a recovery plan. Fix the cause (rework), not just the symptom (overtime).'},
+ {t:'Handover day',m:[['Client Operations','Before we sign, show us the system works and train our team.']],p:'45+ buildings, more than a million points. This is the moment.',c:[
+  ['Send the O&M manuals and hope they read them.',0,{rep:-6},'Nobody reads 4,000 pages. Calls start the next day.'],
+  ['Run a live demo per system, hands-on training with checklists, a snag-free certificate per parcel, and a 30-day support plan.',2,{rep:12,skl:3,nrg:-6},'The client signs. Operations call you "the one who made it work".'],
+  ['Ask the client to sign first and train later.',1,{rep:-2},'They sign, slowly, and only after training.']],l:'Handover is a project of its own: demo, train, certify, support. That is how a project is remembered.'}]}];
+var S,KEY='mz_career_v1';
+function $(id){return document.getElementById(id)}
+function init(){S={lv:0,sc:0,st:{rep:30,skl:20,nrg:80,mny:20},pts:0,lvPts:0,ans:null,log:[],phase:'intro',tries:0}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function clamp(v){return Math.max(0,Math.min(100,v))}
+function hud(){$('hud').innerHTML=STATS.map(function(s){var v=S.st[s[0]];return '<div class="st"><div class="l"><span><i class="ti '+s[3]+'"></i> '+s[1]+'</span><b>'+v+'</b></div><div class="b"><div style="width:'+v+'%;background:'+s[2]+'"></div></div></div>'}).join('');
+  $('lvb').innerHTML=LV.map(function(l,i){return '<div class="'+(i<S.lv?'d':i==S.lv?'c':'')+'" title="'+l.t+'"></div>'}).join('')}
+function draw(){hud();var L=LV[S.lv],c=$('card');
+  if(S.phase=='start'){c.innerHTML='<div class="big">🏗️</div><h2 class="ctr">From Job Hunter to Project Manager</h2><p>You play as <b>Eng. Mohamed Hatem Zakaria</b>. Six levels: job hunting, junior engineer in a smart-meter factory, BMS engineer, senior engineer on a mega smart-district project, ELV lead, and finally Project Manager.</p><p>Every situation is based on real engineering life. Your choices change your <b>Reputation, Skills, Energy and Savings</b>. Pass each level by making strong decisions. If your Energy hits zero, you burn out.</p><p class="muted">Takes about 10 minutes. Good for juniors and anyone who wants to think like a PM.</p><div class="ch"><button id="go"><b>Start my career</b></button></div>';$('go').onclick=function(){S.phase='intro';save();draw();if(window.mzLog)mzLog('click','game: start')};return}
+  if(S.phase=='intro'){c.innerHTML='<span class="tag">Level '+(S.lv+1)+' of '+LV.length+'</span><h2>'+L.t+'</h2><p>'+L.intro+'</p><p class="muted">'+L.sc.length+' situations. Pass mark: '+pass(L)+' of '+L.sc.length*2+' decision points.</p><div class="ch"><button id="go"><b>Begin</b></button></div>';$('go').onclick=function(){S.phase='q';S.sc=0;S.lvPts=0;S.ans=null;save();draw()};return}
+  if(S.phase=='q'){var q=L.sc[S.sc],h='<span class="tag">'+L.t+' · '+(S.sc+1)+'/'+L.sc.length+'</span><h2>'+q.t+'</h2>';
+    if(q.m)h+='<div class="meet">'+q.m.map(function(x){return '<div class="who"><i class="ti ti-user"></i> '+x[0]+'</div><div class="say">"'+x[1]+'"</div>'}).join('')+'</div>';
+    h+='<p>'+q.p+'</p>';
+    if(S.ans==null){var ord=q.ord||(q.ord=shuffle([0,1,2]));h+='<div class="ch">'+ord.map(function(i){return '<button data-a="'+i+'">'+q.c[i][0]+'</button>'}).join('')+'</div>';c.innerHTML=h;
+      c.querySelectorAll('[data-a]').forEach(function(b){b.onclick=function(){answer(+b.dataset.a)}});return}
+    var a=q.c[S.ans],cls=a[1]==2?'g':a[1]==1?'o':'b',lbl=a[1]==2?'Strong decision':a[1]==1?'It works, but...':'Bad call';
+    h+='<div class="fb '+cls+'"><b>'+lbl+'.</b> '+a[3]+'<div class="dl">'+Object.keys(a[2]).map(function(k){var v=a[2][k],s=STATS.filter(function(x){return x[0]==k})[0];return '<span>'+s[1]+' '+(v>0?'+':'')+v+'</span>'}).join('')+'</div><div class="ls"><b>Lesson:</b> '+q.l+'</div></div><div class="ch"><button id="nx"><b>'+(S.st.nrg<=0?'See what happened':S.sc<L.sc.length-1?'Next situation':'Finish level')+'</b></button></div>';
+    c.innerHTML=h;$('nx').onclick=next;return}
+  if(S.phase=='lvdone'){var ok=S.lvPts>=pass(L);c.innerHTML='<div class="big">'+(ok?'🎉':'🔁')+'</div><h2 class="ctr">'+(ok?'Level passed: '+L.t:'Not yet ready')+'</h2><p class="ctr">You scored <b>'+S.lvPts+'</b> of '+L.sc.length*2+'. '+(ok?(S.lv<LV.length-1?'Promotion! You are now: <b>'+LV[S.lv+1].t+'</b>.':''):'You need '+pass(L)+'. Read the lessons and try this level again.')+'</p><div class="ch"><button id="nx"><b>'+(ok?(S.lv<LV.length-1?'Go to '+LV[S.lv+1].t:'See my career'):'Retry '+L.t)+'</b></button></div>';
+    $('nx').onclick=function(){if(ok){S.lv++;if(S.lv>=LV.length){S.phase='end';S.lv=LV.length-1}else S.phase='intro'}else{S.tries++;S.phase='intro';S.st.nrg=clamp(S.st.nrg+20);LV[S.lv].sc.forEach(function(q){delete q.ord})}save();draw()};return}
+  if(S.phase=='burn'){c.innerHTML='<div class="big">🪫</div><h2 class="ctr">Burnout</h2><p>Your energy hit zero during <b>'+L.t+'</b>. In real life this is where engineers make expensive mistakes or quit. Good engineers manage their energy like a project resource.</p><div class="ch"><button id="nx"><b>Rest, then retry this level</b></button></div>';$('nx').onclick=function(){S.st.nrg=60;S.tries++;S.phase='intro';LV[S.lv].sc.forEach(function(q){delete q.ord});save();draw()};return}
+  if(S.phase=='end'){var tot=S.pts,max=LV.reduce(function(s,l){return s+l.sc.length*2},0),pc=Math.round(tot/max*100),ttl=pc>=90?'Visionary PM':pc>=75?'Trusted Project Manager':pc>=60?'Solid Project Manager':'Project Manager (still learning)';
+    var bad=S.log.filter(function(x){return x.q<2}).slice(0,6);
+    var share='I just played "From Job Hunter to PM", a career game by Eng. Mohamed Hatem Zakaria, Smart Buildings PM.\nMy result: '+ttl+', '+pc+'% decision score, Reputation '+S.st.rep+', Skills '+S.st.skl+'.\nWhich decision costs a project the most money: a bad technical call, or a bad meeting? #BMS #SmartBuildings #ProjectManagement';
+    c.innerHTML='<div class="big">🏆</div><h2 class="ctr">'+ttl+'</h2><p class="ctr">Decision score <b>'+pc+' %</b> · Reputation '+S.st.rep+' · Skills '+S.st.skl+' · Energy '+S.st.nrg+' · Savings '+S.st.mny+(S.tries?' · Retries '+S.tries:'')+'</p>'+
+     (bad.length?'<h3>Lessons to remember</h3><ul class="lessons">'+bad.map(function(x){return '<li><b>'+x.t+':</b> '+x.l+'</li>'}).join('')+'</ul>':'<p>Perfect career. Every decision was the strong one.</p>')+
+     '<h3>Share on LinkedIn</h3><textarea class="share" id="sh">'+share+'</textarea><div class="ch"><button id="cp"><i class="ti ti-copy"></i> Copy text</button><button id="ag"><i class="ti ti-refresh"></i> Play again</button></div>';
+    $('cp').onclick=function(){$('sh').select();try{navigator.clipboard.writeText($('sh').value)}catch(e){document.execCommand('copy')}this.innerHTML='<i class="ti ti-check"></i> Copied'};
+    $('ag').onclick=function(){init();S.phase='start';save();draw()};
+    if(!S.logged&&window.mzLog){mzLog('click','game finished: '+ttl+' '+pc+'%');S.logged=1;save()}}}
+function pass(L){return Math.ceil(L.sc.length*2*0.625)}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function answer(i){var q=LV[S.lv].sc[S.sc],a=q.c[i];S.ans=i;Object.keys(a[2]).forEach(function(k){S.st[k]=clamp(S.st[k]+a[2][k])});S.st.nrg=clamp(S.st.nrg-2);S.lvPts+=a[1];S.pts+=a[1];S.log.push({t:q.t,q:a[1],l:q.l});save();draw();if(window.mzLog)mzLog('click','game: '+LV[S.lv].t+' / '+q.t+' = '+['bad','ok','strong'][a[1]])}
+function next(){var L=LV[S.lv];if(S.st.nrg<=0){S.pts-=S.lvPts;S.phase='burn';save();draw();return}S.ans=null;if(S.sc<L.sc.length-1)S.sc++;else{S.phase='lvdone';if(S.lvPts<pass(L))S.pts-=S.lvPts}save();draw();window.scrollTo(0,0)}
+$('rst').onclick=function(e){e.preventDefault();var t=this;if(t.dataset.arm){init();S.phase='start';save();draw();t.textContent='Restart';t.dataset.arm=''}else{t.dataset.arm=1;t.textContent='Tap again to restart';setTimeout(function(){t.textContent='Restart';t.dataset.arm=''},3000)}};
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||!S.st){init();S.phase='start'}draw();
+</script>
+<script>window.MZ_TOOL='Career game';</script>
+<script>window.MZ_TOOL="Career game: Job Hunter to PM";</script><!-- Mohamed Zakaria tools: shared login screen (email code) and activity logger.
+     Set window.MZ_TOOL = 'Tool name' before including this. Events go to the hub's log (Google Sheet). -->
+<style>
+#mzlg{position:fixed;inset:0;z-index:99999;background:rgba(8,20,38,.92);display:flex;align-items:center;justify-content:center;padding:16px;font-family:'DM Sans',system-ui,sans-serif}
+#mzlg .bx{background:#fff;color:#14202f;border-radius:16px;max-width:380px;width:100%;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+#mzlg h2{margin:0 0 4px;font-size:20px}
+#mzlg p{margin:0 0 16px;color:#5d6b7d;font-size:13px;line-height:1.5}
+#mzlg label{display:block;font-size:12px;color:#5d6b7d;margin:10px 0 4px}
+#mzlg input{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid #d6dde8;border-radius:9px}
+#mzlg button{width:100%;margin-top:16px;font:inherit;font-weight:600;font-size:15px;padding:12px;border:none;border-radius:10px;background:#0b1f3a;color:#fff;cursor:pointer}
+#mzlg .er{color:#b42323;font-size:13px;min-height:18px;margin-top:8px}
+#mzlg .nt{font-size:11px;color:#7b8798;margin-top:12px;line-height:1.4}
+#mzme{position:fixed;right:10px;bottom:10px;z-index:9999;background:#0b1f3a;color:#fff;font:12px 'DM Sans',system-ui,sans-serif;padding:6px 10px;border-radius:20px;display:none;align-items:center;gap:8px;opacity:.9}
+#mzme a{color:#f2a516;cursor:pointer;text-decoration:none}
+</style>
+<div id="mzlg" style="display:none"><form class="bx" id="mzlf" autocomplete="on">
+  <h2>Welcome</h2>
+  <div id="mzs1">
+  <p>Mohamed Zakaria tools are for the project team. Tell us who you are and we'll email you a 6-digit code.</p>
+  <label for="mzn">Full name *</label><input id="mzn" name="name" autocomplete="name" required maxlength="80">
+  <label for="mzc">Company *</label><input id="mzc" name="organization" autocomplete="organization" required maxlength="80">
+  <label for="mze">Work email *</label><input id="mze" name="email" type="email" autocomplete="email" required maxlength="120">
+  </div>
+  <div id="mzs2" style="display:none">
+  <p>We sent a code to <b id="mzto"></b>. It expires in 10 minutes. Check your spam folder if you don't see it.</p>
+  <label for="mzk">6-digit code *</label><input id="mzk" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}">
+  <div style="font-size:12px;margin-top:8px"><a id="mzre" style="color:#1f5fae;cursor:pointer">Send a new code</a> · <a id="mzbk" style="color:#1f5fae;cursor:pointer">Change email</a></div>
+  </div>
+  <div class="er" id="mzer"></div>
+  <button type="submit" id="mzgo">Email me a code</button>
+  <div class="nt">Your name, company and what you do in the tools (pages opened, file names, buttons used) are logged for access control. File contents are never sent.</div>
+</form></div>
+<div id="mzme"><span id="mzwho"></span><a id="mzout">Log out</a></div>
+<script>
+(function(){
+  var LOG_URL = 'https://script.google.com/macros/s/AKfycby-eXTtRmtSANs6RhXNKge28mqydNLKMsjGfY71a9M1Enlt8Ok8imIAqnb-yZguAWbytw/exec';
+  var KEY = 'mz_user_v2', TOOL = window.MZ_TOOL || document.title || 'Tool', DAYS = 14;
+  var sid = Math.random().toString(36).slice(2, 10), t0 = Date.now(), act = Date.now(), user = null, last = {}, pend = null, busy = false;
+  function $(id){ return document.getElementById(id); }
+  function load(){ try { var u = JSON.parse(localStorage.getItem(KEY)); if (u && u.email && u.tok && Date.now() - u.ts < DAYS * 864e5) return u; } catch (e) {} return null; }
+  function save(u){ try { localStorage.setItem(KEY, JSON.stringify(u)); localStorage.removeItem('mz_user_v1'); } catch (e) {} }
+  function enc(u){ try { return btoa(unescape(encodeURIComponent(JSON.stringify({ n: u.name, c: u.company, e: u.email, t: u.tok })))); } catch (e) { return ''; } }
+  function dec(s){ try { var o = JSON.parse(decodeURIComponent(escape(atob(s)))); if (o.e && o.t) return { name: o.n, company: o.c, email: o.e, tok: o.t, ts: Date.now() }; } catch (e) {} return null; }
+  /* Calls the hub (JSONP), used for the email code */
+  function call(q, cb){
+    var name = 'mzcb' + Math.random().toString(36).slice(2, 9), sc = document.createElement('script'), done = false;
+    var tm = setTimeout(function(){ if (!done) { done = true; cb({ ok: false, msg: 'No answer from the server. Check your connection and try again.' }); } }, 25000);
+    window[name] = function(r){ if (done) return; done = true; clearTimeout(tm); try { delete window[name]; } catch (e) {} sc.remove(); cb(r || {}); };
+    sc.onerror = function(){ window[name]({ ok: false, msg: 'Could not reach the server. Try again.' }); };
+    sc.src = LOG_URL + '?' + q + '&cb=' + name + '&_=' + Date.now(); document.head.appendChild(sc);
+  }
+  function mins(){ return Math.max(0, Math.round((Math.min(Date.now(), act + 60000) - t0) / 60000)); }
+  function send(action, detail, beacon){
+    if (!user) return;
+    var ev = { tool: TOOL, action: action, detail: String(detail || '').slice(0, 500), name: user.name, company: user.company, email: user.email, tok: user.tok, sid: sid, ua: navigator.userAgent.slice(0, 160) };
+    var body = JSON.stringify(ev);
+    try {
+      if (beacon && navigator.sendBeacon) { navigator.sendBeacon(LOG_URL, new Blob([body], { type: 'text/plain' })); return; }
+      fetch(LOG_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: body, keepalive: true });
+    } catch (e) {}
+  }
+  window.mzLog = function(action, detail){ var k = action + '|' + detail, n = Date.now(); if (last[k] && n - last[k] < 2500) return; last[k] = n; send(action, detail); };
+  ['click', 'keydown', 'scroll', 'touchstart', 'change'].forEach(function(ev){ document.addEventListener(ev, function(){ act = Date.now(); }, { passive: true, capture: true }); });
+  function start(how){
+    $('mzlg').style.display = 'none';
+    $('mzwho').textContent = user.name + ' · ' + user.company;
+    $('mzme').style.display = 'flex';
+    if (how) send('login', how);
+    send('open', TOOL);
+    document.querySelectorAll('a[href*="script.google.com/macros/s/"]').forEach(function(a){
+      a.addEventListener('click', function(){ try { var u = new URL(a.href); u.searchParams.set('u', enc(user)); a.href = u.toString(); } catch (e) {} });
+    });
+  }
+  function step(n){ $('mzs1').style.display = n == 1 ? '' : 'none'; $('mzs2').style.display = n == 2 ? '' : 'none'; $('mzgo').textContent = n == 1 ? 'Email me a code' : 'Verify and continue'; $('mzer').textContent = ''; setTimeout(function(){ (n == 1 ? $('mzn') : $('mzk')).focus(); }, 50); }
+  function sendCode(){
+    if (busy) return; busy = true; $('mzer').textContent = 'Sending the code...';
+    call('otp=send&email=' + encodeURIComponent(pend.email) + '&name=' + encodeURIComponent(pend.name), function(r){
+      busy = false;
+      if (r.ok) { $('mzto').textContent = pend.email; step(2); } else $('mzer').textContent = r.msg || 'Could not send the code.';
+    });
+  }
+  $('mzlf').addEventListener('submit', function(e){
+    e.preventDefault(); if (busy) return;
+    if ($('mzs2').style.display == 'none') {
+      var n = $('mzn').value.trim(), c = $('mzc').value.trim(), m = $('mze').value.trim().toLowerCase();
+      if (!n || !c || !m) { $('mzer').textContent = 'Fill in your name, company and email.'; return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)) { $('mzer').textContent = 'Check your email address.'; $('mze').focus(); return; }
+      pend = { name: n, company: c, email: m }; sendCode(); return;
+    }
+    var k = $('mzk').value.replace(/\D/g, '');
+    if (k.length != 6) { $('mzer').textContent = 'Enter the 6 digits from the email.'; return; }
+    busy = true; $('mzer').textContent = 'Checking...';
+    call('otp=check&email=' + encodeURIComponent(pend.email) + '&code=' + k, function(r){
+      busy = false;
+      if (!r.ok) { $('mzer').textContent = r.msg || 'Wrong code.'; return; }
+      user = { name: pend.name, company: pend.company, email: pend.email, tok: r.tok, ts: Date.now() }; save(user); start('email code');
+    });
+  });
+  $('mzre').addEventListener('click', function(){ if (pend) sendCode(); });
+  $('mzbk').addEventListener('click', function(){ step(1); });
+  $('mzout').addEventListener('click', function(){ send('logout', mins() + ' min'); try { localStorage.removeItem(KEY); } catch (e) {} user = null; $('mzme').style.display = 'none'; ask(); });
+  function ask(){ $('mzlg').style.display = 'flex'; try { var o = JSON.parse(localStorage.getItem('mz_user_v1') || '{}'); if (o.name && !$('mzn').value) { $('mzn').value = o.name; $('mzc').value = o.company || ''; $('mze').value = o.email || ''; } } catch (e) {} step(1); }
+  user = load();
+  function viaUrl(cb){ try { google.script.url.getLocation(function(l){ cb(l && l.parameter && l.parameter.u); }); } catch (e) { cb(null); } }
+  if (user) start(''); else viaUrl(function(u){ var p = u && dec(u); if (p) { user = p; save(user); start('link from hub'); } else ask(); });
+  /* Generic activity: files chosen and buttons used (inside [data-mz-ignore] is skipped) */
+  document.addEventListener('change', function(e){
+    var t = e.target; if (!t || t.type !== 'file' || !t.files || !t.files.length) return;
+    window.mzLog('file', t.files.length + ' file(s): ' + [].map.call(t.files, function(f){ return f.name; }).join(', '));
+  }, true);
+  document.addEventListener('drop', function(e){
+    var f = e.dataTransfer && e.dataTransfer.files; if (!f || !f.length) return;
+    window.mzLog('file', f.length + ' file(s) dropped: ' + [].map.call(f, function(x){ return x.name; }).join(', '));
+  }, true);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('button, a.btn, a.go, [role=button]');
+    if (!b || b.closest('#mzlg, #mzme, [data-mz-ignore]')) return;
+    var txt = (b.innerText || b.getAttribute('aria-label') || b.value || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+    var card = b.closest('.card, article, .panel'), ttl = card && card.querySelector('b, h2, h3');
+    if (txt) window.mzLog('click', txt + (ttl ? ' → ' + ttl.innerText.replace(/\s+/g, ' ').trim().slice(0, 60) : ''));
+  }, true);
+  window.addEventListener('pagehide', function(){ if (user) send('close', mins() + ' min active', true); });
+})();
+</script>
+
+</body></html>

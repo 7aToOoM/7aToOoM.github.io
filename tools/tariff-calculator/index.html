@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Tariff and credit calculator | Mohamed Zakaria Tools</title><meta name="viewport" content="width=device-width, initial-scale=1"><!-- GitHub copy of a Mohamed Zakaria Tools page; built by build.py --><script>window.MZ_API="https://script.google.com/macros/s/AKfycby-eXTtRmtSANs6RhXNKge28mqydNLKMsjGfY71a9M1Enlt8Ok8imIAqnb-yZguAWbytw/exec";window.MZ_HOME="../";</script><script src="../gas.js"></script><link rel="icon" href="../photo.jpg"><base target="_top">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--navy:#0b1f3a;--navy2:#132d52;--bg:#f3f5f9;--card:#fff;--tx:#14202f;--mu:#5d6b7d;--bd:#e1e6ee;--ac:#1d6fd6;--acbg:#e7f0fc;--gold:#f2a516;--ok:#13804b;--okbg:#e3f5ea;--warn:#a05a00;--warnbg:#fff2dc;--bad:#b42323;--badbg:#fde8e8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'DM Sans',system-ui,sans-serif;font-size:15px}
+a{color:var(--ac)}
+.topbar{background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px}
+.topbar a{color:#cfe0f7;text-decoration:none;font-size:14px;display:flex;align-items:center;gap:4px}
+.topbar h1{margin:0;font-size:18px;font-weight:500}
+.topbar .sp{flex:1}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 48px}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;margin-bottom:16px}
+.panel h2{margin:0 0 10px;font-size:16px;font-weight:500;display:flex;align-items:center;gap:8px}
+.panel h2 i{color:var(--ac);font-size:20px}
+.muted{color:var(--mu);font-size:13px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.row>label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mu)}
+input,select,textarea{font:inherit;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:#fff;color:var(--tx)}
+input[type=checkbox]{width:auto;padding:0}
+button,.btn{font:inherit;font-weight:500;padding:9px 16px;border-radius:9px;border:1px solid var(--ac);background:var(--ac);color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+button.ghost,.btn.ghost{background:#fff;color:var(--ac)}
+button:disabled{opacity:.5;cursor:default}
+.drop{border:2px dashed #b9c7da;border-radius:12px;padding:22px;text-align:center;color:var(--mu);cursor:pointer;background:#fafcff}
+.drop.over{border-color:var(--ac);background:var(--acbg)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.kpi .l{font-size:12px;color:var(--mu)}
+.kpi .v{font-size:24px;font-weight:700;margin-top:4px}
+.kpi.bad .v{color:var(--bad)}.kpi.warn .v{color:var(--warn)}.kpi.ok .v{color:var(--ok)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{background:#f7f9fc;font-weight:500;color:var(--mu);position:sticky;top:0}
+.tbl{max-height:460px;overflow:auto;border:1px solid var(--bd);border-radius:10px}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:6px;font-weight:500}
+.pill.bad{background:var(--badbg);color:var(--bad)}.pill.warn{background:var(--warnbg);color:var(--warn)}.pill.ok{background:var(--okbg);color:var(--ok)}.pill.info{background:var(--acbg);color:var(--ac)}
+.err{color:var(--bad);font-size:13px;margin-top:6px}
+.hide{display:none!important}
+pre.code{background:#0f1b2d;color:#d8e4f5;font-family:'JetBrains Mono',monospace;font-size:12.5px;padding:14px;border-radius:10px;overflow:auto;white-space:pre}
+.foot{text-align:center;font-size:12px;color:var(--mu);margin-top:28px}
+@media(max-width:600px){.topbar h1{font-size:16px}.wrap{padding:14px 10px 40px}}
+</style>
+
+<style>
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button{background:#fff;color:var(--tx);border:1px solid var(--bd)}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:800px){.grid2{grid-template-columns:1fr}}
+table input{width:90px;padding:5px 6px}
+.led{display:inline-block;width:14px;height:14px;border-radius:50%;background:#ccd5e0;vertical-align:middle;margin-right:6px}
+.led.solid{background:#d91c1c}.led.slow{background:#d91c1c;animation:fl 1.2s infinite}.led.fast{background:#d91c1c;animation:fl .35s infinite}.led.ok{background:#16a34a}
+@keyframes fl{50%{opacity:.15}}
+.bar{height:14px;border-radius:7px;background:#eef2f7;overflow:hidden;display:flex}
+.bar div{height:100%}
+</style>
+</head><body>
+<div class="topbar"><a href="../"><i class="ti ti-arrow-left"></i> All tools</a><span class="sp"></span><h1><i class="ti ti-calculator"></i> Tariff and credit calculator</h1><span class="sp"></span></div>
+<div class="wrap">
+  <div class="panel">
+    <h2><i class="ti ti-adjustments-dollar"></i>1. Tariff</h2>
+    <div class="tabs" id="tabs"><button data-m="flat">Flat</button><button data-m="step">Step (block)</button><button data-m="tou">Time of use (TOU)</button></div>
+    <div class="row"><label>Currency<input id="cur" value="EGP" style="width:80px"></label></div>
+    <div id="mFlat" style="margin-top:12px"><div class="row"><label>Price per kWh<input type="number" id="flatP" value="0.20" step="0.01" style="width:120px"></label><label>Fixed charge per month<input type="number" id="flatF" value="0" step="0.5" style="width:120px"></label></div></div>
+    <div id="mStep" class="hide" style="margin-top:12px">
+      <p class="muted">Each kWh is priced in the step it falls in. The offset price of the highest step reached is added once per month. Default values are the Egypt sample from the STS notes; edit any cell.</p>
+      <div class="tbl"><table id="tStep"></table></div>
+      <div class="row" style="margin-top:8px"><button class="ghost" id="addStep"><i class="ti ti-plus"></i> Add step</button></div>
+    </div>
+    <div id="mTou" class="hide" style="margin-top:12px">
+      <p class="muted">Rate bands across the day. Hours not covered fall in the last band. Saudi-style example: peak 12:00 to 17:00 in summer.</p>
+      <div class="tbl"><table id="tTou"></table></div>
+      <div class="row" style="margin-top:8px"><button class="ghost" id="addTou"><i class="ti ti-plus"></i> Add band</button></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="panel">
+      <h2><i class="ti ti-bolt"></i>2. Bill for a consumption</h2>
+      <div class="row"><label>kWh this month<input type="number" id="kwh" value="420" style="width:120px"></label></div>
+      <div id="billOut" style="margin-top:12px"></div>
+    </div>
+    <div class="panel">
+      <h2><i class="ti ti-ticket"></i>3. Token: money to kWh</h2>
+      <div class="row"><label>Amount paid<input type="number" id="pay" value="200" style="width:120px"></label><label>kWh already used this month<input type="number" id="used" value="0" style="width:120px"></label></div>
+      <div id="tokOut" style="margin-top:12px"></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2><i class="ti ti-alarm"></i>4. Credit levels and warnings</h2>
+    <div class="row">
+      <label>Remaining credit<input type="number" id="cr" value="35" style="width:110px"></label>
+      <label>Daily use (kWh/day)<input type="number" id="day" value="14" style="width:110px"></label>
+      <label>L1<input type="number" id="l1" value="30" style="width:80px"></label>
+      <label>L2<input type="number" id="l2" value="15" style="width:80px"></label>
+      <label>L3<input type="number" id="l3" value="5" style="width:80px"></label>
+    </div>
+    <p class="muted">Credit and levels are in the meter's credit unit: money for TOU and step meters, kWh for flat-kWh meters. Daily cost uses the average price of the tariff above.</p>
+    <div id="lvlOut" style="margin-top:10px"></div>
+  </div>
+
+  <div class="panel">
+    <h2><i class="ti ti-plug-x"></i>5. Load limit (MPL) and voltage protection</h2>
+    <div class="row">
+      <label>Voltage (V)<input type="number" id="v" value="230" style="width:90px"></label>
+      <label>Current (A)<input type="number" id="a" value="60" style="width:90px"></label>
+      <label>Power factor<input type="number" id="pf" value="1" step="0.05" style="width:90px"></label>
+      <label>MPL (kW)<input type="number" id="mpl" value="18.4" step="0.1" style="width:90px"></label>
+      <label>Low V limit<input type="number" id="lvl" value="100" style="width:90px"></label>
+      <label>High V limit<input type="number" id="hvl" value="265" style="width:90px"></label>
+    </div>
+    <div id="mplOut" style="margin-top:12px"></div>
+  </div>
+  <p class="foot">Mohamed Zakaria tools · Delays from the ME516 test notes: MPL trip 1 min, reconnect 5 min; voltage trip 60 s, reconnect 180 s.</p>
+</div>
+<script>
+var MODE='step',STEPS=[[50,0.38,1],[100,0.48,1],[200,0.65,26],[350,0.96,5],[650,1.18,4],[1000,1.18,149],[99999,1.45,285]],
+TOU=[['Peak','12:00','17:00',0.30],['Shoulder','08:00','12:00',0.20],['Off-peak','00:00','24:00',0.12]];
+function $(id){return document.getElementById(id)}
+function n(id){return parseFloat($(id).value)||0}
+function f(x,d){return (+x).toLocaleString('en-US',{minimumFractionDigits:d==null?2:d,maximumFractionDigits:d==null?2:d})}
+function C(){return $('cur').value||''}
+function drawStep(){var h='<tr><th>Step</th><th>Up to kWh</th><th>Price/kWh</th><th>Offset</th><th></th></tr>';STEPS.forEach(function(s,i){h+='<tr><td>T'+(i+1)+'</td><td><input data-i="'+i+'" data-k="0" value="'+s[0]+'"></td><td><input data-i="'+i+'" data-k="1" value="'+s[1]+'"></td><td><input data-i="'+i+'" data-k="2" value="'+s[2]+'"></td><td><button class="ghost" data-del="'+i+'" style="padding:4px 8px"><i class="ti ti-trash"></i></button></td></tr>'});$('tStep').innerHTML=h}
+function drawTou(){var h='<tr><th>Band</th><th>From</th><th>To</th><th>Price/kWh</th><th></th></tr>';TOU.forEach(function(s,i){h+='<tr><td><input data-t="'+i+'" data-k="0" value="'+s[0]+'" style="width:110px"></td><td><input type="time" data-t="'+i+'" data-k="1" value="'+s[1]+'"></td><td><input data-t="'+i+'" data-k="2" value="'+s[2]+'" style="width:80px"></td><td><input data-t="'+i+'" data-k="3" value="'+s[3]+'"></td><td><button class="ghost" data-dt="'+i+'" style="padding:4px 8px"><i class="ti ti-trash"></i></button></td></tr>'});$('tTou').innerHTML=h}
+function hr(s){var p=String(s).split(':');return (+p[0]||0)+(+p[1]||0)/60}
+function touShares(){var h=[];for(var t=0;t<24;t+=.25){var b=TOU.length-1;for(var i=0;i<TOU.length-1;i++){var a=hr(TOU[i][1]),z=hr(TOU[i][2]);if(a<=z?(t>=a&&t<z):(t>=a||t<z)){b=i;break}}h.push(b)}var sh=TOU.map(function(){return 0});h.forEach(function(b){sh[b]+=1/h.length});return sh}
+function bill(k){if(MODE=='flat')return{e:k*n('flatP'),fix:n('flatF'),lines:[['All kWh',k,n('flatP'),k*n('flatP')]]};
+  if(MODE=='tou'){var sh=touShares(),lines=TOU.map(function(t,i){return[t[0]+' ('+f(sh[i]*100,0)+' % of hours)',k*sh[i],+t[3],k*sh[i]*t[3]]});return{e:lines.reduce(function(s,l){return s+l[3]},0),fix:0,lines:lines}}
+  var prev=0,e=0,lines=[],off=0;for(var i=0;i<STEPS.length&&k>prev;i++){var top=+STEPS[i][0],q=Math.min(k,top)-prev;lines.push(['T'+(i+1)+' ('+f(prev,0)+' to '+f(top,0)+' kWh)',q,+STEPS[i][1],q*STEPS[i][1]]);e+=q*STEPS[i][1];off=+STEPS[i][2];prev=top}return{e:e,fix:off,lines:lines}}
+function kwhFor(money,used){var lo=used,hi=used+1e6;for(var j=0;j<60;j++){var m=(lo+hi)/2,c=bill(m),c0=bill(used);var d=(c.e+c.fix)-(c0.e+c0.fix);if(d>money)hi=m;else lo=m}return lo-used}
+function avgPrice(k){var b=bill(Math.max(k,1));return (b.e+b.fix)/Math.max(k,1)}
+function calc(){
+  var k=n('kwh'),b=bill(k),tot=b.e+b.fix;
+  $('billOut').innerHTML='<div class="tbl"><table><tr><th>Part</th><th>kWh</th><th>Price</th><th>Amount</th></tr>'+b.lines.map(function(l){return '<tr><td>'+l[0]+'</td><td>'+f(l[1],1)+'</td><td>'+f(l[2],3)+'</td><td>'+f(l[3])+'</td></tr>'}).join('')+(b.fix?'<tr><td colspan="3">'+(MODE=='step'?'Offset of highest step':'Fixed charge')+'</td><td>'+f(b.fix)+'</td></tr>':'')+'</table></div><div class="kpis" style="margin-top:12px"><div class="kpi"><div class="l">Total bill</div><div class="v">'+f(tot)+' '+C()+'</div></div><div class="kpi"><div class="l">Average price</div><div class="v">'+f(tot/Math.max(k,1),3)+'</div></div></div>';
+  var pay=n('pay'),used=n('used'),kw=pay>0?kwhFor(pay,used):0;
+  $('tokOut').innerHTML='<div class="kpis"><div class="kpi ok"><div class="l">kWh credit loaded</div><div class="v">'+f(kw,1)+'</div></div><div class="kpi"><div class="l">Days at '+f(n('day'),0)+' kWh/day</div><div class="v">'+f(kw/Math.max(n('day'),.01),1)+'</div></div></div><p class="muted">The same money buys fewer kWh later in the month on a step tariff, because the customer is already in a higher step.</p>';
+  var cr=n('cr'),L1=n('l1'),L2=n('l2'),L3=n('l3'),dc=n('day')*avgPrice(n('day')*30),st,led,bz;
+  if(cr<=0){st='Credit finished, relay open';led='fast';bz='On until a token is entered'}else if(cr<L3){st='Below L3';led='fast';bz='On (silence with code 812)'}else if(cr<L2){st='Between L2 and L3';led='slow';bz='On (silence with code 812)'}else if(cr<L1){st='Between L1 and L2';led='solid';bz='On (silence with code 812)'}else{st='Above L1, normal';led='ok';bz='Off'}
+  function d(x){return cr>x?f((cr-x)/Math.max(dc,1e-6),1)+' days':'now'}
+  var mx=Math.max(cr,L1)*1.1||1;
+  $('lvlOut').innerHTML='<div class="kpis"><div class="kpi"><div class="l">Meter state</div><div class="v" style="font-size:17px"><span class="led '+led+'"></span>'+st+'</div></div><div class="kpi"><div class="l">Buzzer</div><div class="v" style="font-size:15px">'+bz+'</div></div><div class="kpi"><div class="l">Cost per day</div><div class="v">'+f(dc)+'</div></div></div>'+
+   '<div class="bar"><div style="width:'+(L3/mx*100)+'%;background:#f8b4b4"></div><div style="width:'+((L2-L3)/mx*100)+'%;background:#fbd0a0"></div><div style="width:'+((L1-L2)/mx*100)+'%;background:#fde68a"></div><div style="flex:1;background:#bbf7d0"></div></div><div style="position:relative;height:16px"><div style="position:absolute;left:calc('+Math.min(cr/mx*100,100)+'% - 6px);top:0">▲</div></div>'+
+   '<table style="margin-top:6px"><tr><th>Event</th><th>When</th><th>Meter shows</th></tr><tr><td>Reaches L1</td><td>'+d(L1)+'</td><td><span class="led solid"></span>Solid red + buzzer</td></tr><tr><td>Reaches L2</td><td>'+d(L2)+'</td><td><span class="led slow"></span>Slow red flash + buzzer</td></tr><tr><td>Reaches L3</td><td>'+d(L3)+'</td><td><span class="led fast"></span>Fast red flash + buzzer</td></tr><tr><td>Credit zero</td><td>'+d(0)+'</td><td>Relay opens, supply off</td></tr></table>';
+  var P=n('v')*n('a')*n('pf')/1000,V=n('v'),h='';
+  h+='<div class="kpis"><div class="kpi '+(P>n('mpl')?'bad':'ok')+'"><div class="l">Load</div><div class="v">'+f(P,2)+' kW</div></div><div class="kpi"><div class="l">MPL</div><div class="v">'+f(n('mpl'),1)+' kW</div></div><div class="kpi '+(V<n('lvl')||V>n('hvl')?'bad':'ok')+'"><div class="l">Voltage</div><div class="v">'+f(V,0)+' V</div></div></div>';
+  if(P>n('mpl'))h+='<p><span class="pill bad">MPL exceeded by '+f(P-n('mpl'),2)+' kW</span> Relay opens after <b>1 minute</b>, recloses after <b>5 minutes</b>, and repeats while the load stays above the limit.</p>';
+  else h+='<p><span class="pill ok">Under MPL</span> Spare before trip: '+f(n('mpl')-P,2)+' kW (about '+f((n('mpl')-P)*1000/Math.max(V*n('pf'),1),1)+' A more).</p>';
+  if(V<n('lvl'))h+='<p><span class="pill bad">Under voltage</span> Relay opens after <b>60 s</b>; closes <b>180 s</b> after voltage is back to normal.</p>';
+  else if(V>n('hvl'))h+='<p><span class="pill bad">Over voltage</span> Relay opens after <b>60 s</b>; closes <b>180 s</b> after voltage is back to normal.</p>';
+  $('mplOut').innerHTML=h;
+}
+function setMode(m){MODE=m;[].forEach.call($('tabs').children,function(b){b.className=b.dataset.m==m?'on':''});$('mFlat').classList.toggle('hide',m!='flat');$('mStep').classList.toggle('hide',m!='step');$('mTou').classList.toggle('hide',m!='tou');calc()}
+$('tabs').onclick=function(e){var b=e.target.closest('button');if(b){setMode(b.dataset.m);if(window.mzLog)mzLog('click','calculate: '+b.dataset.m+' tariff')}};
+document.addEventListener('input',function(e){var t=e.target;if(t.dataset.i!=null){STEPS[+t.dataset.i][+t.dataset.k]=parseFloat(t.value)||0}if(t.dataset.t!=null){var k=+t.dataset.k;TOU[+t.dataset.t][k]=k==3?(parseFloat(t.value)||0):t.value}calc()});
+document.addEventListener('click',function(e){var b=e.target.closest('[data-del],[data-dt]');if(!b)return;if(b.dataset.del!=null&&STEPS.length>1){STEPS.splice(+b.dataset.del,1);drawStep()}if(b.dataset.dt!=null&&TOU.length>1){TOU.splice(+b.dataset.dt,1);drawTou()}calc()});
+$('addStep').onclick=function(){var l=STEPS[STEPS.length-1];STEPS.push([l[0]*2,l[1],0]);drawStep();calc()};
+$('addTou').onclick=function(){TOU.splice(TOU.length-1,0,['New band','17:00','20:00',0.2]);drawTou();calc()};
+drawStep();drawTou();setMode('step');
+</script>
+<script>window.MZ_TOOL='Tariff and credit calculator';</script>
+<script>window.MZ_TOOL="Tariff and credit calculator";</script><!-- Mohamed Zakaria tools: shared login screen (email code) and activity logger.
+     Set window.MZ_TOOL = 'Tool name' before including this. Events go to the hub's log (Google Sheet). -->
+<style>
+#mzlg{position:fixed;inset:0;z-index:99999;background:rgba(8,20,38,.92);display:flex;align-items:center;justify-content:center;padding:16px;font-family:'DM Sans',system-ui,sans-serif}
+#mzlg .bx{background:#fff;color:#14202f;border-radius:16px;max-width:380px;width:100%;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+#mzlg h2{margin:0 0 4px;font-size:20px}
+#mzlg p{margin:0 0 16px;color:#5d6b7d;font-size:13px;line-height:1.5}
+#mzlg label{display:block;font-size:12px;color:#5d6b7d;margin:10px 0 4px}
+#mzlg input{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid #d6dde8;border-radius:9px}
+#mzlg button{width:100%;margin-top:16px;font:inherit;font-weight:600;font-size:15px;padding:12px;border:none;border-radius:10px;background:#0b1f3a;color:#fff;cursor:pointer}
+#mzlg .er{color:#b42323;font-size:13px;min-height:18px;margin-top:8px}
+#mzlg .nt{font-size:11px;color:#7b8798;margin-top:12px;line-height:1.4}
+#mzme{position:fixed;right:10px;bottom:10px;z-index:9999;background:#0b1f3a;color:#fff;font:12px 'DM Sans',system-ui,sans-serif;padding:6px 10px;border-radius:20px;display:none;align-items:center;gap:8px;opacity:.9}
+#mzme a{color:#f2a516;cursor:pointer;text-decoration:none}
+</style>
+<div id="mzlg" style="display:none"><form class="bx" id="mzlf" autocomplete="on">
+  <h2>Welcome</h2>
+  <div id="mzs1">
+  <p>Mohamed Zakaria tools are for the project team. Tell us who you are and we'll email you a 6-digit code.</p>
+  <label for="mzn">Full name *</label><input id="mzn" name="name" autocomplete="name" required maxlength="80">
+  <label for="mzc">Company *</label><input id="mzc" name="organization" autocomplete="organization" required maxlength="80">
+  <label for="mze">Work email *</label><input id="mze" name="email" type="email" autocomplete="email" required maxlength="120">
+  </div>
+  <div id="mzs2" style="display:none">
+  <p>We sent a code to <b id="mzto"></b>. It expires in 10 minutes. Check your spam folder if you don't see it.</p>
+  <label for="mzk">6-digit code *</label><input id="mzk" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}">
+  <div style="font-size:12px;margin-top:8px"><a id="mzre" style="color:#1f5fae;cursor:pointer">Send a new code</a> · <a id="mzbk" style="color:#1f5fae;cursor:pointer">Change email</a></div>
+  </div>
+  <div class="er" id="mzer"></div>
+  <button type="submit" id="mzgo">Email me a code</button>
+  <div class="nt">Your name, company and what you do in the tools (pages opened, file names, buttons used) are logged for access control. File contents are never sent.</div>
+</form></div>
+<div id="mzme"><span id="mzwho"></span><a id="mzout">Log out</a></div>
+<script>
+(function(){
+  var LOG_URL = 'https://script.google.com/macros/s/AKfycby-eXTtRmtSANs6RhXNKge28mqydNLKMsjGfY71a9M1Enlt8Ok8imIAqnb-yZguAWbytw/exec';
+  var KEY = 'mz_user_v2', TOOL = window.MZ_TOOL || document.title || 'Tool', DAYS = 14;
+  var sid = Math.random().toString(36).slice(2, 10), t0 = Date.now(), act = Date.now(), user = null, last = {}, pend = null, busy = false;
+  function $(id){ return document.getElementById(id); }
+  function load(){ try { var u = JSON.parse(localStorage.getItem(KEY)); if (u && u.email && u.tok && Date.now() - u.ts < DAYS * 864e5) return u; } catch (e) {} return null; }
+  function save(u){ try { localStorage.setItem(KEY, JSON.stringify(u)); localStorage.removeItem('mz_user_v1'); } catch (e) {} }
+  function enc(u){ try { return btoa(unescape(encodeURIComponent(JSON.stringify({ n: u.name, c: u.company, e: u.email, t: u.tok })))); } catch (e) { return ''; } }
+  function dec(s){ try { var o = JSON.parse(decodeURIComponent(escape(atob(s)))); if (o.e && o.t) return { name: o.n, company: o.c, email: o.e, tok: o.t, ts: Date.now() }; } catch (e) {} return null; }
+  /* Calls the hub (JSONP), used for the email code */
+  function call(q, cb){
+    var name = 'mzcb' + Math.random().toString(36).slice(2, 9), sc = document.createElement('script'), done = false;
+    var tm = setTimeout(function(){ if (!done) { done = true; cb({ ok: false, msg: 'No answer from the server. Check your connection and try again.' }); } }, 25000);
+    window[name] = function(r){ if (done) return; done = true; clearTimeout(tm); try { delete window[name]; } catch (e) {} sc.remove(); cb(r || {}); };
+    sc.onerror = function(){ window[name]({ ok: false, msg: 'Could not reach the server. Try again.' }); };
+    sc.src = LOG_URL + '?' + q + '&cb=' + name + '&_=' + Date.now(); document.head.appendChild(sc);
+  }
+  function mins(){ return Math.max(0, Math.round((Math.min(Date.now(), act + 60000) - t0) / 60000)); }
+  function send(action, detail, beacon){
+    if (!user) return;
+    var ev = { tool: TOOL, action: action, detail: String(detail || '').slice(0, 500), name: user.name, company: user.company, email: user.email, tok: user.tok, sid: sid, ua: navigator.userAgent.slice(0, 160) };
+    var body = JSON.stringify(ev);
+    try {
+      if (beacon && navigator.sendBeacon) { navigator.sendBeacon(LOG_URL, new Blob([body], { type: 'text/plain' })); return; }
+      fetch(LOG_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: body, keepalive: true });
+    } catch (e) {}
+  }
+  window.mzLog = function(action, detail){ var k = action + '|' + detail, n = Date.now(); if (last[k] && n - last[k] < 2500) return; last[k] = n; send(action, detail); };
+  ['click', 'keydown', 'scroll', 'touchstart', 'change'].forEach(function(ev){ document.addEventListener(ev, function(){ act = Date.now(); }, { passive: true, capture: true }); });
+  function start(how){
+    $('mzlg').style.display = 'none';
+    $('mzwho').textContent = user.name + ' · ' + user.company;
+    $('mzme').style.display = 'flex';
+    if (how) send('login', how);
+    send('open', TOOL);
+    document.querySelectorAll('a[href*="script.google.com/macros/s/"]').forEach(function(a){
+      a.addEventListener('click', function(){ try { var u = new URL(a.href); u.searchParams.set('u', enc(user)); a.href = u.toString(); } catch (e) {} });
+    });
+  }
+  function step(n){ $('mzs1').style.display = n == 1 ? '' : 'none'; $('mzs2').style.display = n == 2 ? '' : 'none'; $('mzgo').textContent = n == 1 ? 'Email me a code' : 'Verify and continue'; $('mzer').textContent = ''; setTimeout(function(){ (n == 1 ? $('mzn') : $('mzk')).focus(); }, 50); }
+  function sendCode(){
+    if (busy) return; busy = true; $('mzer').textContent = 'Sending the code...';
+    call('otp=send&email=' + encodeURIComponent(pend.email) + '&name=' + encodeURIComponent(pend.name), function(r){
+      busy = false;
+      if (r.ok) { $('mzto').textContent = pend.email; step(2); } else $('mzer').textContent = r.msg || 'Could not send the code.';
+    });
+  }
+  $('mzlf').addEventListener('submit', function(e){
+    e.preventDefault(); if (busy) return;
+    if ($('mzs2').style.display == 'none') {
+      var n = $('mzn').value.trim(), c = $('mzc').value.trim(), m = $('mze').value.trim().toLowerCase();
+      if (!n || !c || !m) { $('mzer').textContent = 'Fill in your name, company and email.'; return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)) { $('mzer').textContent = 'Check your email address.'; $('mze').focus(); return; }
+      pend = { name: n, company: c, email: m }; sendCode(); return;
+    }
+    var k = $('mzk').value.replace(/\D/g, '');
+    if (k.length != 6) { $('mzer').textContent = 'Enter the 6 digits from the email.'; return; }
+    busy = true; $('mzer').textContent = 'Checking...';
+    call('otp=check&email=' + encodeURIComponent(pend.email) + '&code=' + k, function(r){
+      busy = false;
+      if (!r.ok) { $('mzer').textContent = r.msg || 'Wrong code.'; return; }
+      user = { name: pend.name, company: pend.company, email: pend.email, tok: r.tok, ts: Date.now() }; save(user); start('email code');
+    });
+  });
+  $('mzre').addEventListener('click', function(){ if (pend) sendCode(); });
+  $('mzbk').addEventListener('click', function(){ step(1); });
+  $('mzout').addEventListener('click', function(){ send('logout', mins() + ' min'); try { localStorage.removeItem(KEY); } catch (e) {} user = null; $('mzme').style.display = 'none'; ask(); });
+  function ask(){ $('mzlg').style.display = 'flex'; try { var o = JSON.parse(localStorage.getItem('mz_user_v1') || '{}'); if (o.name && !$('mzn').value) { $('mzn').value = o.name; $('mzc').value = o.company || ''; $('mze').value = o.email || ''; } } catch (e) {} step(1); }
+  user = load();
+  function viaUrl(cb){ try { google.script.url.getLocation(function(l){ cb(l && l.parameter && l.parameter.u); }); } catch (e) { cb(null); } }
+  if (user) start(''); else viaUrl(function(u){ var p = u && dec(u); if (p) { user = p; save(user); start('link from hub'); } else ask(); });
+  /* Generic activity: files chosen and buttons used (inside [data-mz-ignore] is skipped) */
+  document.addEventListener('change', function(e){
+    var t = e.target; if (!t || t.type !== 'file' || !t.files || !t.files.length) return;
+    window.mzLog('file', t.files.length + ' file(s): ' + [].map.call(t.files, function(f){ return f.name; }).join(', '));
+  }, true);
+  document.addEventListener('drop', function(e){
+    var f = e.dataTransfer && e.dataTransfer.files; if (!f || !f.length) return;
+    window.mzLog('file', f.length + ' file(s) dropped: ' + [].map.call(f, function(x){ return x.name; }).join(', '));
+  }, true);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('button, a.btn, a.go, [role=button]');
+    if (!b || b.closest('#mzlg, #mzme, [data-mz-ignore]')) return;
+    var txt = (b.innerText || b.getAttribute('aria-label') || b.value || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+    var card = b.closest('.card, article, .panel'), ttl = card && card.querySelector('b, h2, h3');
+    if (txt) window.mzLog('click', txt + (ttl ? ' → ' + ttl.innerText.replace(/\s+/g, ' ').trim().slice(0, 60) : ''));
+  }, true);
+  window.addEventListener('pagehide', function(){ if (user) send('close', mins() + ' min active', true); });
+})();
+</script>
+
+</body></html>

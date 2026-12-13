@@ -1,32 +1,357 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="en"><head><base target="_blank">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mohamed Zakaria Tools | Smart Buildings PM</title>
-<meta name="description" content="Tools for smart building projects by Mohamed Hatem Zakaria: BMS commissioning, design, operations, DMS metering, production (Lean Six Sigma), PMP and more.">
+<meta name="description" content="Tools for smart building projects by Mohamed Hatem Zakaria: BMS commissioning, design and operations, DMS metering, production (Lean Six Sigma), PMP and games.">
 <link rel="canonical" href="https://7atooom.github.io/tools/">
-<link rel="icon" href="../portrait.jpg">
+<link rel="icon" href="photo.jpg">
 <meta property="og:title" content="Mohamed Zakaria Tools">
 <meta property="og:description" content="Tools for smart building projects: BMS, DMS, production, PMP.">
 <meta property="og:url" content="https://7atooom.github.io/tools/">
-<meta property="og:image" content="https://7atooom.github.io/og-image.jpg">
+<meta property="og:image" content="https://7atooom.github.io/tools/hero.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-  html,body{margin:0;height:100%;background:#0f1a24}
-  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
-  .fb{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#cfd8e3;font:15px system-ui,sans-serif;text-align:center;padding:20px}
-  .fb a{color:#7fd6c2}
+:root{--navy:#0b1f3a;--navy2:#132d52;--bg:#f3f5f9;--card:#fff;--tx:#14202f;--mu:#5d6b7d;--bd:#e1e6ee;--ac:#1d6fd6;--acbg:#e7f0fc;--gold:#f2a516;--ok:#13804b;--okbg:#e3f5ea;--warn:#a05a00;--warnbg:#fff2dc;--bad:#b42323;--badbg:#fde8e8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'DM Sans',system-ui,sans-serif;font-size:15px}
+a{color:var(--ac)}
+.topbar{background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px}
+.topbar a{color:#cfe0f7;text-decoration:none;font-size:14px;display:flex;align-items:center;gap:4px}
+.topbar h1{margin:0;font-size:18px;font-weight:500}
+.topbar .sp{flex:1}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 48px}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;margin-bottom:16px}
+.panel h2{margin:0 0 10px;font-size:16px;font-weight:500;display:flex;align-items:center;gap:8px}
+.panel h2 i{color:var(--ac);font-size:20px}
+.muted{color:var(--mu);font-size:13px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.row>label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mu)}
+input,select,textarea{font:inherit;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:#fff;color:var(--tx)}
+input[type=checkbox]{width:auto;padding:0}
+button,.btn{font:inherit;font-weight:500;padding:9px 16px;border-radius:9px;border:1px solid var(--ac);background:var(--ac);color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+button.ghost,.btn.ghost{background:#fff;color:var(--ac)}
+button:disabled{opacity:.5;cursor:default}
+.drop{border:2px dashed #b9c7da;border-radius:12px;padding:22px;text-align:center;color:var(--mu);cursor:pointer;background:#fafcff}
+.drop.over{border-color:var(--ac);background:var(--acbg)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.kpi .l{font-size:12px;color:var(--mu)}
+.kpi .v{font-size:24px;font-weight:700;margin-top:4px}
+.kpi.bad .v{color:var(--bad)}.kpi.warn .v{color:var(--warn)}.kpi.ok .v{color:var(--ok)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{background:#f7f9fc;font-weight:500;color:var(--mu);position:sticky;top:0}
+.tbl{max-height:460px;overflow:auto;border:1px solid var(--bd);border-radius:10px}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:6px;font-weight:500}
+.pill.bad{background:var(--badbg);color:var(--bad)}.pill.warn{background:var(--warnbg);color:var(--warn)}.pill.ok{background:var(--okbg);color:var(--ok)}.pill.info{background:var(--acbg);color:var(--ac)}
+.err{color:var(--bad);font-size:13px;margin-top:6px}
+.hide{display:none!important}
+pre.code{background:#0f1b2d;color:#d8e4f5;font-family:'JetBrains Mono',monospace;font-size:12.5px;padding:14px;border-radius:10px;overflow:auto;white-space:pre}
+.foot{text-align:center;font-size:12px;color:var(--mu);margin-top:28px}
+@media(max-width:600px){.topbar h1{font-size:16px}.wrap{padding:14px 10px 40px}}
 </style>
-</head>
-<body>
-<!-- Live view of the Mohamed Zakaria Tools hub (Apps Script). Any change in the hub shows here automatically. -->
-<div class="fb">Loading my tools… If nothing appears, <a id="direct" href="#" target="_blank" rel="noopener">open the tools hub directly</a>.</div>
-<iframe id="hub" title="Mohamed Zakaria Tools" allow="clipboard-write; fullscreen"></iframe>
+
+<style>
+.hero{background:var(--navy);background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:32px 32px;color:#fff;padding:44px 18px 64px}
+.hin{max-width:1100px;margin:0 auto;display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.ph{width:132px;height:132px;border-radius:50%;border:4px solid var(--gold);object-fit:cover;background:var(--navy2);flex:none;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:700;color:var(--gold)}
+.pcol{display:flex;flex-direction:column;align-items:center;gap:12px;flex:none}
+.soc{display:flex;gap:10px}
+.soc a{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.3);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;text-decoration:none;transition:background .15s,transform .15s}
+.soc a:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
+.soc a.on{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.hero h1{margin:0;font-size:32px;font-weight:700;letter-spacing:-.3px}
+.hero .role{color:var(--gold);font-weight:500;margin-top:4px;font-size:16px}
+.hero .tl{color:#b8c9e2;margin-top:10px;max-width:560px;line-height:1.55}
+.stats{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:8px 14px}
+.stat b{display:block;font-size:20px}.stat span{font-size:12px;color:#b8c9e2}
+.own{display:inline-block;margin-top:12px;font-size:12px;background:var(--gold);color:var(--navy);padding:3px 10px;border-radius:6px;font-weight:700}
+.main{max-width:1100px;margin:-36px auto 0;padding:0 16px 48px;position:relative}
+.search{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:6px 6px 6px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 24px rgba(11,31,58,.08)}
+.search input{border:none;flex:1;font-size:15px;padding:10px 0;outline:none}
+.gh{display:flex;align-items:center;gap:10px;margin:28px 0 12px}.gh h2{margin:0;font-size:18px;font-weight:700}.gh .ln{flex:1;height:1px;background:var(--bd)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:18px;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(11,31,58,.10)}
+.ct{display:flex;align-items:flex-start;gap:12px;margin-bottom:10px}
+.ic{width:44px;height:44px;border-radius:12px;background:var(--acbg);color:var(--ac);display:flex;align-items:center;justify-content:center;font-size:24px;flex:none}
+.ct b{font-size:16px;font-weight:700;display:block;line-height:1.3}
+.bdg{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:5px;margin-top:5px;display:inline-block;margin-right:4px}
+.bdg.new{background:#fff2dc;color:#8a4b0b}.bdg.pv{background:#efe9fb;color:#5b3ba8}
+.d{margin:0 0 12px;font-size:14px;color:var(--mu);line-height:1.55;flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.tag{font-size:11px;background:#eef2f7;color:#3c4a5c;padding:3px 8px;border-radius:6px}
+.go{display:flex;align-items:center;justify-content:center;gap:6px;padding:11px;border-radius:10px;background:var(--navy);color:#fff;text-decoration:none;font-weight:500;font-size:14px}
+.go:hover{background:var(--navy2)}.go.off{background:#eef2f7;color:var(--mu);pointer-events:none}
+.hf{margin:0;flex:0 1 440px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.18);box-shadow:0 20px 50px rgba(0,0,0,.35);position:relative}
+.hf img{display:block;width:100%;height:auto}
+.hf figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 10px;font-size:12px;color:#e6eef9;background:linear-gradient(transparent,rgba(5,15,30,.85))}
+@media(max-width:900px){.hf{flex:1 1 100%}}
+.hf.mob{margin:28px 0 0}
+.empty{display:none;text-align:center;color:var(--mu);padding:30px}
+@media(max-width:600px){.hero{padding:30px 16px 56px}.hin{gap:16px}.ph{width:96px;height:96px;font-size:32px}.hero h1{font-size:24px}}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:20px}
+.tile{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:16px;text-align:left;cursor:pointer;font:inherit;color:var(--navy);display:flex;flex-direction:column;gap:4px;min-height:104px;transition:transform .15s,box-shadow .15s}
+.tile:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(11,31,58,.10)}
+.tile i{font-size:28px;color:var(--ac)}
+.tile b{font-size:17px;font-weight:700;margin-top:4px}
+.tile span{font-size:12.5px;color:var(--mu)}
+.tile.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.tile.on i{color:var(--gold)}.tile.on span{color:#b8c9e2}
+.pnl{display:none;margin-top:18px}.pnl.on{display:block}
+.ph2{display:flex;align-items:center;gap:10px;margin:6px 0 4px}.ph2 h2{margin:0;font-size:20px;font-weight:700}.ph2 .ln{flex:1;height:1px;background:var(--bd)}
+.sg{margin:16px 0 10px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+.hint{text-align:center;color:var(--mu);font-size:14px;margin:18px 0 0}
+@media(max-width:600px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{min-height:96px;padding:14px}}
+</style>
+
+</head><body>
+<section class="hero"><div class="hin">
+  <div class="pcol">
+  <img class="ph" src="photo.jpg" alt="Mohamed Hatem Zakaria">
+  <div class="soc">
+    <a href="https://7atooom.github.io" target="_blank" rel="noopener" class="on" title="My CV website" aria-label="My CV website"><i class="ti ti-world"></i></a>
+    <a href="https://www.linkedin.com/in/mohamed-hatem-zakaria" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><i class="ti ti-brand-linkedin"></i></a>
+    <a href="mailto:mh888511@gmail.com" title="Email me" aria-label="Email me"><i class="ti ti-mail"></i></a>
+  </div>
+  </div>
+  <div style="flex:1;min-width:240px">
+    <h1>Mohamed Hatem Zakaria</h1>
+    <div class="role">Smart Buildings PM</div>
+    <div class="tl">Tools for smart building projects: BMS, ELV, metering and training. Faster commissioning, cleaner design, and operations that cost less to run.</div>
+    <div class="stats"><div class="stat"><b>45+</b><span>buildings delivered</span></div><div class="stat"><b>1M+</b><span>points</span></div><div class="stat"><b id="ntools">0</b><span>tools</span></div></div>
+  </div>
+  <figure class="hf"><img src="hero.jpg" alt="Mohamed at the KAFD CBMS command centre"><figcaption><i class="ti ti-map-pin"></i> KAFD Centralized BMS command centre, Riyadh</figcaption></figure>
+</div></section>
+<div class="main">
+  <div class="search"><i class="ti ti-search" style="color:var(--mu);font-size:18px"></i><input id="q" placeholder="Search all tools" aria-label="Search all tools"></div>
+  <div class="tiles" id="tiles"></div>
+  <p class="hint" id="hint">Tap a category to see its tools.</p>
+  <div id="pnls"></div>
+  <div class="empty" id="empty">No tool matches that search.</div>
+  <p class="foot">Developed by Mohamed Hatem Zakaria · Smart Buildings PM · © 2026</p>
+</div>
 <script>
-  var HUB = 'https://script.google.com/macros/s/AKfycby-eXTtRmtSANs6RhXNKge28mqydNLKMsjGfY71a9M1Enlt8Ok8imIAqnb-yZguAWbytw/exec';
-  var src = HUB + (location.search || '');   // passes through e.g. ?page=lean
-  document.getElementById('hub').src = src;
-  document.getElementById('direct').href = src;
+(function () {
+  /* Tool list from the build; refreshed from the live tools hub when the page opens, so new or edited tools show here too. */
+  var BASE = [{"group": "Production", "name": "Line balancing", "icon": "ti-arrows-split-2", "tags": ["Takt", "Yamazumi", "Manpower"], "desc": "Enter each process with its work time and manpower; get takt time, the bottleneck, a Yamazumi chart, line efficiency and output, and try manpower what-ifs. Lines are saved for the team.", "isNew": true, "private": null, "gh": "line-balancing/"}, {"group": "Production", "name": "Lean Six Sigma toolkit", "icon": "ti-chart-dots-3", "tags": ["Six Sigma", "Lean", "Green Belt"], "desc": "Cp/Cpk, SPC control charts, DPMO and sigma level, Pareto, fishbone with 5 Whys, FMEA, DMAIC/A3 projects, 5S audits and a kaizen log. Saved for the team.", "isNew": true, "private": null, "gh": "lean-six-sigma/"}, {"group": "Commissioning", "name": "PX commissioning pack generator", "icon": "ti-file-spreadsheet", "tags": ["Niagara N4", "Commissioning"], "desc": "Upload a Niagara .px display and get Trend, Alarm and BACnet points sheets plus the T&C checklist.", "isNew": null, "private": null, "gh": "px-pack/"}, {"group": "Commissioning", "name": "PX point extractor", "icon": "ti-list-search", "tags": ["Niagara N4", "BACnet points"], "desc": "Read Niagara .px graphics and export their BACnet points in your project points-sheet format.", "isNew": null, "private": true, "gh": ""}, {"group": "Commissioning", "name": "XL to BOG converter", "icon": "ti-file-export", "tags": ["Niagara N4", "BACnet"], "desc": "Upload a project BACnet points Excel sheet and get a ready Niagara .bog file for the JACE, with duplicate-name and instance checks.", "isNew": true, "private": null, "gh": "bog-converter/"}, {"group": "Commissioning", "name": "Commissioning test runner", "icon": "ti-clipboard-check", "tags": ["T&C", "Phone"], "desc": "Step-by-step T&C on your phone: pass/fail each test, sign on screen, get a PDF report and a log in the results sheet.", "isNew": true, "private": null, "gh": "test-runner/"}, {"group": "Design and engineering", "name": "VSDX generator", "icon": "ti-schema", "tags": ["Alerton", "VisualLogic"], "desc": "Generate Alerton VisualLogic .vsdx programs from equipment type, VLCs and SOP option.", "isNew": null, "private": true, "gh": ""}, {"group": "Design and engineering", "name": "Quick point list & sequence", "icon": "ti-binary-tree", "tags": ["SOO", "VisualLogic"], "desc": "Quick start: pick equipment and features; get the BACnet point list, written sequence, control rules and alarms. For ready .vsdx VisualLogic files use the VSDX generator.", "isNew": true, "private": null, "gh": "point-list-sequence/"}, {"group": "Design and engineering", "name": "VLC / DDC I/O calculator", "icon": "ti-cpu", "tags": ["Design", "BOQ"], "desc": "Enter the equipment list; get controller selection with spare I/O, the BOQ and a full I/O schedule in Excel.", "isNew": true, "private": null, "gh": "io-calculator/"}, {"group": "Operations", "name": "KAFD CBMS Project Progress", "icon": "ti-chart-bar", "tags": ["Snags", "Handover"], "desc": "Live snag status per parcel: Honeywell, CHWS and Tanks, refreshed every 5 minutes.", "isNew": null, "private": null, "gh": "kafd-cbms-progress/"}, {"group": "Operations", "name": "Alarm flood analyzer", "icon": "ti-bell-ringing", "tags": ["Alarms", "ISA-18.2"], "desc": "Drop a Niagara alarm export; see floods, chattering points, standing alarms and the top bad actors.", "isNew": true, "private": null, "gh": "alarm-flood/"}, {"group": "Operations", "name": "Energy waste finder", "icon": "ti-bolt", "tags": ["Energy", "SAR"], "desc": "Drop Niagara history exports; find out-of-hours running, heating/cooling fights and saturated valves, with the cost in SAR.", "isNew": true, "private": null, "gh": "energy-waste/"}, {"group": "Training", "name": "PMP Exam Prep", "icon": "ti-certificate", "tags": ["PMP", "PMBOK"], "desc": "1,581 PMP practice questions in 10 mock exams, an exam-pace timer and custom sessions by domain and approach. Your answers, bookmarks and progress are saved to your own login.", "isNew": true, "private": null, "gh": "pmp-exam-prep/"}, {"group": "Training", "name": "Smart Buildings Training Lab", "icon": "ti-school", "tags": ["Electrical", "HVAC", "Training"], "desc": "Hands-on simulator: cable sizing, breakers, panels and motor overloads (SBC/IEC/BS/NEC), plus FCU and AHU control sequences in 2D/3D with fault-finding challenges, quizzes and a leaderboard.", "isNew": true, "private": null, "gh": "training-lab/"}, {"group": "Smart metering", "name": "STS meter knowledge base", "icon": "ti-books", "tags": ["STS", "Prepaid meters"], "desc": "Searchable field notes on STS prepaid meters: set-up, flat/TOU/step tariffs, accuracy, MPL, voltage, credit levels, tamper and production.", "isNew": true, "private": null, "gh": "sts-knowledge-base/"}, {"group": "Smart metering", "name": "Tariff and credit calculator", "icon": "ti-calculator", "tags": ["Tariff", "TOU", "Credit"], "desc": "Flat, step and TOU bills, token money-to-kWh, days until L1/L2/L3 credit warnings, and MPL / voltage trip check.", "isNew": true, "private": null, "gh": "tariff-calculator/"}, {"group": "Smart metering", "name": "Production and test tracker", "icon": "ti-building-factory-2", "tags": ["Production", "OEE", "Tests"], "desc": "Meter orders by country, hourly output with takt time and forecast, function tests pass/fail and shift OEE. Shared with the team.", "isNew": true, "private": null, "gh": "production-tracker/"}, {"group": "Operations", "name": "CBMS energy metering check", "icon": "ti-meter-cube", "tags": ["Energy meters", "TOU", "SAR"], "desc": "Drop energy-meter histories; catch registers going backwards, frozen or missing kWh/kW/PF points, low PF, and price kWh by peak/off-peak in SAR.", "isNew": true, "private": null, "gh": "energy-meter-check/"}, {"group": "Training", "name": "Career game: Job Hunter to PM", "icon": "ti-tower", "tags": ["Game", "PM", "Juniors"], "desc": "Play as Eng. Mohamed Hatem Zakaria: 6 levels from job hunting to Project Manager. Real site decisions, PM meetings, lessons and a LinkedIn share card.", "isNew": true, "private": null, "gh": "career-game/"}], SLUG = {"Line balancing": "line-balancing/", "Lean Six Sigma toolkit": "lean-six-sigma/", "Quick point list & sequence": "point-list-sequence/", "VLC / DDC I/O calculator": "io-calculator/", "Alarm flood analyzer": "alarm-flood/", "Energy waste finder": "energy-waste/", "STS meter knowledge base": "sts-knowledge-base/", "Tariff and credit calculator": "tariff-calculator/", "Production and test tracker": "production-tracker/", "CBMS energy metering check": "energy-meter-check/", "Career game: Job Hunter to PM": "career-game/", "Commissioning test runner": "test-runner/", "Smart Buildings Training Lab": "training-lab/", "PMP Exam Prep": "pmp-exam-prep/", "PX commissioning pack generator": "px-pack/", "XL to BOG converter": "bog-converter/", "KAFD CBMS Project Progress": "kafd-cbms-progress/"}, HUB = "https://script.google.com/macros/s/AKfycby-eXTtRmtSANs6RhXNKge28mqydNLKMsjGfY71a9M1Enlt8Ok8imIAqnb-yZguAWbytw/exec";
+  var CATS = [['AI','ti-robot'],['BMS','ti-building'],['DMS','ti-meter-cube'],['Production','ti-building-factory-2'],['PMP','ti-certificate'],['Games','ti-device-gamepad-2']];
+  var SUBS = ['', 'Commissioning', 'Design', 'Operations', 'Training', 'Projects (KAFD)'];
+  var MAP = {
+    'Zakaria AI Office': ['AI', ''], 'Smart Buildings Training Lab': ['BMS', 'Training'],
+    'STS meter knowledge base': ['DMS', ''], 'Tariff and credit calculator': ['DMS', ''],
+    'Production and test tracker': ['Production', ''], 'Line balancing': ['Production', ''], 'Lean Six Sigma toolkit': ['Production', ''],
+    'PMP Exam Prep': ['PMP', 'Training'], 'KAFD CBMS Project Progress': ['PMP', 'Projects (KAFD)'],
+    'Career game: Job Hunter to PM': ['Games', '']
+  };
+  function place(x) {
+    if (MAP[x.name]) return MAP[x.name];
+    for (var q = 0; q < CATS.length; q++) if (x.group == CATS[q][0]) return [x.group, x.sub || ''];
+    if (x.group == 'Smart metering') return ['DMS', ''];
+    if (x.group == 'Training') return ['PMP', 'Training'];
+    return ['BMS', x.group == 'Design and engineering' ? 'Design' : (x.group || '')];
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var cur = null;
+  function render(tools) {
+    var by = {};
+    tools.forEach(function (x) { var p = place(x); x.cat = p[0]; x.sub = p[1]; (by[x.cat] = by[x.cat] || []).push(x); });
+    document.getElementById('ntools').textContent = tools.length;
+    var th = '', ph = '';
+    CATS.forEach(function (C) {
+      var L = by[C[0]]; if (!L) return;
+      var unit = C[0] == 'Games' ? (L.length == 1 ? 'game' : 'games') : (L.length == 1 ? 'tool' : 'tools');
+      th += '<button class="tile" data-c="' + C[0] + '" aria-expanded="false"><i class="ti ' + C[1] + '"></i><b>' + C[0] + '</b><span>' + L.length + ' ' + unit + '</span></button>';
+      ph += '<div class="pnl grp" id="p-' + C[0] + '"><div class="ph2"><h2>' + C[0] + '</h2><div class="ln"></div></div>';
+      SUBS.forEach(function (S) {
+        var M = L.filter(function (x) { return x.sub == S; }); if (!M.length) return;
+        ph += '<div class="sub-g">' + (S ? '<div class="sg">' + S + '</div>' : '') + '<div class="grid">';
+        M.forEach(function (x) {
+          var url = x.private ? '' : (SLUG[x.name] || x.url || '');
+          ph += '<div class="card" data-s="' + esc((x.name + ' ' + x.desc + ' ' + (x.tags || []).join(' ') + ' ' + x.cat + ' ' + x.sub).toLowerCase()) + '">' +
+            '<div class="ct"><div class="ic"><i class="ti ' + esc(x.icon || 'ti-tool') + '"></i></div><div><b>' + esc(x.name) + '</b>' +
+            (x.isNew ? '<span class="bdg new">NEW</span>' : '') + (x.private ? '<span class="bdg pv"><i class="ti ti-lock"></i> PRIVATE</span>' : '') + '</div></div>' +
+            '<p class="d">' + esc(x.desc) + '</p><div class="tags">' + (x.tags || []).map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '</div>' +
+            (url ? '<a class="go" href="' + esc(url) + '" target="_blank" rel="noopener">Open tool <i class="ti ti-arrow-up-right"></i></a>'
+                 : x.private ? '<span class="go off"><i class="ti ti-lock"></i> Private tool, ask Mohamed for a demo</span>' : '<span class="go off">Link coming soon</span>') +
+            '</div>';
+        });
+        ph += '</div></div>';
+      });
+      ph += '</div>';
+    });
+    document.getElementById('tiles').innerHTML = th;
+    document.getElementById('pnls').innerHTML = ph;
+    document.querySelectorAll('.tile').forEach(function (t) { t.onclick = function () { open(cur === t.dataset.c ? null : t.dataset.c, true); }; });
+    if (cur && !document.getElementById('p-' + cur)) cur = null;
+    open(cur, false);
+    if (q.value) q.oninput();
+  }
+  var q = document.getElementById('q'), tiles = document.getElementById('tiles'), hint = document.getElementById('hint'), empty = document.getElementById('empty');
+  function open(c, scroll) {
+    cur = c;
+    document.querySelectorAll('.tile').forEach(function (t) { var on = t.dataset.c === c; t.classList.toggle('on', on); t.setAttribute('aria-expanded', on); });
+    document.querySelectorAll('.pnl').forEach(function (p) { p.classList.toggle('on', p.id === 'p-' + c); });
+    hint.style.display = c ? 'none' : '';
+    if (c && scroll) { var p = document.getElementById('p-' + c); if (p && p.scrollIntoView) setTimeout(function () { p.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30); }
+  }
+  q.oninput = function () {
+    var v = q.value.toLowerCase().trim(), any = false;
+    empty.style.display = 'none';
+    if (!v) { tiles.style.display = ''; document.querySelectorAll('.card,.sub-g').forEach(function (e) { e.style.display = ''; }); open(cur, false); return; }
+    tiles.style.display = 'none'; hint.style.display = 'none';
+    document.querySelectorAll('.pnl').forEach(function (p) {
+      var n = 0;
+      p.querySelectorAll('.sub-g').forEach(function (g) { var k = 0; g.querySelectorAll('.card').forEach(function (c) { var ok = c.dataset.s.indexOf(v) >= 0; c.style.display = ok ? '' : 'none'; if (ok) k++; }); g.style.display = k ? '' : 'none'; n += k; });
+      p.classList.toggle('on', n > 0); if (n) any = true;
+    });
+    empty.style.display = any ? 'none' : 'block';
+  };
+  render(BASE.slice());
+  /* Live refresh from the hub: public tools come from the hub, private cards stay from the build. */
+  window.mzHubTools = function (d) {
+    if (!d || !d.tools || !d.tools.length) return;
+    var old = {}; BASE.forEach(function (x) { old[x.name] = x; });
+    var live = d.tools.map(function (t) {
+      var o = old[t.name] || {};
+      return { name: t.name, desc: t.desc, tags: t.tags || [], icon: t.icon || o.icon, isNew: t.isNew != null ? t.isNew : o.isNew,
+        group: t.group || o.group || t.cat, url: t.url };
+    });
+    var names = {}; live.forEach(function (x) { names[x.name] = 1; });
+    BASE.forEach(function (x) { if (x.private && !names[x.name]) live.push(x); });
+    render(live);
+  };
+  var s = document.createElement('script'); s.src = HUB + '?tools=1&cb=mzHubTools'; s.async = true; document.body.appendChild(s);
+})();
 </script>
-</body>
-</html>
+<script>/* Phones: tools first, the big photo after them */
+(function(){var f=document.querySelector('.hf'),ft=document.querySelector('.main .foot');if(f&&ft&&window.matchMedia('(max-width:700px)').matches){f.classList.add('mob');ft.parentNode.insertBefore(f,ft);}})();</script>
+<script>window.MZ_TOOL="Hub";</script><!-- Mohamed Zakaria tools: shared login screen (email code) and activity logger.
+     Set window.MZ_TOOL = 'Tool name' before including this. Events go to the hub's log (Google Sheet). -->
+<style>
+#mzlg{position:fixed;inset:0;z-index:99999;background:rgba(8,20,38,.92);display:flex;align-items:center;justify-content:center;padding:16px;font-family:'DM Sans',system-ui,sans-serif}
+#mzlg .bx{background:#fff;color:#14202f;border-radius:16px;max-width:380px;width:100%;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+#mzlg h2{margin:0 0 4px;font-size:20px}
+#mzlg p{margin:0 0 16px;color:#5d6b7d;font-size:13px;line-height:1.5}
+#mzlg label{display:block;font-size:12px;color:#5d6b7d;margin:10px 0 4px}
+#mzlg input{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid #d6dde8;border-radius:9px}
+#mzlg button{width:100%;margin-top:16px;font:inherit;font-weight:600;font-size:15px;padding:12px;border:none;border-radius:10px;background:#0b1f3a;color:#fff;cursor:pointer}
+#mzlg .er{color:#b42323;font-size:13px;min-height:18px;margin-top:8px}
+#mzlg .nt{font-size:11px;color:#7b8798;margin-top:12px;line-height:1.4}
+#mzme{position:fixed;right:10px;bottom:10px;z-index:9999;background:#0b1f3a;color:#fff;font:12px 'DM Sans',system-ui,sans-serif;padding:6px 10px;border-radius:20px;display:none;align-items:center;gap:8px;opacity:.9}
+#mzme a{color:#f2a516;cursor:pointer;text-decoration:none}
+</style>
+<div id="mzlg" style="display:none"><form class="bx" id="mzlf" autocomplete="on">
+  <h2>Welcome</h2>
+  <div id="mzs1">
+  <p>Mohamed Zakaria tools are for the project team. Tell us who you are and we'll email you a 6-digit code.</p>
+  <label for="mzn">Full name *</label><input id="mzn" name="name" autocomplete="name" required maxlength="80">
+  <label for="mzc">Company *</label><input id="mzc" name="organization" autocomplete="organization" required maxlength="80">
+  <label for="mze">Work email *</label><input id="mze" name="email" type="email" autocomplete="email" required maxlength="120">
+  </div>
+  <div id="mzs2" style="display:none">
+  <p>We sent a code to <b id="mzto"></b>. It expires in 10 minutes. Check your spam folder if you don't see it.</p>
+  <label for="mzk">6-digit code *</label><input id="mzk" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}">
+  <div style="font-size:12px;margin-top:8px"><a id="mzre" style="color:#1f5fae;cursor:pointer">Send a new code</a> · <a id="mzbk" style="color:#1f5fae;cursor:pointer">Change email</a></div>
+  </div>
+  <div class="er" id="mzer"></div>
+  <button type="submit" id="mzgo">Email me a code</button>
+  <div class="nt">Your name, company and what you do in the tools (pages opened, file names, buttons used) are logged for access control. File contents are never sent.</div>
+</form></div>
+<div id="mzme"><span id="mzwho"></span><a id="mzout">Log out</a></div>
+<script>
+(function(){
+  var LOG_URL = 'https://script.google.com/macros/s/AKfycby-eXTtRmtSANs6RhXNKge28mqydNLKMsjGfY71a9M1Enlt8Ok8imIAqnb-yZguAWbytw/exec';
+  var KEY = 'mz_user_v2', TOOL = window.MZ_TOOL || document.title || 'Tool', DAYS = 14;
+  var sid = Math.random().toString(36).slice(2, 10), t0 = Date.now(), act = Date.now(), user = null, last = {}, pend = null, busy = false;
+  function $(id){ return document.getElementById(id); }
+  function load(){ try { var u = JSON.parse(localStorage.getItem(KEY)); if (u && u.email && u.tok && Date.now() - u.ts < DAYS * 864e5) return u; } catch (e) {} return null; }
+  function save(u){ try { localStorage.setItem(KEY, JSON.stringify(u)); localStorage.removeItem('mz_user_v1'); } catch (e) {} }
+  function enc(u){ try { return btoa(unescape(encodeURIComponent(JSON.stringify({ n: u.name, c: u.company, e: u.email, t: u.tok })))); } catch (e) { return ''; } }
+  function dec(s){ try { var o = JSON.parse(decodeURIComponent(escape(atob(s)))); if (o.e && o.t) return { name: o.n, company: o.c, email: o.e, tok: o.t, ts: Date.now() }; } catch (e) {} return null; }
+  /* Calls the hub (JSONP), used for the email code */
+  function call(q, cb){
+    var name = 'mzcb' + Math.random().toString(36).slice(2, 9), sc = document.createElement('script'), done = false;
+    var tm = setTimeout(function(){ if (!done) { done = true; cb({ ok: false, msg: 'No answer from the server. Check your connection and try again.' }); } }, 25000);
+    window[name] = function(r){ if (done) return; done = true; clearTimeout(tm); try { delete window[name]; } catch (e) {} sc.remove(); cb(r || {}); };
+    sc.onerror = function(){ window[name]({ ok: false, msg: 'Could not reach the server. Try again.' }); };
+    sc.src = LOG_URL + '?' + q + '&cb=' + name + '&_=' + Date.now(); document.head.appendChild(sc);
+  }
+  function mins(){ return Math.max(0, Math.round((Math.min(Date.now(), act + 60000) - t0) / 60000)); }
+  function send(action, detail, beacon){
+    if (!user) return;
+    var ev = { tool: TOOL, action: action, detail: String(detail || '').slice(0, 500), name: user.name, company: user.company, email: user.email, tok: user.tok, sid: sid, ua: navigator.userAgent.slice(0, 160) };
+    var body = JSON.stringify(ev);
+    try {
+      if (beacon && navigator.sendBeacon) { navigator.sendBeacon(LOG_URL, new Blob([body], { type: 'text/plain' })); return; }
+      fetch(LOG_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: body, keepalive: true });
+    } catch (e) {}
+  }
+  window.mzLog = function(action, detail){ var k = action + '|' + detail, n = Date.now(); if (last[k] && n - last[k] < 2500) return; last[k] = n; send(action, detail); };
+  ['click', 'keydown', 'scroll', 'touchstart', 'change'].forEach(function(ev){ document.addEventListener(ev, function(){ act = Date.now(); }, { passive: true, capture: true }); });
+  function start(how){
+    $('mzlg').style.display = 'none';
+    $('mzwho').textContent = user.name + ' · ' + user.company;
+    $('mzme').style.display = 'flex';
+    if (how) send('login', how);
+    send('open', TOOL);
+    document.querySelectorAll('a[href*="script.google.com/macros/s/"]').forEach(function(a){
+      a.addEventListener('click', function(){ try { var u = new URL(a.href); u.searchParams.set('u', enc(user)); a.href = u.toString(); } catch (e) {} });
+    });
+  }
+  function step(n){ $('mzs1').style.display = n == 1 ? '' : 'none'; $('mzs2').style.display = n == 2 ? '' : 'none'; $('mzgo').textContent = n == 1 ? 'Email me a code' : 'Verify and continue'; $('mzer').textContent = ''; setTimeout(function(){ (n == 1 ? $('mzn') : $('mzk')).focus(); }, 50); }
+  function sendCode(){
+    if (busy) return; busy = true; $('mzer').textContent = 'Sending the code...';
+    call('otp=send&email=' + encodeURIComponent(pend.email) + '&name=' + encodeURIComponent(pend.name), function(r){
+      busy = false;
+      if (r.ok) { $('mzto').textContent = pend.email; step(2); } else $('mzer').textContent = r.msg || 'Could not send the code.';
+    });
+  }
+  $('mzlf').addEventListener('submit', function(e){
+    e.preventDefault(); if (busy) return;
+    if ($('mzs2').style.display == 'none') {
+      var n = $('mzn').value.trim(), c = $('mzc').value.trim(), m = $('mze').value.trim().toLowerCase();
+      if (!n || !c || !m) { $('mzer').textContent = 'Fill in your name, company and email.'; return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)) { $('mzer').textContent = 'Check your email address.'; $('mze').focus(); return; }
+      pend = { name: n, company: c, email: m }; sendCode(); return;
+    }
+    var k = $('mzk').value.replace(/\D/g, '');
+    if (k.length != 6) { $('mzer').textContent = 'Enter the 6 digits from the email.'; return; }
+    busy = true; $('mzer').textContent = 'Checking...';
+    call('otp=check&email=' + encodeURIComponent(pend.email) + '&code=' + k, function(r){
+      busy = false;
+      if (!r.ok) { $('mzer').textContent = r.msg || 'Wrong code.'; return; }
+      user = { name: pend.name, company: pend.company, email: pend.email, tok: r.tok, ts: Date.now() }; save(user); start('email code');
+    });
+  });
+  $('mzre').addEventListener('click', function(){ if (pend) sendCode(); });
+  $('mzbk').addEventListener('click', function(){ step(1); });
+  $('mzout').addEventListener('click', function(){ send('logout', mins() + ' min'); try { localStorage.removeItem(KEY); } catch (e) {} user = null; $('mzme').style.display = 'none'; ask(); });
+  function ask(){ $('mzlg').style.display = 'flex'; try { var o = JSON.parse(localStorage.getItem('mz_user_v1') || '{}'); if (o.name && !$('mzn').value) { $('mzn').value = o.name; $('mzc').value = o.company || ''; $('mze').value = o.email || ''; } } catch (e) {} step(1); }
+  user = load();
+  function viaUrl(cb){ try { google.script.url.getLocation(function(l){ cb(l && l.parameter && l.parameter.u); }); } catch (e) { cb(null); } }
+  if (user) start(''); else viaUrl(function(u){ var p = u && dec(u); if (p) { user = p; save(user); start('link from hub'); } else ask(); });
+  /* Generic activity: files chosen and buttons used (inside [data-mz-ignore] is skipped) */
+  document.addEventListener('change', function(e){
+    var t = e.target; if (!t || t.type !== 'file' || !t.files || !t.files.length) return;
+    window.mzLog('file', t.files.length + ' file(s): ' + [].map.call(t.files, function(f){ return f.name; }).join(', '));
+  }, true);
+  document.addEventListener('drop', function(e){
+    var f = e.dataTransfer && e.dataTransfer.files; if (!f || !f.length) return;
+    window.mzLog('file', f.length + ' file(s) dropped: ' + [].map.call(f, function(x){ return x.name; }).join(', '));
+  }, true);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('button, a.btn, a.go, [role=button]');
+    if (!b || b.closest('#mzlg, #mzme, [data-mz-ignore]')) return;
+    var txt = (b.innerText || b.getAttribute('aria-label') || b.value || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+    var card = b.closest('.card, article, .panel'), ttl = card && card.querySelector('b, h2, h3');
+    if (txt) window.mzLog('click', txt + (ttl ? ' → ' + ttl.innerText.replace(/\s+/g, ' ').trim().slice(0, 60) : ''));
+  }, true);
+  window.addEventListener('pagehide', function(){ if (user) send('close', mins() + ' min active', true); });
+})();
+</script>
+
+</body></html>

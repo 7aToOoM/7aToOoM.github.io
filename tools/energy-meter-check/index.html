@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>CBMS energy metering check | Mohamed Zakaria Tools</title><meta name="viewport" content="width=device-width, initial-scale=1"><!-- GitHub copy of a Mohamed Zakaria Tools page; built by build.py --><script>window.MZ_API="https://script.google.com/macros/s/AKfycby-eXTtRmtSANs6RhXNKge28mqydNLKMsjGfY71a9M1Enlt8Ok8imIAqnb-yZguAWbytw/exec";window.MZ_HOME="../";</script><script src="../gas.js"></script><link rel="icon" href="../photo.jpg"><base target="_top">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--navy:#0b1f3a;--navy2:#132d52;--bg:#f3f5f9;--card:#fff;--tx:#14202f;--mu:#5d6b7d;--bd:#e1e6ee;--ac:#1d6fd6;--acbg:#e7f0fc;--gold:#f2a516;--ok:#13804b;--okbg:#e3f5ea;--warn:#a05a00;--warnbg:#fff2dc;--bad:#b42323;--badbg:#fde8e8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'DM Sans',system-ui,sans-serif;font-size:15px}
+a{color:var(--ac)}
+.topbar{background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px}
+.topbar a{color:#cfe0f7;text-decoration:none;font-size:14px;display:flex;align-items:center;gap:4px}
+.topbar h1{margin:0;font-size:18px;font-weight:500}
+.topbar .sp{flex:1}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 48px}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;margin-bottom:16px}
+.panel h2{margin:0 0 10px;font-size:16px;font-weight:500;display:flex;align-items:center;gap:8px}
+.panel h2 i{color:var(--ac);font-size:20px}
+.muted{color:var(--mu);font-size:13px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.row>label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mu)}
+input,select,textarea{font:inherit;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:#fff;color:var(--tx)}
+input[type=checkbox]{width:auto;padding:0}
+button,.btn{font:inherit;font-weight:500;padding:9px 16px;border-radius:9px;border:1px solid var(--ac);background:var(--ac);color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+button.ghost,.btn.ghost{background:#fff;color:var(--ac)}
+button:disabled{opacity:.5;cursor:default}
+.drop{border:2px dashed #b9c7da;border-radius:12px;padding:22px;text-align:center;color:var(--mu);cursor:pointer;background:#fafcff}
+.drop.over{border-color:var(--ac);background:var(--acbg)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.kpi .l{font-size:12px;color:var(--mu)}
+.kpi .v{font-size:24px;font-weight:700;margin-top:4px}
+.kpi.bad .v{color:var(--bad)}.kpi.warn .v{color:var(--warn)}.kpi.ok .v{color:var(--ok)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{background:#f7f9fc;font-weight:500;color:var(--mu);position:sticky;top:0}
+.tbl{max-height:460px;overflow:auto;border:1px solid var(--bd);border-radius:10px}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:6px;font-weight:500}
+.pill.bad{background:var(--badbg);color:var(--bad)}.pill.warn{background:var(--warnbg);color:var(--warn)}.pill.ok{background:var(--okbg);color:var(--ok)}.pill.info{background:var(--acbg);color:var(--ac)}
+.err{color:var(--bad);font-size:13px;margin-top:6px}
+.hide{display:none!important}
+pre.code{background:#0f1b2d;color:#d8e4f5;font-family:'JetBrains Mono',monospace;font-size:12.5px;padding:14px;border-radius:10px;overflow:auto;white-space:pre}
+.foot{text-align:center;font-size:12px;color:var(--mu);margin-top:28px}
+@media(max-width:600px){.topbar h1{font-size:16px}.wrap{padding:14px 10px 40px}}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head><body>
+<div class="topbar"><a href="../"><i class="ti ti-arrow-left"></i> All tools</a><span class="sp"></span><h1><i class="ti ti-meter-cube"></i> CBMS energy metering check</h1><span class="sp"></span></div>
+<div class="wrap">
+  <div class="panel">
+    <h2><i class="ti ti-upload"></i>1. Load meter data</h2>
+    <p class="muted">Drop Niagara history exports for your energy meters (kWh, kW, PF, V, A). One file per point named like <b>P2.14_DMS-01_KWH.csv</b>, or one wide CSV/Excel with a Timestamp column and one column per point. The tool checks the meter points the way a meter test bench would, then prices the energy by tariff band. Everything runs in your browser.</p>
+    <div class="drop" id="drop"><i class="ti ti-file-upload" style="font-size:30px"></i><br>Drop CSV / Excel files here or tap to choose<input type="file" id="file" accept=".csv,.txt,.xlsx,.xls" multiple class="hide"></div>
+    <div class="row" style="margin-top:10px"><button class="ghost" id="demo"><i class="ti ti-flask"></i> Try with sample data</button><span class="muted" id="loaded"></span></div>
+    <div class="err" id="err"></div>
+  </div>
+  <div class="panel hide" id="cfg">
+    <h2><i class="ti ti-tags"></i>2. Points found</h2>
+    <div class="tbl" style="max-height:300px"><table id="tPts"></table></div>
+    <h2 style="margin-top:16px"><i class="ti ti-clock-dollar"></i>Tariff</h2>
+    <div class="row">
+      <label>Off-peak (SAR/kWh)<input type="number" id="pOff" value="0.18" step="0.01" style="width:110px"></label>
+      <label>Peak (SAR/kWh)<input type="number" id="pPk" value="0.30" step="0.01" style="width:110px"></label>
+      <label>Peak from<input type="time" id="pkS" value="12:00"></label>
+      <label>Peak to<input type="time" id="pkE" value="17:00"></label>
+      <label>Peak days<select id="pkD"><option value="12345">Sun to Thu</option><option value="0123456">Every day</option><option value="">No peak (flat)</option></select></label>
+      <label>Max meter jump (kWh per hour)<input type="number" id="jmp" value="2000" style="width:120px"></label>
+    </div>
+    <div class="row" style="margin-top:12px"><button id="run"><i class="ti ti-player-play"></i> Check and price</button></div>
+  </div>
+  <div id="out" class="hide">
+    <div class="kpis" id="kpis"></div>
+    <div class="panel"><h2><i class="ti ti-chart-bar"></i>Energy and cost per meter</h2><div style="height:280px"><canvas id="ch"></canvas></div></div>
+    <div class="panel"><h2><i class="ti ti-list-details"></i>Meters</h2><div class="tbl"><table id="tM"></table></div></div>
+    <div class="panel"><h2><i class="ti ti-alert-triangle"></i>Point health findings</h2><div class="tbl"><table id="tF"></table></div></div>
+    <div class="row"><button id="xls"><i class="ti ti-download"></i> Download Excel report</button></div>
+  </div>
+  <p class="foot">Mohamed Zakaria tools · Built from Mohamed's STS meter test experience: register checks, reverse energy, power factor and max demand, applied to BMS energy meters.</p>
+</div>
+<script>
+var SER=[],RES=null,chart=null;
+var ROLES=[['kwh','Energy kWh (register)'],['kw','Power kW'],['pf','Power factor'],['v','Voltage'],['a','Current'],['ign','Ignore']];
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fm(x,d){return (+x||0).toLocaleString('en-US',{maximumFractionDigits:d==null?0:d})}
+var MON={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+function ts(s){if(s instanceof Date)return s.getTime();if(typeof s=='number'&&s>20000&&s<80000)return Math.round((s-25569)*864e5+new Date().getTimezoneOffset()*6e4);s=String(s||'').trim();if(!s)return NaN;
+  var m=s.match(/^(\d{1,2})-([A-Za-z]{3})-(\d{2,4})\s+(\d{1,2}):(\d{2})(?::(\d{2}))?(?:\.\d+)?\s*(AM|PM)?/i);if(m){var y=+m[3];if(y<100)y+=2000;var h=+m[4];if(m[7]){var pm=/pm/i.test(m[7]);if(h==12)h=pm?12:0;else if(pm)h+=12}return new Date(y,MON[m[2].toLowerCase()],+m[1],h,+m[5],+(m[6]||0)).getTime()}
+  m=s.match(/^(\d{1,2})[\/.](\d{1,2})[\/.](\d{4})\s+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?/i);if(m){var h2=+m[4];if(m[7]){var p2=/pm/i.test(m[7]);if(h2==12)h2=p2?12:0;else if(p2)h2+=12}return new Date(+m[3],+m[2]-1,+m[1],h2,+m[5],+(m[6]||0)).getTime()}
+  m=s.match(/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2}))?/);if(m)return new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+(m[6]||0)).getTime();return Date.parse(s.replace(/\s+[A-Z]{2,5}$/,''))}
+function num(v){if(typeof v=='number')return v;var m=String(v==null?'':v).replace(/,/g,'').match(/-?\d+(\.\d+)?(e-?\d+)?/i);return m?+m[0]:NaN}
+function guess(n){var u=n.toUpperCase();if(/KWH|ENERGY|_EN\b|ACT.?EN|TOT.?EN|WH\b/.test(u))return 'kwh';if(/\bPF\b|_PF|P\.?F|COS/.test(u))return 'pf';if(/KW\b|_KW|DEMAND|ACT.?P(WR|OWER)?\b|POWER/.test(u))return 'kw';if(/VOLT|_V\b|_V[LP]|_VL?N/.test(u))return 'v';if(/AMP|CURR|_I\b|_A\b/.test(u))return 'a';return 'ign'}
+function meterOf(n){return n.replace(/\.(csv|txt|xlsx?)$/i,'').replace(/[_\- ](KWH|KW|PF|PWR|POWER|ENERGY|ACT.?EN|TOT.?EN|DEMAND|VOLT\w*|V|VLN|VLL|AMP\w*|CURR\w*|I|A|COS\w*)(\b.*)?$/i,'')||n}
+function addSeries(name,pts){pts=pts.filter(function(p){return isFinite(p[0])&&isFinite(p[1])}).sort(function(a,b){return a[0]-b[0]});if(pts.length<2)return;SER.push({name:name,meter:meterOf(name),role:guess(name),pts:pts})}
+function addRows(rows,fname){if(!rows.length)return;var keys=Object.keys(rows[0]),tk=keys.filter(function(k){return /time|date/i.test(k)})[0];if(!tk)throw new Error(fname+': no Timestamp column');
+  var vk=keys.filter(function(k){return /^value$/i.test(k.trim())})[0];
+  if(vk){addSeries(fname,rows.map(function(r){return[ts(r[tk]),num(r[vk])]}));return}
+  keys.forEach(function(k){if(k==tk||/flag|status/i.test(k))return;addSeries(k,rows.map(function(r){return[ts(r[tk]),num(r[k])]}))})}
+function addFile(text,name){var r=Papa.parse(text,{header:true,skipEmptyLines:true});addRows(r.data,name)}
+function files(fl){$('err').textContent='';var n=fl.length,done=0;[].forEach.call(fl,function(f){var rd=new FileReader();
+  rd.onload=function(){try{if(/\.xlsx?$/i.test(f.name)){var wb=XLSX.read(rd.result,{type:'array',cellDates:true});addRows(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{raw:true}),f.name)}else addFile(rd.result,f.name)}catch(e){$('err').textContent=e.message}if(++done==n)showCfg()};
+  if(/\.xlsx?$/i.test(f.name))rd.readAsArrayBuffer(f);else rd.readAsText(f)})}
+function showCfg(){$('loaded').textContent=SER.length+' points loaded';if(!SER.length){$('err').textContent='No usable points found.';return}$('cfg').classList.remove('hide');
+  $('tPts').innerHTML='<tr><th>Point</th><th>Meter</th><th>What it is</th><th>Samples</th><th>From</th><th>To</th></tr>'+SER.map(function(s,i){return '<tr><td>'+esc(s.name)+'</td><td><input data-m="'+i+'" value="'+esc(s.meter)+'" style="width:170px"></td><td><select data-r="'+i+'">'+ROLES.map(function(r){return '<option value="'+r[0]+'"'+(r[0]==s.role?' selected':'')+'>'+r[1]+'</option>'}).join('')+'</select></td><td>'+s.pts.length+'</td><td>'+new Date(s.pts[0][0]).toLocaleString('en-GB')+'</td><td>'+new Date(s.pts[s.pts.length-1][0]).toLocaleString('en-GB')+'</td></tr>'}).join('')}
+document.addEventListener('change',function(e){var t=e.target;if(t.dataset.r!=null)SER[+t.dataset.r].role=t.value;if(t.dataset.m!=null)SER[+t.dataset.m].meter=t.value});
+function hm(s){var p=s.split(':');return +p[0]+(+p[1])/60}
+function band(t){var d=new Date(t),days=$('pkD').value,h=d.getHours()+d.getMinutes()/60;return days&&days.indexOf(String(d.getDay()))>=0&&h>=hm($('pkS').value)&&h<hm($('pkE').value)?'pk':'off'}
+function run(){var M={},F=[],pOff=+$('pOff').value,pPk=+$('pPk').value,jmp=+$('jmp').value||2000;
+  SER.forEach(function(s){if(s.role=='ign')return;var m=M[s.meter]=M[s.meter]||{meter:s.meter,kwh:0,pk:0,off:0,cost:0,kwMax:0,kwMaxT:0,pfAvg:null,pfLow:0,has:{}};m.has[s.role]=1;var P=s.pts;
+    function add(sev,type,det,fix){F.push({meter:s.meter,point:s.name,sev:sev,type:type,det:det,fix:fix})}
+    var st=0;for(var i=1;i<P.length;i++)if(P[i][1]===P[i-1][1])st++;var span=(P[P.length-1][0]-P[0][0])/36e5;
+    if(s.role=='kwh'){var dec=0,big=0,neg=0;for(i=1;i<P.length;i++){var dE=P[i][1]-P[i-1][1],h=(P[i][0]-P[i-1][0])/36e5;if(dE<0){dec++;continue}if(h>0&&dE/h>jmp){big++;continue}var b=band(P[i][0]);m[b]+=dE;m.kwh+=dE;m.cost+=dE*(b=='pk'?pPk:pOff)}
+      P.forEach(function(p){if(p[1]<0)neg++});
+      if(dec)add('bad','Register went backwards',dec+' drops in the kWh register','Check for meter reset, rollover, wrong point (import vs export) or a replaced meter. A register must only count up.');
+      if(big)add('bad','Impossible jump',big+' steps above '+fm(jmp)+' kWh per hour, left out of the total','Check CT ratio / multiplier and the BACnet scale (Wh vs kWh).');
+      if(neg)add('bad','Negative energy',neg+' negative readings','Check meter direction (reverse energy) and CT orientation.');
+      if(span>6&&st>=P.length-2)add('warn','Register not moving','kWh flat for '+fm(span,1)+' h','Meter offline, comms frozen, or load really off. Check BACnet status flags.')}
+    if(s.role=='kw'){var mx=-1e9,mt=0,negk=0;P.forEach(function(p){if(p[1]>mx){mx=p[1];mt=p[0]}if(p[1]<0)negk++});m.kwMax=Math.max(m.kwMax,mx);if(mx==m.kwMax)m.kwMaxT=mt;
+      if(negk)add('warn','Reverse power',negk+' negative kW readings','Like the STS reverse-energy test: check CT direction or real export.');
+      if(span>6&&st>=P.length-2)add('warn','Power value frozen','kW constant for '+fm(span,1)+' h','Point may be stale; check COV / polling.')}
+    if(s.role=='pf'){var sum=0,low=0,bad=0;P.forEach(function(p){var v=Math.abs(p[1]);if(v>1.001&&v<=100)v/=100;if(v>1.001)bad++;sum+=v;if(v<0.9)low++});m.pfAvg=sum/P.length;m.pfLow=low/P.length;
+      if(bad)add('bad','PF out of range',bad+' values above 1','PF must be 0 to 1. Check the scaling (x100 or x1000).');
+      if(m.pfAvg<0.9)add('warn','Low power factor','Average PF '+fm(m.pfAvg,2)+' ('+fm(m.pfLow*100,0)+' % of time below 0.90)','Check capacitor bank / PFC; utility penalties may apply below 0.90.')}
+    if(s.role=='v'){var lo=0,hi=0;P.forEach(function(p){if(p[1]>50&&p[1]<0.9*230)lo++;if(p[1]>1.1*230&&p[1]<300)hi++;if(p[1]>300&&p[1]<0.9*400)lo++;if(p[1]>1.1*400)hi++});if(lo||hi)add('warn','Voltage outside ±10 %',lo+' low, '+hi+' high readings','Same idea as the meter under/over voltage test. Check supply or VT scaling.')}
+  });
+  Object.keys(M).forEach(function(k){var m=M[k];['kwh','kw','pf'].forEach(function(r){if(!m.has[r])F.push({meter:k,point:'-',sev:r=='kwh'?'bad':'warn',type:'Missing '+{kwh:'kWh',kw:'kW',pf:'PF'}[r]+' point',det:'No '+{kwh:'energy register',kw:'power',pf:'power factor'}[r]+' point for this meter',fix:'Add it to the CBMS points list and the Niagara history.'})})});
+  var L=Object.keys(M).map(function(k){return M[k]}).sort(function(a,b){return b.cost-a.cost}),tk=0,tc=0,tp=0;L.forEach(function(m){tk+=m.kwh;tc+=m.cost;tp+=m.pk});
+  RES={M:L,F:F};
+  var nb=F.filter(function(f){return f.sev=='bad'}).length;
+  $('kpis').innerHTML='<div class="kpi"><div class="l">Meters</div><div class="v">'+L.length+'</div></div><div class="kpi"><div class="l">Energy</div><div class="v">'+fm(tk)+' kWh</div></div><div class="kpi"><div class="l">Cost</div><div class="v">'+fm(tc)+' SAR</div></div><div class="kpi warn"><div class="l">Peak share</div><div class="v">'+(tk?fm(tp/tk*100,0):0)+' %</div></div><div class="kpi '+(nb?'bad':'ok')+'"><div class="l">Point problems</div><div class="v">'+F.length+'</div></div>';
+  $('tM').innerHTML='<tr><th>Meter</th><th>kWh</th><th>Peak kWh</th><th>Off-peak kWh</th><th>Cost SAR</th><th>Max kW</th><th>Max kW at</th><th>Avg PF</th></tr>'+L.map(function(m){return '<tr><td>'+esc(m.meter)+'</td><td>'+fm(m.kwh)+'</td><td>'+fm(m.pk)+'</td><td>'+fm(m.off)+'</td><td>'+fm(m.cost)+'</td><td>'+(m.has.kw?fm(m.kwMax,1):'-')+'</td><td>'+(m.has.kw?new Date(m.kwMaxT).toLocaleString('en-GB'):'-')+'</td><td>'+(m.pfAvg==null?'-':fm(m.pfAvg,2))+'</td></tr>'}).join('');
+  $('tF').innerHTML='<tr><th>Severity</th><th>Meter</th><th>Point</th><th>Finding</th><th>Details</th><th>Action</th></tr>'+(F.length?F.map(function(f){return '<tr><td><span class="pill '+f.sev+'">'+(f.sev=='bad'?'High':'Medium')+'</span></td><td>'+esc(f.meter)+'</td><td>'+esc(f.point)+'</td><td>'+esc(f.type)+'</td><td>'+esc(f.det)+'</td><td>'+esc(f.fix)+'</td></tr>'}).join(''):'<tr><td colspan="6">No problems found.</td></tr>');
+  if(chart)chart.destroy();chart=new Chart($('ch'),{type:'bar',data:{labels:L.map(function(m){return m.meter}),datasets:[{label:'Peak kWh',data:L.map(function(m){return Math.round(m.pk)}),backgroundColor:'#f2a516',stack:'e'},{label:'Off-peak kWh',data:L.map(function(m){return Math.round(m.off)}),backgroundColor:'#1d6fd6',stack:'e'}]},options:{maintainAspectRatio:false,plugins:{legend:{position:'bottom'}},scales:{x:{stacked:true},y:{stacked:true}}}});
+  $('out').classList.remove('hide');$('out').scrollIntoView({behavior:'smooth'})}
+$('run').onclick=run;
+$('drop').onclick=function(){$('file').click()};$('file').onchange=function(){files(this.files)};
+$('drop').ondragover=function(e){e.preventDefault();this.classList.add('over')};$('drop').ondragleave=function(){this.classList.remove('over')};
+$('drop').ondrop=function(e){e.preventDefault();this.classList.remove('over');files(e.dataTransfer.files)};
+$('xls').onclick=function(){if(!RES)return;var wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(RES.M.map(function(m){return{Meter:m.meter,kWh:Math.round(m.kwh),'Peak kWh':Math.round(m.pk),'Off-peak kWh':Math.round(m.off),'Cost SAR':Math.round(m.cost),'Max kW':m.has.kw?+m.kwMax.toFixed(1):'','Avg PF':m.pfAvg==null?'':+m.pfAvg.toFixed(2)}})),'Meters');
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(RES.F.length?RES.F.map(function(f){return{Severity:f.sev=='bad'?'High':'Medium',Meter:f.meter,Point:f.point,Finding:f.type,Details:f.det,Action:f.fix}}):[{Severity:'',Meter:'',Point:'',Finding:'No problems',Details:'',Action:''}]),'Findings');
+  XLSX.writeFile(wb,'CBMS_Metering_Check_'+new Date().toISOString().slice(0,10)+'.xlsx')};
+$('demo').onclick=function(){SER=[];var t0=new Date(2026,10,23,0,0).getTime(),seed=7;function r(){seed=(seed*9301+49297)%233280;return seed/233280}
+  function mk(name,fn){var pts=[];for(var t=t0;t<t0+7*864e5;t+=900e3)pts.push([t,fn(t,new Date(t))]);addSeries(name,pts)}
+  function occ(d){return d.getDay()<5&&d.getHours()>=7&&d.getHours()<19}
+  [['P2.14_DMS-01',180,0.95],['P4.08_DMS-03',260,0.86],['P2.05_DMS-02',120,0.97]].forEach(function(c,ix){var e=50000*(ix+1);
+    mk(c[0]+'_KWH',function(t,d){var kw=(occ(d)?c[1]:c[1]*0.35)*(0.9+r()*0.2);e+=kw/4;if(ix==2&&t>t0+4*864e5&&t<t0+4*864e5+1800e3)return 0;return +e.toFixed(1)});
+    mk(c[0]+'_KW',function(t,d){return +((occ(d)?c[1]:c[1]*0.35)*(0.9+r()*0.2)).toFixed(1)});
+    if(ix<2)mk(c[0]+'_PF',function(){return +(c[2]+(r()-0.5)*0.04).toFixed(2)})});
+  showCfg()};
+</script>
+<script>window.MZ_TOOL='CBMS energy metering check';</script>
+<script>window.MZ_TOOL="CBMS energy metering check";</script><!-- Mohamed Zakaria tools: shared login screen (email code) and activity logger.
+     Set window.MZ_TOOL = 'Tool name' before including this. Events go to the hub's log (Google Sheet). -->
+<style>
+#mzlg{position:fixed;inset:0;z-index:99999;background:rgba(8,20,38,.92);display:flex;align-items:center;justify-content:center;padding:16px;font-family:'DM Sans',system-ui,sans-serif}
+#mzlg .bx{background:#fff;color:#14202f;border-radius:16px;max-width:380px;width:100%;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+#mzlg h2{margin:0 0 4px;font-size:20px}
+#mzlg p{margin:0 0 16px;color:#5d6b7d;font-size:13px;line-height:1.5}
+#mzlg label{display:block;font-size:12px;color:#5d6b7d;margin:10px 0 4px}
+#mzlg input{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid #d6dde8;border-radius:9px}
+#mzlg button{width:100%;margin-top:16px;font:inherit;font-weight:600;font-size:15px;padding:12px;border:none;border-radius:10px;background:#0b1f3a;color:#fff;cursor:pointer}
+#mzlg .er{color:#b42323;font-size:13px;min-height:18px;margin-top:8px}
+#mzlg .nt{font-size:11px;color:#7b8798;margin-top:12px;line-height:1.4}
+#mzme{position:fixed;right:10px;bottom:10px;z-index:9999;background:#0b1f3a;color:#fff;font:12px 'DM Sans',system-ui,sans-serif;padding:6px 10px;border-radius:20px;display:none;align-items:center;gap:8px;opacity:.9}
+#mzme a{color:#f2a516;cursor:pointer;text-decoration:none}
+</style>
+<div id="mzlg" style="display:none"><form class="bx" id="mzlf" autocomplete="on">
+  <h2>Welcome</h2>
+  <div id="mzs1">
+  <p>Mohamed Zakaria tools are for the project team. Tell us who you are and we'll email you a 6-digit code.</p>
+  <label for="mzn">Full name *</label><input id="mzn" name="name" autocomplete="name" required maxlength="80">
+  <label for="mzc">Company *</label><input id="mzc" name="organization" autocomplete="organization" required maxlength="80">
+  <label for="mze">Work email *</label><input id="mze" name="email" type="email" autocomplete="email" required maxlength="120">
+  </div>
+  <div id="mzs2" style="display:none">
+  <p>We sent a code to <b id="mzto"></b>. It expires in 10 minutes. Check your spam folder if you don't see it.</p>
+  <label for="mzk">6-digit code *</label><input id="mzk" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}">
+  <div style="font-size:12px;margin-top:8px"><a id="mzre" style="color:#1f5fae;cursor:pointer">Send a new code</a> · <a id="mzbk" style="color:#1f5fae;cursor:pointer">Change email</a></div>
+  </div>
+  <div class="er" id="mzer"></div>
+  <button type="submit" id="mzgo">Email me a code</button>
+  <div class="nt">Your name, company and what you do in the tools (pages opened, file names, buttons used) are logged for access control. File contents are never sent.</div>
+</form></div>
+<div id="mzme"><span id="mzwho"></span><a id="mzout">Log out</a></div>
+<script>
+(function(){
+  var LOG_URL = 'https://script.google.com/macros/s/AKfycby-eXTtRmtSANs6RhXNKge28mqydNLKMsjGfY71a9M1Enlt8Ok8imIAqnb-yZguAWbytw/exec';
+  var KEY = 'mz_user_v2', TOOL = window.MZ_TOOL || document.title || 'Tool', DAYS = 14;
+  var sid = Math.random().toString(36).slice(2, 10), t0 = Date.now(), act = Date.now(), user = null, last = {}, pend = null, busy = false;
+  function $(id){ return document.getElementById(id); }
+  function load(){ try { var u = JSON.parse(localStorage.getItem(KEY)); if (u && u.email && u.tok && Date.now() - u.ts < DAYS * 864e5) return u; } catch (e) {} return null; }
+  function save(u){ try { localStorage.setItem(KEY, JSON.stringify(u)); localStorage.removeItem('mz_user_v1'); } catch (e) {} }
+  function enc(u){ try { return btoa(unescape(encodeURIComponent(JSON.stringify({ n: u.name, c: u.company, e: u.email, t: u.tok })))); } catch (e) { return ''; } }
+  function dec(s){ try { var o = JSON.parse(decodeURIComponent(escape(atob(s)))); if (o.e && o.t) return { name: o.n, company: o.c, email: o.e, tok: o.t, ts: Date.now() }; } catch (e) {} return null; }
+  /* Calls the hub (JSONP), used for the email code */
+  function call(q, cb){
+    var name = 'mzcb' + Math.random().toString(36).slice(2, 9), sc = document.createElement('script'), done = false;
+    var tm = setTimeout(function(){ if (!done) { done = true; cb({ ok: false, msg: 'No answer from the server. Check your connection and try again.' }); } }, 25000);
+    window[name] = function(r){ if (done) return; done = true; clearTimeout(tm); try { delete window[name]; } catch (e) {} sc.remove(); cb(r || {}); };
+    sc.onerror = function(){ window[name]({ ok: false, msg: 'Could not reach the server. Try again.' }); };
+    sc.src = LOG_URL + '?' + q + '&cb=' + name + '&_=' + Date.now(); document.head.appendChild(sc);
+  }
+  function mins(){ return Math.max(0, Math.round((Math.min(Date.now(), act + 60000) - t0) / 60000)); }
+  function send(action, detail, beacon){
+    if (!user) return;
+    var ev = { tool: TOOL, action: action, detail: String(detail || '').slice(0, 500), name: user.name, company: user.company, email: user.email, tok: user.tok, sid: sid, ua: navigator.userAgent.slice(0, 160) };
+    var body = JSON.stringify(ev);
+    try {
+      if (beacon && navigator.sendBeacon) { navigator.sendBeacon(LOG_URL, new Blob([body], { type: 'text/plain' })); return; }
+      fetch(LOG_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: body, keepalive: true });
+    } catch (e) {}
+  }
+  window.mzLog = function(action, detail){ var k = action + '|' + detail, n = Date.now(); if (last[k] && n - last[k] < 2500) return; last[k] = n; send(action, detail); };
+  ['click', 'keydown', 'scroll', 'touchstart', 'change'].forEach(function(ev){ document.addEventListener(ev, function(){ act = Date.now(); }, { passive: true, capture: true }); });
+  function start(how){
+    $('mzlg').style.display = 'none';
+    $('mzwho').textContent = user.name + ' · ' + user.company;
+    $('mzme').style.display = 'flex';
+    if (how) send('login', how);
+    send('open', TOOL);
+    document.querySelectorAll('a[href*="script.google.com/macros/s/"]').forEach(function(a){
+      a.addEventListener('click', function(){ try { var u = new URL(a.href); u.searchParams.set('u', enc(user)); a.href = u.toString(); } catch (e) {} });
+    });
+  }
+  function step(n){ $('mzs1').style.display = n == 1 ? '' : 'none'; $('mzs2').style.display = n == 2 ? '' : 'none'; $('mzgo').textContent = n == 1 ? 'Email me a code' : 'Verify and continue'; $('mzer').textContent = ''; setTimeout(function(){ (n == 1 ? $('mzn') : $('mzk')).focus(); }, 50); }
+  function sendCode(){
+    if (busy) return; busy = true; $('mzer').textContent = 'Sending the code...';
+    call('otp=send&email=' + encodeURIComponent(pend.email) + '&name=' + encodeURIComponent(pend.name), function(r){
+      busy = false;
+      if (r.ok) { $('mzto').textContent = pend.email; step(2); } else $('mzer').textContent = r.msg || 'Could not send the code.';
+    });
+  }
+  $('mzlf').addEventListener('submit', function(e){
+    e.preventDefault(); if (busy) return;
+    if ($('mzs2').style.display == 'none') {
+      var n = $('mzn').value.trim(), c = $('mzc').value.trim(), m = $('mze').value.trim().toLowerCase();
+      if (!n || !c || !m) { $('mzer').textContent = 'Fill in your name, company and email.'; return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)) { $('mzer').textContent = 'Check your email address.'; $('mze').focus(); return; }
+      pend = { name: n, company: c, email: m }; sendCode(); return;
+    }
+    var k = $('mzk').value.replace(/\D/g, '');
+    if (k.length != 6) { $('mzer').textContent = 'Enter the 6 digits from the email.'; return; }
+    busy = true; $('mzer').textContent = 'Checking...';
+    call('otp=check&email=' + encodeURIComponent(pend.email) + '&code=' + k, function(r){
+      busy = false;
+      if (!r.ok) { $('mzer').textContent = r.msg || 'Wrong code.'; return; }
+      user = { name: pend.name, company: pend.company, email: pend.email, tok: r.tok, ts: Date.now() }; save(user); start('email code');
+    });
+  });
+  $('mzre').addEventListener('click', function(){ if (pend) sendCode(); });
+  $('mzbk').addEventListener('click', function(){ step(1); });
+  $('mzout').addEventListener('click', function(){ send('logout', mins() + ' min'); try { localStorage.removeItem(KEY); } catch (e) {} user = null; $('mzme').style.display = 'none'; ask(); });
+  function ask(){ $('mzlg').style.display = 'flex'; try { var o = JSON.parse(localStorage.getItem('mz_user_v1') || '{}'); if (o.name && !$('mzn').value) { $('mzn').value = o.name; $('mzc').value = o.company || ''; $('mze').value = o.email || ''; } } catch (e) {} step(1); }
+  user = load();
+  function viaUrl(cb){ try { google.script.url.getLocation(function(l){ cb(l && l.parameter && l.parameter.u); }); } catch (e) { cb(null); } }
+  if (user) start(''); else viaUrl(function(u){ var p = u && dec(u); if (p) { user = p; save(user); start('link from hub'); } else ask(); });
+  /* Generic activity: files chosen and buttons used (inside [data-mz-ignore] is skipped) */
+  document.addEventListener('change', function(e){
+    var t = e.target; if (!t || t.type !== 'file' || !t.files || !t.files.length) return;
+    window.mzLog('file', t.files.length + ' file(s): ' + [].map.call(t.files, function(f){ return f.name; }).join(', '));
+  }, true);
+  document.addEventListener('drop', function(e){
+    var f = e.dataTransfer && e.dataTransfer.files; if (!f || !f.length) return;
+    window.mzLog('file', f.length + ' file(s) dropped: ' + [].map.call(f, function(x){ return x.name; }).join(', '));
+  }, true);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('button, a.btn, a.go, [role=button]');
+    if (!b || b.closest('#mzlg, #mzme, [data-mz-ignore]')) return;
+    var txt = (b.innerText || b.getAttribute('aria-label') || b.value || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+    var card = b.closest('.card, article, .panel'), ttl = card && card.querySelector('b, h2, h3');
+    if (txt) window.mzLog('click', txt + (ttl ? ' → ' + ttl.innerText.replace(/\s+/g, ' ').trim().slice(0, 60) : ''));
+  }, true);
+  window.addEventListener('pagehide', function(){ if (user) send('close', mins() + ' min active', true); });
+})();
+</script>
+
+</body></html>

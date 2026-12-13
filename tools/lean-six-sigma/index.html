@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Lean Six Sigma toolkit | Mohamed Zakaria Tools</title><meta name="viewport" content="width=device-width, initial-scale=1"><!-- GitHub copy of a Mohamed Zakaria Tools page; built by build.py --><script>window.MZ_API="https://script.google.com/macros/s/AKfycby-eXTtRmtSANs6RhXNKge28mqydNLKMsjGfY71a9M1Enlt8Ok8imIAqnb-yZguAWbytw/exec";window.MZ_HOME="../";</script><script src="../gas.js"></script><link rel="icon" href="../photo.jpg"><base target="_top">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--navy:#0b1f3a;--navy2:#132d52;--bg:#f3f5f9;--card:#fff;--tx:#14202f;--mu:#5d6b7d;--bd:#e1e6ee;--ac:#1d6fd6;--acbg:#e7f0fc;--gold:#f2a516;--ok:#13804b;--okbg:#e3f5ea;--warn:#a05a00;--warnbg:#fff2dc;--bad:#b42323;--badbg:#fde8e8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'DM Sans',system-ui,sans-serif;font-size:15px}
+a{color:var(--ac)}
+.topbar{background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px}
+.topbar a{color:#cfe0f7;text-decoration:none;font-size:14px;display:flex;align-items:center;gap:4px}
+.topbar h1{margin:0;font-size:18px;font-weight:500}
+.topbar .sp{flex:1}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 48px}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;margin-bottom:16px}
+.panel h2{margin:0 0 10px;font-size:16px;font-weight:500;display:flex;align-items:center;gap:8px}
+.panel h2 i{color:var(--ac);font-size:20px}
+.muted{color:var(--mu);font-size:13px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.row>label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mu)}
+input,select,textarea{font:inherit;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:#fff;color:var(--tx)}
+input[type=checkbox]{width:auto;padding:0}
+button,.btn{font:inherit;font-weight:500;padding:9px 16px;border-radius:9px;border:1px solid var(--ac);background:var(--ac);color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+button.ghost,.btn.ghost{background:#fff;color:var(--ac)}
+button:disabled{opacity:.5;cursor:default}
+.drop{border:2px dashed #b9c7da;border-radius:12px;padding:22px;text-align:center;color:var(--mu);cursor:pointer;background:#fafcff}
+.drop.over{border-color:var(--ac);background:var(--acbg)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.kpi .l{font-size:12px;color:var(--mu)}
+.kpi .v{font-size:24px;font-weight:700;margin-top:4px}
+.kpi.bad .v{color:var(--bad)}.kpi.warn .v{color:var(--warn)}.kpi.ok .v{color:var(--ok)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{background:#f7f9fc;font-weight:500;color:var(--mu);position:sticky;top:0}
+.tbl{max-height:460px;overflow:auto;border:1px solid var(--bd);border-radius:10px}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:6px;font-weight:500}
+.pill.bad{background:var(--badbg);color:var(--bad)}.pill.warn{background:var(--warnbg);color:var(--warn)}.pill.ok{background:var(--okbg);color:var(--ok)}.pill.info{background:var(--acbg);color:var(--ac)}
+.err{color:var(--bad);font-size:13px;margin-top:6px}
+.hide{display:none!important}
+pre.code{background:#0f1b2d;color:#d8e4f5;font-family:'JetBrains Mono',monospace;font-size:12.5px;padding:14px;border-radius:10px;overflow:auto;white-space:pre}
+.foot{text-align:center;font-size:12px;color:var(--mu);margin-top:28px}
+@media(max-width:600px){.topbar h1{font-size:16px}.wrap{padding:14px 10px 40px}}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+.sv{font-size:12px;color:#cfe0f7}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{background:#fff;color:var(--navy);border-color:var(--bd);font-size:13.5px;padding:8px 12px}
+.tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.tabs button i{color:var(--ac)}.tabs button.on i{color:var(--gold)}
+.chart{position:relative;height:300px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+textarea{width:100%;font:inherit;font-size:14px}
+.note{font-size:13px;color:var(--mu);line-height:1.5}
+.res{margin-top:12px}
+.list{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.list button{background:#fff;color:var(--ac);font-size:13px;padding:7px 12px}
+.list button.on{background:var(--ac);color:#fff}
+.et td input,.et td select,.et td textarea{width:100%;min-width:70px;padding:5px 6px;font-size:13px}
+.et td.s input{min-width:52px;width:56px}
+.fish{width:100%;height:auto;background:#fff;border:1px solid var(--bd);border-radius:12px}
+.q5{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;font-size:14px}
+.q5 select{padding:5px 8px}
+.sh{font-weight:700;margin:14px 0 6px;color:var(--navy)}
+.a3 h3{margin:0 0 4px;font-size:14px;color:var(--ac)}
+.a3 textarea{min-height:70px}
+@media print{.topbar,.noprint,.tabs{display:none!important}.panel{break-inside:avoid;border:none;padding:0}body{background:#fff}}
+</style>
+</head><body>
+<div class="topbar"><a href="../"><i class="ti ti-arrow-left"></i> All tools</a><span class="sp"></span><h1><i class="ti ti-chart-dots-3"></i> Lean Six Sigma toolkit</h1><span class="sp"></span><span class="sv" id="sv"></span></div>
+<div class="wrap">
+  <div class="tabs" id="tabs"></div>
+  <div id="main"></div>
+  <p class="foot">Developed by Mohamed Hatem Zakaria · Smart Buildings PM · © 2026</p>
+</div>
+<script>
+function $(id){return document.getElementById(id)}
+function fm(x,d){return (isFinite(x)?+x:0).toLocaleString('en-US',{maximumFractionDigits:d==null?0:d,minimumFractionDigits:0})}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function user(){try{return JSON.parse(localStorage.getItem('mz_user_v2'))||{}}catch(e){return {}}}
+function nums(t){return String(t||'').split(/[\s,;]+/).map(Number).filter(function(x){return isFinite(x)&&String(x)!==''}).filter(function(x,i,a){return true})}
+function parseNums(t){return String(t||'').split(/[\s,;]+/).filter(function(s){return s!==''}).map(Number).filter(isFinite)}
+function mean(a){return a.reduce(function(s,x){return s+x},0)/a.length}
+function sd(a){var m=mean(a);return Math.sqrt(a.reduce(function(s,x){return s+(x-m)*(x-m)},0)/(a.length-1))}
+function erf(x){var t=1/(1+0.3275911*Math.abs(x)),y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return x>=0?y:-y}
+function Phi(z){return 0.5*(1+erf(z/Math.SQRT2))}
+function PhiInv(p){if(p<=0)return -Infinity;if(p>=1)return Infinity;
+  var a=[-39.6968302866538,220.946098424521,-275.928510446969,138.357751867269,-30.6647980661472,2.50662827745924],b=[-54.4760987982241,161.585836858041,-155.698979859887,66.8013118877197,-13.2806815528857],c=[-0.00778489400243029,-0.322396458041136,-2.40075827716184,-2.54973253934373,4.37466414146497,2.93816398269878],d=[0.00778469570904146,0.32246712907004,2.445134137143,3.75440866190742],pl=0.02425,q,r;
+  if(p<pl){q=Math.sqrt(-2*Math.log(p));return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)}
+  if(p>1-pl){q=Math.sqrt(-2*Math.log(1-p));return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)}
+  q=p-0.5;r=q*q;return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1)}
+var CHARTS={};function mkChart(id,cfg){if(CHARTS[id]){CHARTS[id].destroy();delete CHARTS[id]}if(typeof Chart=='undefined'||!$(id))return;CHARTS[id]=new Chart($(id),cfg)}
+function xlsx(name,sheets){if(typeof XLSX=='undefined')return;var wb=XLSX.utils.book_new();sheets.forEach(function(s){XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(s[1]),s[0])});XLSX.writeFile(wb,name+'.xlsx')}
+function kpi(l,v,cl){return '<div class="kpi '+(cl||'')+'"><div class="l">'+l+'</div><div class="v">'+v+'</div></div>'}
+
+/* ---------- shared storage (Sheet via server, browser as fallback) ---------- */
+var KIND='lean',D=null,saveT=null,TAB='cap';
+var SEED={
+ cap:{data:'10.02 9.98 10.01 10.05 9.97 10.00 10.03 9.99 10.02 10.04 9.96 10.01 10.00 10.02 9.98 10.03 10.01 9.99 10.00 10.02',lsl:9.9,usl:10.1,n:1},
+ spc:{type:'imr',data:'10.02 9.98 10.01 10.05 9.97 10.00 10.03 9.99 10.02 10.04 9.96 10.01 10.00 10.02 9.98 10.03 10.01 9.99 10.00 10.12',n:4,p:'3,200\n5,200\n2,200\n4,200\n9,200\n3,200\n4,200\n2,200'},
+ dpmo:{def:37,units:1200,opp:8,sig:4},
+ pareto:{name:'Final test failures',rows:[['Calibration out of tolerance',46],['LCD missing segments',21],['Keypad not responding',14],['Relay fails to switch',9],['Label misprint',5],['Case crack',3]]},
+ fish:[{name:'High calibration failures',problem:'Calibration failure rate 4 % (target 1 %)',b:{Man:'New operators not trained on jig\nRushing at end of shift',Machine:'Reference meter drift\nJig contacts worn',Method:'No warm-up time defined\nSequence not standard',Material:'Shunt resistor tolerance varies by batch',Measurement:'Reference not checked daily',Environment:'Line temperature changes 8 K during the day'},why:['Readings drift during the shift','Reference meter warms up after start','No warm-up step in the work instruction','Work instruction copied from old model','No review when the model changed'],root:'Work instruction not updated for the new model (no warm-up step)',action:'Add 15 min warm-up and daily reference check to the WI; train all operators'}],
+ fmea:[{name:'Meter assembly',rows:[{st:'Calibration',fm:'Wrong calibration constant written',ef:'Meter bills wrongly',s:9,ca:'Reference meter drift',o:4,ct:'Daily reference check',d:5,ac:'Auto check against second reference',ow:'QA',du:''},{st:'Soldering',fm:'Cold joint on shunt',ef:'Intermittent reading',s:7,ca:'Iron temperature low',o:3,ct:'Visual inspection',d:6,ac:'Temperature-controlled irons with log',ow:'Production',du:''},{st:'Labelling',fm:'Serial label swapped',ef:'Traceability lost',s:5,ca:'Labels printed in batches',o:3,ct:'Scan check at pack',d:2,ac:'',ow:'',du:''}]}],
+ a3:[{title:'Cut calibration failures',owner:'',team:'',start:'',phase:'Measure',problem:'',goal:'',scope:'',baseline:'4 %',target:'1 %',saving:'',d:'',m:'',a:'',i:'',c:''}],
+ audit:[],kaizen:[{dt:'',area:'Calibration',pr:'Operators walk 12 m to fetch reference',bf:'12 m walk, 40 s per lot',af:'Reference on station, 0 m',sv:'6000',ow:'',stt:'Done'}]
+};
+function load(){$('sv').textContent='Loading...';try{google.script.run.withSuccessHandler(function(s){try{D=s?JSON.parse(s):null}catch(e){D=null}if(!D||!D.cap)local();else{fill();$('sv').textContent='Shared data';tabs()}}).withFailureHandler(local).prodLoad(KIND)}catch(e){local()}}
+function local(){try{D=JSON.parse(localStorage.getItem('mz_prod_'+KIND))}catch(e){}if(!D||!D.cap)D=JSON.parse(JSON.stringify(SEED));fill();$('sv').textContent='Saved on this device';tabs()}
+function fill(){Object.keys(SEED).forEach(function(k){if(D[k]==null)D[k]=JSON.parse(JSON.stringify(SEED[k]))})}
+function save(){try{localStorage.setItem('mz_prod_'+KIND,JSON.stringify(D))}catch(e){}clearTimeout(saveT);$('sv').textContent='Saving...';saveT=setTimeout(function(){var u=user();
+  try{google.script.run.withSuccessHandler(function(r){$('sv').textContent=r=='ok'?'Saved for the team':'Saved on this device'}).withFailureHandler(function(){$('sv').textContent='Saved on this device'}).prodSave(KIND,JSON.stringify(D),u.email||'',u.tok||'')}catch(e){$('sv').textContent='Saved on this device'}},900)}
+
+var TABS=[['cap','ti-target-arrow','Cp / Cpk'],['spc','ti-chart-line','SPC charts'],['dpmo','ti-math-function','DPMO / sigma'],['pareto','ti-chart-bar','Pareto'],['fish','ti-fish-bone','Fishbone + 5 Whys'],['fmea','ti-alert-triangle','FMEA'],['a3','ti-file-text','DMAIC / A3'],['five','ti-checklist','5S audit + Kaizen']];
+function tabs(){$('tabs').innerHTML=TABS.map(function(t){return '<button class="'+(t[0]==TAB?'on':'')+'" data-t="'+t[0]+'"><i class="ti '+t[1]+'"></i>'+t[2]+'</button>'}).join('');
+  [].forEach.call($('tabs').querySelectorAll('button'),function(b){b.onclick=function(){TAB=b.dataset.t;try{history.replaceState(null,'','#'+TAB)}catch(e){}tabs()}});
+  Object.keys(CHARTS).forEach(function(k){CHARTS[k].destroy();delete CHARTS[k]});R[TAB]()}
+var R={};
+
+/* ---------- 1. Process capability ---------- */
+R.cap=function(){var c=D.cap;
+  $('main').innerHTML='<div class="panel"><h2><i class="ti ti-target-arrow"></i>Process capability (Cp, Cpk, Pp, Ppk)</h2><div class="g2"><label class="muted">Measurements (in production order; spaces, commas or new lines)<textarea id="cD" rows="6">'+esc(c.data)+'</textarea></label>'+
+  '<div><div class="row"><label>LSL<input type="number" step="any" id="cL" value="'+esc(c.lsl)+'" style="width:110px"></label><label>USL<input type="number" step="any" id="cU" value="'+esc(c.usl)+'" style="width:110px"></label><label>Subgroup size<select id="cN">'+[1,2,3,4,5,6,7,8,9,10].map(function(n){return '<option'+(n==c.n?' selected':'')+'>'+n+'</option>'}).join('')+'</select></label></div>'+
+  '<p class="note">Leave one limit empty for a one-sided spec. Within (short-term) sigma uses the moving range for subgroup 1, or the average range for larger subgroups. Cpk at least 1.33 is the usual target; 1.67 for critical features.</p></div></div><div class="res" id="cR"></div></div>';
+  ['cD','cL','cU','cN'].forEach(function(id){$(id).oninput=function(){c.data=$('cD').value;c.lsl=$('cL').value;c.usl=$('cU').value;c.n=+$('cN').value;save();out()}});
+  function out(){var x=parseNums(c.data),L=c.lsl===''?NaN:+c.lsl,U=c.usl===''?NaN:+c.usl,n=+c.n||1;
+    if(x.length<5){$('cR').innerHTML='<p class="err">Enter at least 5 measurements.</p>';return}
+    if(!isFinite(L)&&!isFinite(U)){$('cR').innerHTML='<p class="err">Enter at least one spec limit.</p>';return}
+    var m=mean(x),so=sd(x),sw;
+    if(n==1){var mr=0;for(var i=1;i<x.length;i++)mr+=Math.abs(x[i]-x[i-1]);sw=(mr/(x.length-1))/1.128}
+    else{var d2={2:1.128,3:1.693,4:2.059,5:2.326,6:2.534,7:2.704,8:2.847,9:2.970,10:3.078}[n],rs=[];for(var j=0;j+n<=x.length;j+=n){var g=x.slice(j,j+n);rs.push(Math.max.apply(null,g)-Math.min.apply(null,g))}
+      if(!rs.length){$('cR').innerHTML='<p class="err">Not enough data for subgroups of '+n+'.</p>';return}sw=mean(rs)/d2}
+    function idx(s){var cu=isFinite(U)?(U-m)/(3*s):Infinity,cl=isFinite(L)?(m-L)/(3*s):Infinity;return {cp:(isFinite(U)&&isFinite(L))?(U-L)/(6*s):NaN,cpk:Math.min(cu,cl)}}
+    var w=idx(sw),o=idx(so),ppm=((isFinite(U)?1-Phi((U-m)/sw):0)+(isFinite(L)?Phi((L-m)/sw):0))*1e6,obs=x.filter(function(v){return (isFinite(U)&&v>U)||(isFinite(L)&&v<L)}).length;
+    var cl=w.cpk>=1.33?'ok':w.cpk>=1?'warn':'bad',verdict=w.cpk>=1.67?'Excellent':w.cpk>=1.33?'Capable':w.cpk>=1?'Marginal: improve':'Not capable';
+    $('cR').innerHTML='<div class="kpis">'+kpi('Cp',isFinite(w.cp)?fm(w.cp,2):'one-sided')+kpi('Cpk',fm(w.cpk,2),cl)+kpi('Pp',isFinite(o.cp)?fm(o.cp,2):'one-sided')+kpi('Ppk',fm(o.cpk,2))+kpi('Sigma level (3 × Cpk)',fm(3*w.cpk,2))+kpi('Expected out of spec',fm(ppm,0)+' ppm',cl)+'</div>'+
+      '<p><span class="pill '+cl+'">'+verdict+'</span> &nbsp;n = '+x.length+' · mean '+fm(m,4)+' · within σ '+fm(sw,4)+' · overall σ '+fm(so,4)+' · observed out of spec '+obs+(isFinite(w.cp)&&w.cp-w.cpk>0.2?' · Cp is well above Cpk, so the process is off-centre: re-centre it first.':'')+'</p><div class="chart"><canvas id="cH"></canvas></div>';
+    var lo=Math.min.apply(null,x.concat(isFinite(L)?[L]:[])),hi=Math.max.apply(null,x.concat(isFinite(U)?[U]:[])),bins=Math.max(5,Math.min(20,Math.round(Math.sqrt(x.length)))),bw=(hi-lo)/bins||1,cnt=new Array(bins).fill(0);
+    x.forEach(function(v){cnt[Math.min(bins-1,Math.floor((v-lo)/bw))]++});
+    var mx=Math.max.apply(null,cnt),ds=[{type:'bar',label:'Count',data:cnt.map(function(c,i){return {x:lo+bw*(i+.5),y:c}}),backgroundColor:'#1d6fd6',barPercentage:1,categoryPercentage:1}];
+    if(isFinite(L))ds.push({type:'line',label:'LSL',data:[{x:L,y:0},{x:L,y:mx}],borderColor:'#b42323',pointRadius:0});
+    if(isFinite(U))ds.push({type:'line',label:'USL',data:[{x:U,y:0},{x:U,y:mx}],borderColor:'#b42323',pointRadius:0});
+    ds.push({type:'line',label:'Mean',data:[{x:m,y:0},{x:m,y:mx}],borderColor:'#13804b',borderDash:[5,4],pointRadius:0});
+    mkChart('cH',{data:{datasets:ds},options:{maintainAspectRatio:false,parsing:false,scales:{x:{type:'linear',offset:false},y:{beginAtZero:true}},plugins:{legend:{position:'bottom'}}}})}
+  out()};
+
+/* ---------- 2. SPC ---------- */
+var K={2:[1.880,0,3.267],3:[1.023,0,2.574],4:[0.729,0,2.282],5:[0.577,0,2.114],6:[0.483,0,2.004],7:[0.419,0.076,1.924],8:[0.373,0.136,1.864],9:[0.337,0.184,1.816],10:[0.308,0.223,1.777]};
+function rules(v,cl,ucl,lcl){var f=[];v.forEach(function(x,i){var u=Array.isArray(ucl)?ucl[i]:ucl,l=Array.isArray(lcl)?lcl[i]:lcl;if(x>u||x<l)f.push([i,'Rule 1: point '+(i+1)+' outside the control limits'])});
+  for(var i=7;i<v.length;i++){var s=v.slice(i-7,i+1);if(s.every(function(x){return x>cl})||s.every(function(x){return x<cl}))f.push([i,'Rule 2: 8 points in a row on one side of the centre line (ends at point '+(i+1)+')'])}
+  for(var j=5;j<v.length;j++){var t=v.slice(j-5,j+1),up=true,dn=true;for(var k=1;k<6;k++){if(t[k]<=t[k-1])up=false;if(t[k]>=t[k-1])dn=false}if(up||dn)f.push([j,'Rule 3: 6 points in a row '+(up?'rising':'falling')+' (ends at point '+(j+1)+')'])}
+  return f}
+function ctl(id,title,v,cl,ucl,lcl){var bad=rules(v,cl,ucl,lcl),bi={};bad.forEach(function(b){bi[b[0]]=1});var lab=v.map(function(x,i){return i+1});
+  mkChart(id,{type:'line',data:{labels:lab,datasets:[{label:title,data:v,borderColor:'#1d6fd6',pointBackgroundColor:v.map(function(x,i){return bi[i]?'#b42323':'#1d6fd6'}),pointRadius:v.map(function(x,i){return bi[i]?5:3})},
+    {label:'UCL',data:lab.map(function(x,i){return Array.isArray(ucl)?ucl[i]:ucl}),borderColor:'#b42323',borderDash:[6,4],pointRadius:0,stepped:Array.isArray(ucl)},
+    {label:'CL',data:lab.map(function(){return cl}),borderColor:'#13804b',pointRadius:0},
+    {label:'LCL',data:lab.map(function(x,i){return Array.isArray(lcl)?lcl[i]:lcl}),borderColor:'#b42323',borderDash:[6,4],pointRadius:0,stepped:Array.isArray(lcl)}]},options:{maintainAspectRatio:false,plugins:{legend:{position:'bottom'}}}});
+  return bad}
+R.spc=function(){var c=D.spc;
+  $('main').innerHTML='<div class="panel"><h2><i class="ti ti-chart-line"></i>Statistical process control</h2><div class="row"><label>Chart<select id="sT"><option value="imr">I-MR (single readings)</option><option value="xr">X-bar / R (subgroups)</option><option value="p">p chart (defectives)</option></select></label><label id="sNw">Subgroup size<select id="sN">'+[2,3,4,5,6,7,8,9,10].map(function(n){return '<option'+(n==c.n?' selected':'')+'>'+n+'</option>'}).join('')+'</select></label></div>'+
+  '<label class="muted" style="display:block;margin-top:10px" id="sLab"></label><textarea id="sD" rows="6"></textarea><p class="note">Points that break a rule are red. Rules used: 1 point beyond 3σ, 8 in a row on one side, 6 in a row rising or falling.</p><div class="res" id="sR"></div></div>';
+  $('sT').value=c.type;
+  function sync(){var p=c.type=='p';$('sNw').style.display=c.type=='xr'?'':'none';$('sLab').textContent=p?'One line per sample: defectives, sample size (e.g. 3,200)':'Measurements in time order'+(c.type=='xr'?' (grouped by subgroup size)':'');$('sD').value=p?c.p:c.data}
+  sync();$('sT').onchange=function(){c.type=this.value;save();sync();out()};$('sN').onchange=function(){c.n=+this.value;save();out()};
+  $('sD').oninput=function(){if(c.type=='p')c.p=this.value;else c.data=this.value;save();out()};
+  function list(b){return b.length?'<p><span class="pill bad">Out of control</span></p><ul class="note">'+b.map(function(x){return '<li>'+x[1]+'</li>'}).join('')+'</ul>':'<p><span class="pill ok">In control</span> <span class="note">No rule broken.</span></p>'}
+  function out(){var h='';
+    if(c.type=='imr'){var x=parseNums(c.data);if(x.length<5){$('sR').innerHTML='<p class="err">Enter at least 5 readings.</p>';return}
+      var mr=[];for(var i=1;i<x.length;i++)mr.push(Math.abs(x[i]-x[i-1]));var xb=mean(x),mrb=mean(mr);
+      $('sR').innerHTML='<div class="kpis">'+kpi('Mean',fm(xb,4))+kpi('UCL',fm(xb+2.66*mrb,4))+kpi('LCL',fm(xb-2.66*mrb,4))+kpi('MR-bar',fm(mrb,4))+'</div><div class="chart"><canvas id="sC1"></canvas></div><div id="sL1"></div><h2 style="margin-top:14px"><i class="ti ti-chart-line"></i>Moving range</h2><div class="chart"><canvas id="sC2"></canvas></div><div id="sL2"></div>';
+      $('sL1').innerHTML=list(ctl('sC1','Individual',x,xb,xb+2.66*mrb,xb-2.66*mrb));
+      var b2=ctl('sC2','Moving range',mr,mrb,3.267*mrb,0).filter(function(b){return /^Rule 1/.test(b[1])});$('sL2').innerHTML=list(b2.map(function(b){return [b[0],'Rule 1: moving range '+(b[0]+1)+' above UCL']}))}
+    else if(c.type=='xr'){var y=parseNums(c.data),n=+c.n,g=[];for(var j=0;j+n<=y.length;j+=n)g.push(y.slice(j,j+n));if(g.length<3){$('sR').innerHTML='<p class="err">Enter at least 3 subgroups of '+n+'.</p>';return}
+      var xs=g.map(mean),rs=g.map(function(s){return Math.max.apply(null,s)-Math.min.apply(null,s)}),xbb=mean(xs),rb=mean(rs),k=K[n];
+      $('sR').innerHTML='<div class="kpis">'+kpi('X-double-bar',fm(xbb,4))+kpi('UCL (X)',fm(xbb+k[0]*rb,4))+kpi('LCL (X)',fm(xbb-k[0]*rb,4))+kpi('R-bar',fm(rb,4))+kpi('UCL (R)',fm(k[2]*rb,4))+'</div><div class="chart"><canvas id="sC1"></canvas></div><div id="sL1"></div><h2 style="margin-top:14px"><i class="ti ti-chart-line"></i>Range</h2><div class="chart"><canvas id="sC2"></canvas></div><div id="sL2"></div>'+(y.length%n?'<p class="note">'+(y.length%n)+' reading(s) at the end did not fill a subgroup and were left out.</p>':'');
+      $('sL1').innerHTML=list(ctl('sC1','Subgroup mean',xs,xbb,xbb+k[0]*rb,xbb-k[0]*rb));
+      $('sL2').innerHTML=list(ctl('sC2','Range',rs,rb,k[2]*rb,k[1]*rb).filter(function(b){return /^Rule 1/.test(b[1])}))}
+    else{var rows=String(c.p||'').split(/\n/).map(function(l){return l.split(/[,;\s]+/).filter(Boolean).map(Number)}).filter(function(r){return r.length>=2&&r[1]>0&&r[0]>=0});
+      if(rows.length<3){$('sR').innerHTML='<p class="err">Enter at least 3 samples as: defectives, sample size.</p>';return}
+      var sd_=rows.reduce(function(s,r){return s+r[0]},0),sn=rows.reduce(function(s,r){return s+r[1]},0),pb=sd_/sn,pv=rows.map(function(r){return r[0]/r[1]}),u=rows.map(function(r){return Math.min(1,pb+3*Math.sqrt(pb*(1-pb)/r[1]))}),l=rows.map(function(r){return Math.max(0,pb-3*Math.sqrt(pb*(1-pb)/r[1]))});
+      $('sR').innerHTML='<div class="kpis">'+kpi('p-bar',fm(pb*100,2)+' %')+kpi('Samples',rows.length)+kpi('Total inspected',fm(sn))+kpi('Total defective',fm(sd_))+'</div><div class="chart"><canvas id="sC1"></canvas></div><div id="sL1"></div>';
+      $('sL1').innerHTML=list(ctl('sC1','Proportion defective',pv,pb,u,l))}}
+  out()};
+
+/* ---------- 3. DPMO / sigma ---------- */
+R.dpmo=function(){var c=D.dpmo;
+  $('main').innerHTML='<div class="panel"><h2><i class="ti ti-math-function"></i>DPMO and sigma level</h2><div class="row"><label>Defects found<input type="number" id="dD" value="'+esc(c.def)+'" style="width:120px"></label><label>Units inspected<input type="number" id="dU" value="'+esc(c.units)+'" style="width:120px"></label><label>Opportunities per unit<input type="number" id="dO" value="'+esc(c.opp)+'" style="width:120px"></label></div><div class="res" id="dR"></div></div>'+
+  '<div class="panel"><h2><i class="ti ti-arrows-exchange"></i>Sigma level to DPMO</h2><div class="row"><label>Sigma level<input type="number" step="0.1" id="dS" value="'+esc(c.sig)+'" style="width:120px"></label></div><div class="res" id="dR2"></div><p class="note">Uses the usual 1.5σ long-term shift (6σ = 3.4 DPMO).</p></div>';
+  ['dD','dU','dO','dS'].forEach(function(id){$(id).oninput=function(){c.def=+$('dD').value;c.units=+$('dU').value;c.opp=+$('dO').value;c.sig=+$('dS').value;save();out()}});
+  function out(){var u=c.units,o=c.opp,d=c.def;if(!(u>0&&o>0&&d>=0)){$('dR').innerHTML='<p class="err">Enter units and opportunities above 0.</p>'}else{
+      var dpu=d/u,dpo=d/(u*o),dpmo=dpo*1e6,sig=dpo>0?PhiInv(1-dpo)+1.5:Infinity;
+      $('dR').innerHTML='<div class="kpis">'+kpi('DPU',fm(dpu,4))+kpi('DPMO',fm(dpmo,0),dpmo<=6210?'ok':dpmo<=66807?'warn':'bad')+kpi('Process yield',fm((1-dpo)*100,3)+' %')+kpi('First-pass yield (e^-DPU)',fm(Math.exp(-dpu)*100,2)+' %')+kpi('Sigma level',isFinite(sig)?fm(sig,2):'above 6','ok')+'</div>'}
+    var s=+c.sig,p=1-Phi(s-1.5);$('dR2').innerHTML='<div class="kpis">'+kpi('DPMO',fm(p*1e6,1))+kpi('Yield',fm((1-p)*100,5)+' %')+'</div>'}
+  out()};
+
+/* ---------- 4. Pareto ---------- */
+R.pareto=function(){var c=D.pareto;
+  $('main').innerHTML='<div class="panel"><h2><i class="ti ti-chart-bar"></i>Pareto chart</h2><div class="row"><label>Title<input id="pN" value="'+esc(c.name)+'" style="width:260px"></label></div>'+
+  '<div class="tbl" style="margin-top:10px;max-height:none"><table class="et"><thead><tr><th>Category</th><th>Count</th><th></th></tr></thead><tbody id="pB"></tbody></table></div><div class="row" style="margin-top:8px"><button class="ghost" id="pA"><i class="ti ti-plus"></i> Add row</button><button class="ghost" id="pX"><i class="ti ti-download"></i> Excel</button></div><div class="res" id="pR"></div></div>';
+  $('pN').oninput=function(){c.name=this.value;save();out()};
+  function rows(){$('pB').innerHTML=c.rows.map(function(r,i){return '<tr><td><input data-i="'+i+'" data-k="0" value="'+esc(r[0])+'"></td><td class="s"><input type="number" min="0" data-i="'+i+'" data-k="1" value="'+esc(r[1])+'"></td><td><button class="ghost" data-x="'+i+'" style="padding:4px 8px"><i class="ti ti-x"></i></button></td></tr>'}).join('');
+    [].forEach.call($('pB').querySelectorAll('input'),function(e){e.oninput=function(){c.rows[+e.dataset.i][+e.dataset.k]=e.dataset.k=='1'?Math.max(0,+e.value||0):e.value;save();out()}});
+    [].forEach.call($('pB').querySelectorAll('[data-x]'),function(b){b.onclick=function(){c.rows.splice(+b.dataset.x,1);save();rows();out()}})}
+  $('pA').onclick=function(){c.rows.push(['New category',0]);save();rows();out()};
+  function sorted(){var a=c.rows.filter(function(r){return +r[1]>0}).slice().sort(function(x,y){return y[1]-x[1]}),t=a.reduce(function(s,r){return s+ +r[1]},0),cum=0;return {t:t,a:a.map(function(r){cum+= +r[1];return [r[0],+r[1],+r[1]/t*100,cum/t*100]})}}
+  $('pX').onclick=function(){var s=sorted();xlsx(c.name||'Pareto',[['Pareto',[['Category','Count','%','Cumulative %']].concat(s.a.map(function(r){return [r[0],r[1],+r[2].toFixed(1),+r[3].toFixed(1)]}))]])};
+  function out(){var s=sorted();if(!s.t){$('pR').innerHTML='<p class="err">Enter some counts.</p>';return}
+    var vf=[];for(var i=0;i<s.a.length;i++){vf.push(s.a[i]);if(s.a[i][3]>=80)break}
+    $('pR').innerHTML='<p><b>Vital few</b> ('+vf.length+' of '+s.a.length+' categories, '+fm(vf[vf.length-1][3],1)+' % of '+fm(s.t)+'): '+vf.map(function(r){return esc(r[0])}).join(', ')+'</p><div class="chart" style="height:340px"><canvas id="pC"></canvas></div>';
+    mkChart('pC',{data:{labels:s.a.map(function(r){return r[0]}),datasets:[{type:'bar',label:'Count',data:s.a.map(function(r){return r[1]}),backgroundColor:s.a.map(function(r,i){return i<vf.length?'#b42323':'#1d6fd6'}),yAxisID:'y'},{type:'line',label:'Cumulative %',data:s.a.map(function(r){return +r[3].toFixed(1)}),borderColor:'#f2a516',yAxisID:'y1'},{type:'line',label:'80 %',data:s.a.map(function(){return 80}),borderColor:'#13804b',borderDash:[6,4],pointRadius:0,yAxisID:'y1'}]},
+      options:{maintainAspectRatio:false,plugins:{legend:{position:'bottom'}},scales:{y:{beginAtZero:true},y1:{position:'right',min:0,max:100,grid:{drawOnChartArea:false},ticks:{callback:function(v){return v+' %'}}},x:{ticks:{maxRotation:50,autoSkip:false}}}}})}
+  rows();out()};
+
+/* ---------- shared "pick a study" bar ---------- */
+function picker(arr,idx,label,mk){return '<div class="list noprint">'+arr.map(function(x,i){return '<button class="'+(i==idx?'on':'')+'" data-p="'+i+'">'+esc(x.name||x.title||label+' '+(i+1))+'</button>'}).join('')+'<button class="ghost" data-new="1"><i class="ti ti-plus"></i> New '+label+'</button></div>'}
+function bindPicker(arr,set,mk){[].forEach.call($('main').querySelectorAll('[data-p]'),function(b){b.onclick=function(){set(+b.dataset.p)}});$('main').querySelector('[data-new]').onclick=function(){arr.push(mk());save();set(arr.length-1)}}
+
+/* ---------- 5. Fishbone + 5 Whys ---------- */
+var M6=['Man','Machine','Method','Material','Measurement','Environment'],FI=0;
+R.fish=function(){var A=D.fish;if(!A.length)A.push(newFish());if(FI>=A.length)FI=0;var c=A[FI];
+  $('main').innerHTML=picker(A,FI,'study')+'<div class="panel"><h2><i class="ti ti-fish-bone"></i>Fishbone (6M)</h2><div class="row noprint"><label>Study name<input id="fN" value="'+esc(c.name)+'" style="width:240px"></label><label style="flex:1;min-width:240px">Problem (the fish head)<input id="fP" value="'+esc(c.problem)+'"></label></div>'+
+  '<div class="g2 noprint" style="margin-top:10px">'+M6.map(function(k){return '<label class="muted">'+k+' (one cause per line)<textarea data-b="'+k+'" rows="3">'+esc(c.b[k]||'')+'</textarea></label>'}).join('')+'</div><div style="margin-top:12px" id="fS"></div></div>'+
+  '<div class="panel"><h2><i class="ti ti-help"></i>5 Whys</h2><div id="fW"></div><div class="row" style="margin-top:8px"><label style="flex:1;min-width:240px">Root cause<input id="fR" value="'+esc(c.root)+'"></label><label style="flex:1;min-width:240px">Action<input id="fA" value="'+esc(c.action)+'"></label></div>'+
+  '<div class="row noprint" style="margin-top:10px"><button class="ghost" onclick="window.print()"><i class="ti ti-printer"></i> Print / PDF</button><button class="ghost" id="fDel" style="color:var(--bad);border-color:var(--bad)"><i class="ti ti-trash"></i> Delete study</button></div></div>';
+  bindPicker(A,function(i){FI=i;R.fish()},newFish);
+  $('fW').innerHTML=[0,1,2,3,4].map(function(i){return '<label class="muted" style="display:block;margin-bottom:6px">Why '+(i+1)+'?<input data-w="'+i+'" value="'+esc(c.why[i]||'')+'" style="width:100%"></label>'}).join('');
+  $('fN').oninput=function(){c.name=this.value;save()};$('fP').oninput=function(){c.problem=this.value;save();svg()};$('fR').oninput=function(){c.root=this.value;save()};$('fA').oninput=function(){c.action=this.value;save()};
+  [].forEach.call($('main').querySelectorAll('[data-b]'),function(t){t.oninput=function(){c.b[t.dataset.b]=t.value;save();svg()}});
+  [].forEach.call($('main').querySelectorAll('[data-w]'),function(t){t.oninput=function(){c.why[+t.dataset.w]=t.value;save()}});
+  $('fDel').onclick=function(){if(!confirm('Delete this study?'))return;A.splice(FI,1);FI=0;save();R.fish()};
+  function svg(){var W=1000,H=520,y0=260,x0=40,xh=800,s='<svg class="fish" viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans,Arial" font-size="13">';
+    s+='<line x1="'+x0+'" y1="'+y0+'" x2="'+xh+'" y2="'+y0+'" stroke="#0b1f3a" stroke-width="4"/><rect x="'+xh+'" y="'+(y0-60)+'" width="190" height="120" rx="12" fill="#0b1f3a"/>';
+    s+=wrapT(c.problem||'Problem',xh+95,y0-30,'#fff',22,'middle',5,15);
+    M6.forEach(function(k,i){var top=i<3,col=i%3,xe=x0+90+col*250,xs=xe+130,ye=top?40:H-40;
+      s+='<line x1="'+xe+'" y1="'+ye+'" x2="'+xs+'" y2="'+y0+'" stroke="#1d6fd6" stroke-width="2.5"/><rect x="'+(xe-60)+'" y="'+(top?ye-30:ye)+'" width="120" height="28" rx="7" fill="#e7f0fc"/><text x="'+xe+'" y="'+(top?ye-11:ye+19)+'" text-anchor="middle" font-weight="700" fill="#0b1f3a">'+esc(k)+'</text>';
+      var cs=String(c.b[k]||'').split('\n').map(function(t){return t.trim()}).filter(Boolean).slice(0,6);
+      cs.forEach(function(t,j){var f=(j+1)/(cs.length+1),px=xe+(xs-xe)*f,py=ye+(y0-ye)*f;s+='<line x1="'+(px-70)+'" y1="'+py+'" x2="'+px+'" y2="'+py+'" stroke="#9db4d1"/>'+wrapT(t,px-74,py-3,'#14202f',14,'end',2,30)})});
+    $('fS').innerHTML=s+'</svg>'}
+  function wrapT(t,x,y,fill,lh,anchor,maxL,maxC){var w=String(t).split(' '),ls=[],l='';w.forEach(function(x){if((l+' '+x).trim().length>maxC){ls.push(l);l=x}else l=(l+' '+x).trim()});if(l)ls.push(l);ls=ls.slice(0,maxL);
+    return '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="'+fill+'" font-size="'+(anchor=='middle'?14:12)+'">'+ls.map(function(s,i){return '<tspan x="'+x+'" dy="'+(i?lh:0)+'">'+esc(s)+'</tspan>'}).join('')+'</text>'}
+  svg()};
+function newFish(){return {name:'New study',problem:'',b:{},why:['','','','',''],root:'',action:''}}
+
+/* ---------- 6. FMEA ---------- */
+var EI=0;
+R.fmea=function(){var A=D.fmea;if(!A.length)A.push({name:'New FMEA',rows:[]});if(EI>=A.length)EI=0;var c=A[EI];
+  $('main').innerHTML=picker(A,EI,'FMEA')+'<div class="panel"><h2><i class="ti ti-alert-triangle"></i>FMEA</h2><div class="row"><label>FMEA name<input id="eN" value="'+esc(c.name)+'" style="width:240px"></label><label>Action needed when RPN ≥<input type="number" id="eT" value="'+(D.fmeaT||100)+'" style="width:90px"></label></div>'+
+  '<p class="note">S = severity, O = occurrence, D = detection, each 1-10. RPN = S × O × D. Rows are ranked by RPN; any severity of 9 or 10 is flagged whatever the RPN.</p>'+
+  '<div class="tbl" style="max-height:none"><table class="et"><thead><tr><th>Process step</th><th>Failure mode</th><th>Effect</th><th>S</th><th>Cause</th><th>O</th><th>Current controls</th><th>D</th><th>RPN</th><th>Action</th><th>Owner</th><th>Due</th><th></th></tr></thead><tbody id="eB"></tbody></table></div>'+
+  '<div class="row" style="margin-top:8px"><button class="ghost" id="eA"><i class="ti ti-plus"></i> Add row</button><button class="ghost" id="eS"><i class="ti ti-sort-descending"></i> Rank by RPN</button><button class="ghost" id="eX"><i class="ti ti-download"></i> Excel</button><button class="ghost" id="eD" style="color:var(--bad);border-color:var(--bad)"><i class="ti ti-trash"></i> Delete FMEA</button></div><div class="res" id="eR"></div></div>';
+  bindPicker(A,function(i){EI=i;R.fmea()},function(){return {name:'New FMEA',rows:[]}});
+  var F=[['st','t'],['fm','t'],['ef','t'],['s','n'],['ca','t'],['o','n'],['ct','t'],['d','n'],['rpn','r'],['ac','t'],['ow','t'],['du','d']];
+  function rpn(r){return (+r.s||0)*(+r.o||0)*(+r.d||0)}
+  function rows(){var T=D.fmeaT||100;$('eB').innerHTML=c.rows.map(function(r,i){var v=rpn(r),cl=v>=T||+r.s>=9?(v>=2*T||+r.s>=9?'bad':'warn'):'ok';
+    return '<tr>'+F.map(function(f){if(f[1]=='r')return '<td><span class="pill '+cl+'" id="rp'+i+'">'+v+'</span></td>';if(f[1]=='n')return '<td class="s"><select data-i="'+i+'" data-k="'+f[0]+'">'+[1,2,3,4,5,6,7,8,9,10].map(function(n){return '<option'+(n==r[f[0]]?' selected':'')+'>'+n+'</option>'}).join('')+'</select></td>';
+      return '<td><input '+(f[1]=='d'?'type="date" ':'')+'data-i="'+i+'" data-k="'+f[0]+'" value="'+esc(r[f[0]])+'"></td>'}).join('')+'<td><button class="ghost" data-x="'+i+'" style="padding:4px 8px"><i class="ti ti-x"></i></button></td></tr>'}).join('');
+    [].forEach.call($('eB').querySelectorAll('input,select'),function(e){e.onchange=e.oninput=function(){var r=c.rows[+e.dataset.i];r[e.dataset.k]=e.tagName=='SELECT'?+e.value:e.value;save();if(e.tagName=='SELECT')rows();sum()}});
+    [].forEach.call($('eB').querySelectorAll('[data-x]'),function(b){b.onclick=function(){c.rows.splice(+b.dataset.x,1);save();rows();sum()}});sum()}
+  function sum(){var T=D.fmeaT||100,n=c.rows.filter(function(r){return rpn(r)>=T||+r.s>=9}).length,open=c.rows.filter(function(r){return (rpn(r)>=T||+r.s>=9)&&!String(r.ac||'').trim()}).length,top=c.rows.slice().sort(function(a,b){return rpn(b)-rpn(a)})[0];
+    $('eR').innerHTML='<div class="kpis">'+kpi('Failure modes',c.rows.length)+kpi('Need action',n,n?'warn':'ok')+kpi('No action written yet',open,open?'bad':'ok')+kpi('Highest RPN',top?rpn(top):'-')+'</div>'}
+  $('eN').oninput=function(){c.name=this.value;save()};$('eT').oninput=function(){D.fmeaT=+this.value||100;save();rows()};
+  $('eA').onclick=function(){c.rows.push({st:'',fm:'',ef:'',s:5,ca:'',o:5,ct:'',d:5,ac:'',ow:'',du:''});save();rows()};
+  $('eS').onclick=function(){c.rows.sort(function(a,b){return rpn(b)-rpn(a)});save();rows()};
+  $('eD').onclick=function(){if(!confirm('Delete this FMEA?'))return;A.splice(EI,1);EI=0;save();R.fmea()};
+  $('eX').onclick=function(){xlsx(c.name||'FMEA',[['FMEA',[['Process step','Failure mode','Effect','S','Cause','O','Current controls','D','RPN','Action','Owner','Due']].concat(c.rows.map(function(r){return [r.st,r.fm,r.ef,+r.s,r.ca,+r.o,r.ct,+r.d,rpn(r),r.ac,r.ow,r.du]}))]])};
+  rows()};
+
+/* ---------- 7. DMAIC / A3 ---------- */
+var AI=0,PH=['Define','Measure','Analyze','Improve','Control'];
+R.a3=function(){var A=D.a3;if(!A.length)A.push(newA3());if(AI>=A.length)AI=0;var c=A[AI];
+  function f(k,l,t){return '<label class="muted" style="display:block;margin-bottom:8px">'+l+(t?'<textarea data-k="'+k+'" rows="3">'+esc(c[k])+'</textarea>':'<input data-k="'+k+'" value="'+esc(c[k])+'" style="width:100%">')+'</label>'}
+  var bar='<div style="display:flex;gap:4px;margin:6px 0 12px">'+PH.map(function(p,i){var on=PH.indexOf(c.phase)>=i;return '<div style="flex:1;text-align:center;padding:6px 0;border-radius:8px;font-size:12.5px;font-weight:700;background:'+(on?'var(--navy)':'#eef2f7')+';color:'+(on?'#fff':'var(--mu)')+'">'+p+'</div>'}).join('')+'</div>';
+  $('main').innerHTML=picker(A,AI,'project')+'<div class="panel a3"><h2><i class="ti ti-file-text"></i>'+esc(c.title||'DMAIC project')+'</h2>'+bar+
+   '<div class="row noprint"><label>Phase now<select data-k="phase">'+PH.map(function(p){return '<option'+(p==c.phase?' selected':'')+'>'+p+'</option>'}).join('')+'</select></label></div>'+
+   '<div class="g2" style="margin-top:10px"><div>'+f('title','Project title')+f('owner','Owner / belt')+f('team','Team')+f('start','Start date')+
+   '<h3>Define</h3>'+f('problem','Problem statement',1)+f('goal','Goal (SMART)',1)+f('scope','Scope (in / out)',1)+f('d','Define notes (CTQs, SIPOC, voice of customer)',1)+
+   '<h3>Measure</h3>'+f('baseline','Baseline')+f('target','Target')+f('m','Measure notes (data plan, MSA, current capability)',1)+'</div><div>'+
+   '<h3>Analyze</h3>'+f('a','Root causes (link your fishbone, Pareto, 5 whys)',1)+'<h3>Improve</h3>'+f('i','Solutions, pilot and results',1)+
+   '<h3>Control</h3>'+f('c','Control plan, SPC, standard work, handover',1)+f('saving','Expected saving per year (SAR)')+'</div></div>'+
+   '<div class="row noprint" style="margin-top:10px"><button class="ghost" onclick="window.print()"><i class="ti ti-printer"></i> Print A3 / PDF</button><button class="ghost" id="aD" style="color:var(--bad);border-color:var(--bad)"><i class="ti ti-trash"></i> Delete project</button></div></div>';
+  bindPicker(A,function(i){AI=i;R.a3()},newA3);
+  [].forEach.call($('main').querySelectorAll('[data-k]'),function(e){e.oninput=e.onchange=function(){c[e.dataset.k]=e.value;save();if(e.dataset.k=='phase'||e.dataset.k=='title')R.a3()}});
+  $('aD').onclick=function(){if(!confirm('Delete this project?'))return;A.splice(AI,1);AI=0;save();R.a3()}};
+function newA3(){return {title:'New project',owner:'',team:'',start:'',phase:'Define',problem:'',goal:'',scope:'',baseline:'',target:'',saving:'',d:'',m:'',a:'',i:'',c:''}}
+
+/* ---------- 8. 5S audit + Kaizen log ---------- */
+var Q5={Sort:['Unneeded items removed from the area','Red-tag area used and cleared','Only the tools needed are at each station','No extra stock or WIP lying around','Aisles and exits clear'],
+ 'Set in order':['Every item has a labelled place','Floor markings clear and respected','Tools on shadow boards or within reach','Material flows first-in first-out','Anything can be found in 30 seconds'],
+ Shine:['Floor and machines clean','Cleaning schedule followed','Sources of dirt and leaks fixed','Machines checked while cleaning','Waste bins emptied and sorted'],
+ Standardize:['Standard work posted at each station','Visual controls up to date','5S checklist in daily use','Colour codes used the same way everywhere','Good practices copied to other areas'],
+ Sustain:['Audits done on schedule','Last audit actions closed','Team trained on 5S','Leaders walk the area (gemba)','Scores shown on the team board']};
+var SS=Object.keys(Q5),AUI=-1;
+R.five=function(){var A=D.audit,K=D.kaizen;
+  var hist=A.map(function(a,i){return '<tr><td>'+esc(a.dt)+'</td><td>'+esc(a.area)+'</td><td>'+esc(a.by)+'</td><td><b>'+fm(tot(a),0)+' %</b></td><td><button class="ghost" data-o="'+i+'" style="padding:4px 10px">Open</button></td></tr>'}).reverse().join('');
+  var a=AUI>=0?A[AUI]:{dt:new Date().toISOString().slice(0,10),area:'',by:'',sc:new Array(25).fill(null)};
+  $('main').innerHTML='<div class="panel"><h2><i class="ti ti-checklist"></i>5S audit'+(AUI>=0?' (editing)':'')+'</h2><div class="row"><label>Area<input id="vA" value="'+esc(a.area)+'" style="width:200px"></label><label>Auditor<input id="vB" value="'+esc(a.by)+'" style="width:180px"></label><label>Date<input type="date" id="vD" value="'+esc(a.dt)+'"></label></div>'+
+   '<p class="note">Score each item 0 (not done) to 4 (excellent).</p><div class="g2"><div>'+SS.map(function(s,si){return '<div class="sh">'+(si+1)+'. '+s+'</div><div class="q5">'+Q5[s].map(function(q,qi){var k=si*5+qi;return '<span>'+esc(q)+'</span><select data-q="'+k+'"><option value="">-</option>'+[0,1,2,3,4].map(function(n){return '<option'+(a.sc[k]===n?' selected':'')+'>'+n+'</option>'}).join('')+'</select>'}).join('')+'</div>'}).join('')+
+   '</div><div><div class="kpis" id="vK"></div><div class="chart" style="height:320px"><canvas id="vC"></canvas></div></div></div>'+
+   '<div class="row" style="margin-top:12px"><button id="vS"><i class="ti ti-device-floppy"></i> Save audit</button>'+(AUI>=0?'<button class="ghost" id="vN"><i class="ti ti-plus"></i> New audit</button><button class="ghost" id="vX" style="color:var(--bad);border-color:var(--bad)"><i class="ti ti-trash"></i> Delete</button>':'')+'<button class="ghost" onclick="window.print()"><i class="ti ti-printer"></i> Print</button></div><p class="err" id="vE"></p>'+
+   (A.length?'<h2 style="margin-top:16px"><i class="ti ti-history"></i>Past audits</h2><div class="tbl"><table><thead><tr><th>Date</th><th>Area</th><th>Auditor</th><th>Score</th><th></th></tr></thead><tbody>'+hist+'</tbody></table></div>':'')+'</div>'+
+   '<div class="panel"><h2><i class="ti ti-bulb"></i>Kaizen log</h2><div class="kpis" id="kK"></div><div class="tbl" style="max-height:none"><table class="et"><thead><tr><th>Date</th><th>Area</th><th>Problem</th><th>Before</th><th>After</th><th>Saving SAR/yr</th><th>Owner</th><th>Status</th><th></th></tr></thead><tbody id="kB"></tbody></table></div>'+
+   '<div class="row" style="margin-top:8px"><button class="ghost" id="kA"><i class="ti ti-plus"></i> Add kaizen</button><button class="ghost" id="kX"><i class="ti ti-download"></i> Excel</button></div></div>';
+  function pct(a,si){var s=a.sc.slice(si*5,si*5+5).filter(function(v){return v!==null&&v!==''});return s.length?s.reduce(function(x,y){return x+ +y},0)/(s.length*4)*100:0}
+  function tot(a){var s=a.sc.filter(function(v){return v!==null&&v!==''});return s.length?s.reduce(function(x,y){return x+ +y},0)/(s.length*4)*100:0}
+  function upd(){var t=tot(a);$('vK').innerHTML=kpi('Overall',fm(t,0)+' %',t>=80?'ok':t>=60?'warn':'bad')+SS.map(function(s,i){return kpi(s,fm(pct(a,i),0)+' %')}).join('');
+    mkChart('vC',{type:'radar',data:{labels:SS,datasets:[{label:a.area||'This audit',data:SS.map(function(s,i){return +pct(a,i).toFixed(0)}),borderColor:'#1d6fd6',backgroundColor:'rgba(29,111,214,.15)'}]},options:{maintainAspectRatio:false,scales:{r:{min:0,max:100,ticks:{stepSize:25}}},plugins:{legend:{display:false}}}})}
+  [].forEach.call($('main').querySelectorAll('[data-q]'),function(e){e.onchange=function(){a.sc[+e.dataset.q]=e.value===''?null:+e.value;upd()}});
+  $('vA').oninput=function(){a.area=this.value};$('vB').oninput=function(){a.by=this.value};$('vD').oninput=function(){a.dt=this.value};
+  $('vS').onclick=function(){if(!String(a.area).trim()){$('vE').textContent='Enter the area first.';return}if(a.sc.every(function(v){return v===null}))
+    {$('vE').textContent='Score at least one item.';return}if(AUI<0){A.push(a);AUI=A.length-1}save();R.five()};
+  if($('vN'))$('vN').onclick=function(){AUI=-1;R.five()};
+  if($('vX'))$('vX').onclick=function(){if(!confirm('Delete this audit?'))return;A.splice(AUI,1);AUI=-1;save();R.five()};
+  [].forEach.call($('main').querySelectorAll('[data-o]'),function(b){b.onclick=function(){AUI=+b.dataset.o;R.five()}});
+  var KF=[['dt','d'],['area','t'],['pr','t'],['bf','t'],['af','t'],['sv','n'],['ow','t'],['stt','s']];
+  function krows(){$('kB').innerHTML=K.map(function(r,i){return '<tr>'+KF.map(function(f){if(f[1]=='s')return '<td><select data-i="'+i+'" data-k="stt">'+['Idea','In progress','Done'].map(function(o){return '<option'+(o==r.stt?' selected':'')+'>'+o+'</option>'}).join('')+'</select></td>';
+      return '<td><input '+(f[1]=='d'?'type="date" ':f[1]=='n'?'type="number" ':'')+'data-i="'+i+'" data-k="'+f[0]+'" value="'+esc(r[f[0]])+'"></td>'}).join('')+'<td><button class="ghost" data-kx="'+i+'" style="padding:4px 8px"><i class="ti ti-x"></i></button></td></tr>'}).join('');
+    [].forEach.call($('kB').querySelectorAll('input,select'),function(e){e.oninput=e.onchange=function(){K[+e.dataset.i][e.dataset.k]=e.value;save();ksum()}});
+    [].forEach.call($('kB').querySelectorAll('[data-kx]'),function(b){b.onclick=function(){K.splice(+b.dataset.kx,1);save();krows()}});ksum()}
+  function ksum(){var done=K.filter(function(r){return r.stt=='Done'}),sv=done.reduce(function(s,r){return s+(+r.sv||0)},0);$('kK').innerHTML=kpi('Kaizens',K.length)+kpi('Done',done.length,'ok')+kpi('In progress',K.filter(function(r){return r.stt=='In progress'}).length,'warn')+kpi('Saving from done (SAR/yr)',fm(sv),'ok')}
+  $('kA').onclick=function(){K.push({dt:new Date().toISOString().slice(0,10),area:'',pr:'',bf:'',af:'',sv:'',ow:'',stt:'Idea'});save();krows()};
+  $('kX').onclick=function(){xlsx('Kaizen log',[['Kaizen',[['Date','Area','Problem','Before','After','Saving SAR/yr','Owner','Status']].concat(K.map(function(r){return [r.dt,r.area,r.pr,r.bf,r.af,+r.sv||0,r.ow,r.stt]}))]].concat(A.length?[['5S audits',[['Date','Area','Auditor','Overall %'].concat(SS.map(function(s){return s+' %'}))].concat(A.map(function(a){return [a.dt,a.area,a.by,+tot(a).toFixed(0)].concat(SS.map(function(s,i){return +pct(a,i).toFixed(0)}))}))]]:[]))};
+  upd();krows()};
+
+TAB=(location.hash||'').slice(1);if(!TABS.some(function(t){return t[0]==TAB}))TAB='cap';
+load();
+</script>
+<script>window.MZ_TOOL='Lean Six Sigma toolkit';</script>
+<script>window.MZ_TOOL="Lean Six Sigma toolkit";</script><!-- Mohamed Zakaria tools: shared login screen (email code) and activity logger.
+     Set window.MZ_TOOL = 'Tool name' before including this. Events go to the hub's log (Google Sheet). -->
+<style>
+#mzlg{position:fixed;inset:0;z-index:99999;background:rgba(8,20,38,.92);display:flex;align-items:center;justify-content:center;padding:16px;font-family:'DM Sans',system-ui,sans-serif}
+#mzlg .bx{background:#fff;color:#14202f;border-radius:16px;max-width:380px;width:100%;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+#mzlg h2{margin:0 0 4px;font-size:20px}
+#mzlg p{margin:0 0 16px;color:#5d6b7d;font-size:13px;line-height:1.5}
+#mzlg label{display:block;font-size:12px;color:#5d6b7d;margin:10px 0 4px}
+#mzlg input{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid #d6dde8;border-radius:9px}
+#mzlg button{width:100%;margin-top:16px;font:inherit;font-weight:600;font-size:15px;padding:12px;border:none;border-radius:10px;background:#0b1f3a;color:#fff;cursor:pointer}
+#mzlg .er{color:#b42323;font-size:13px;min-height:18px;margin-top:8px}
+#mzlg .nt{font-size:11px;color:#7b8798;margin-top:12px;line-height:1.4}
+#mzme{position:fixed;right:10px;bottom:10px;z-index:9999;background:#0b1f3a;color:#fff;font:12px 'DM Sans',system-ui,sans-serif;padding:6px 10px;border-radius:20px;display:none;align-items:center;gap:8px;opacity:.9}
+#mzme a{color:#f2a516;cursor:pointer;text-decoration:none}
+</style>
+<div id="mzlg" style="display:none"><form class="bx" id="mzlf" autocomplete="on">
+  <h2>Welcome</h2>
+  <div id="mzs1">
+  <p>Mohamed Zakaria tools are for the project team. Tell us who you are and we'll email you a 6-digit code.</p>
+  <label for="mzn">Full name *</label><input id="mzn" name="name" autocomplete="name" required maxlength="80">
+  <label for="mzc">Company *</label><input id="mzc" name="organization" autocomplete="organization" required maxlength="80">
+  <label for="mze">Work email *</label><input id="mze" name="email" type="email" autocomplete="email" required maxlength="120">
+  </div>
+  <div id="mzs2" style="display:none">
+  <p>We sent a code to <b id="mzto"></b>. It expires in 10 minutes. Check your spam folder if you don't see it.</p>
+  <label for="mzk">6-digit code *</label><input id="mzk" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}">
+  <div style="font-size:12px;margin-top:8px"><a id="mzre" style="color:#1f5fae;cursor:pointer">Send a new code</a> · <a id="mzbk" style="color:#1f5fae;cursor:pointer">Change email</a></div>
+  </div>
+  <div class="er" id="mzer"></div>
+  <button type="submit" id="mzgo">Email me a code</button>
+  <div class="nt">Your name, company and what you do in the tools (pages opened, file names, buttons used) are logged for access control. File contents are never sent.</div>
+</form></div>
+<div id="mzme"><span id="mzwho"></span><a id="mzout">Log out</a></div>
+<script>
+(function(){
+  var LOG_URL = 'https://script.google.com/macros/s/AKfycby-eXTtRmtSANs6RhXNKge28mqydNLKMsjGfY71a9M1Enlt8Ok8imIAqnb-yZguAWbytw/exec';
+  var KEY = 'mz_user_v2', TOOL = window.MZ_TOOL || document.title || 'Tool', DAYS = 14;
+  var sid = Math.random().toString(36).slice(2, 10), t0 = Date.now(), act = Date.now(), user = null, last = {}, pend = null, busy = false;
+  function $(id){ return document.getElementById(id); }
+  function load(){ try { var u = JSON.parse(localStorage.getItem(KEY)); if (u && u.email && u.tok && Date.now() - u.ts < DAYS * 864e5) return u; } catch (e) {} return null; }
+  function save(u){ try { localStorage.setItem(KEY, JSON.stringify(u)); localStorage.removeItem('mz_user_v1'); } catch (e) {} }
+  function enc(u){ try { return btoa(unescape(encodeURIComponent(JSON.stringify({ n: u.name, c: u.company, e: u.email, t: u.tok })))); } catch (e) { return ''; } }
+  function dec(s){ try { var o = JSON.parse(decodeURIComponent(escape(atob(s)))); if (o.e && o.t) return { name: o.n, company: o.c, email: o.e, tok: o.t, ts: Date.now() }; } catch (e) {} return null; }
+  /* Calls the hub (JSONP), used for the email code */
+  function call(q, cb){
+    var name = 'mzcb' + Math.random().toString(36).slice(2, 9), sc = document.createElement('script'), done = false;
+    var tm = setTimeout(function(){ if (!done) { done = true; cb({ ok: false, msg: 'No answer from the server. Check your connection and try again.' }); } }, 25000);
+    window[name] = function(r){ if (done) return; done = true; clearTimeout(tm); try { delete window[name]; } catch (e) {} sc.remove(); cb(r || {}); };
+    sc.onerror = function(){ window[name]({ ok: false, msg: 'Could not reach the server. Try again.' }); };
+    sc.src = LOG_URL + '?' + q + '&cb=' + name + '&_=' + Date.now(); document.head.appendChild(sc);
+  }
+  function mins(){ return Math.max(0, Math.round((Math.min(Date.now(), act + 60000) - t0) / 60000)); }
+  function send(action, detail, beacon){
+    if (!user) return;
+    var ev = { tool: TOOL, action: action, detail: String(detail || '').slice(0, 500), name: user.name, company: user.company, email: user.email, tok: user.tok, sid: sid, ua: navigator.userAgent.slice(0, 160) };
+    var body = JSON.stringify(ev);
+    try {
+      if (beacon && navigator.sendBeacon) { navigator.sendBeacon(LOG_URL, new Blob([body], { type: 'text/plain' })); return; }
+      fetch(LOG_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: body, keepalive: true });
+    } catch (e) {}
+  }
+  window.mzLog = function(action, detail){ var k = action + '|' + detail, n = Date.now(); if (last[k] && n - last[k] < 2500) return; last[k] = n; send(action, detail); };
+  ['click', 'keydown', 'scroll', 'touchstart', 'change'].forEach(function(ev){ document.addEventListener(ev, function(){ act = Date.now(); }, { passive: true, capture: true }); });
+  function start(how){
+    $('mzlg').style.display = 'none';
+    $('mzwho').textContent = user.name + ' · ' + user.company;
+    $('mzme').style.display = 'flex';
+    if (how) send('login', how);
+    send('open', TOOL);
+    document.querySelectorAll('a[href*="script.google.com/macros/s/"]').forEach(function(a){
+      a.addEventListener('click', function(){ try { var u = new URL(a.href); u.searchParams.set('u', enc(user)); a.href = u.toString(); } catch (e) {} });
+    });
+  }
+  function step(n){ $('mzs1').style.display = n == 1 ? '' : 'none'; $('mzs2').style.display = n == 2 ? '' : 'none'; $('mzgo').textContent = n == 1 ? 'Email me a code' : 'Verify and continue'; $('mzer').textContent = ''; setTimeout(function(){ (n == 1 ? $('mzn') : $('mzk')).focus(); }, 50); }
+  function sendCode(){
+    if (busy) return; busy = true; $('mzer').textContent = 'Sending the code...';
+    call('otp=send&email=' + encodeURIComponent(pend.email) + '&name=' + encodeURIComponent(pend.name), function(r){
+      busy = false;
+      if (r.ok) { $('mzto').textContent = pend.email; step(2); } else $('mzer').textContent = r.msg || 'Could not send the code.';
+    });
+  }
+  $('mzlf').addEventListener('submit', function(e){
+    e.preventDefault(); if (busy) return;
+    if ($('mzs2').style.display == 'none') {
+      var n = $('mzn').value.trim(), c = $('mzc').value.trim(), m = $('mze').value.trim().toLowerCase();
+      if (!n || !c || !m) { $('mzer').textContent = 'Fill in your name, company and email.'; return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)) { $('mzer').textContent = 'Check your email address.'; $('mze').focus(); return; }
+      pend = { name: n, company: c, email: m }; sendCode(); return;
+    }
+    var k = $('mzk').value.replace(/\D/g, '');
+    if (k.length != 6) { $('mzer').textContent = 'Enter the 6 digits from the email.'; return; }
+    busy = true; $('mzer').textContent = 'Checking...';
+    call('otp=check&email=' + encodeURIComponent(pend.email) + '&code=' + k, function(r){
+      busy = false;
+      if (!r.ok) { $('mzer').textContent = r.msg || 'Wrong code.'; return; }
+      user = { name: pend.name, company: pend.company, email: pend.email, tok: r.tok, ts: Date.now() }; save(user); start('email code');
+    });
+  });
+  $('mzre').addEventListener('click', function(){ if (pend) sendCode(); });
+  $('mzbk').addEventListener('click', function(){ step(1); });
+  $('mzout').addEventListener('click', function(){ send('logout', mins() + ' min'); try { localStorage.removeItem(KEY); } catch (e) {} user = null; $('mzme').style.display = 'none'; ask(); });
+  function ask(){ $('mzlg').style.display = 'flex'; try { var o = JSON.parse(localStorage.getItem('mz_user_v1') || '{}'); if (o.name && !$('mzn').value) { $('mzn').value = o.name; $('mzc').value = o.company || ''; $('mze').value = o.email || ''; } } catch (e) {} step(1); }
+  user = load();
+  function viaUrl(cb){ try { google.script.url.getLocation(function(l){ cb(l && l.parameter && l.parameter.u); }); } catch (e) { cb(null); } }
+  if (user) start(''); else viaUrl(function(u){ var p = u && dec(u); if (p) { user = p; save(user); start('link from hub'); } else ask(); });
+  /* Generic activity: files chosen and buttons used (inside [data-mz-ignore] is skipped) */
+  document.addEventListener('change', function(e){
+    var t = e.target; if (!t || t.type !== 'file' || !t.files || !t.files.length) return;
+    window.mzLog('file', t.files.length + ' file(s): ' + [].map.call(t.files, function(f){ return f.name; }).join(', '));
+  }, true);
+  document.addEventListener('drop', function(e){
+    var f = e.dataTransfer && e.dataTransfer.files; if (!f || !f.length) return;
+    window.mzLog('file', f.length + ' file(s) dropped: ' + [].map.call(f, function(x){ return x.name; }).join(', '));
+  }, true);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('button, a.btn, a.go, [role=button]');
+    if (!b || b.closest('#mzlg, #mzme, [data-mz-ignore]')) return;
+    var txt = (b.innerText || b.getAttribute('aria-label') || b.value || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+    var card = b.closest('.card, article, .panel'), ttl = card && card.querySelector('b, h2, h3');
+    if (txt) window.mzLog('click', txt + (ttl ? ' → ' + ttl.innerText.replace(/\s+/g, ' ').trim().slice(0, 60) : ''));
+  }, true);
+  window.addEventListener('pagehide', function(){ if (user) send('close', mins() + ' min active', true); });
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Energy waste finder | Mohamed Zakaria Tools</title><meta name="viewport" content="width=device-width, initial-scale=1"><!-- GitHub copy of a Mohamed Zakaria Tools page; built by build.py --><script>window.MZ_API="https://script.google.com/macros/s/AKfycby-eXTtRmtSANs6RhXNKge28mqydNLKMsjGfY71a9M1Enlt8Ok8imIAqnb-yZguAWbytw/exec";window.MZ_HOME="../";</script><script src="../gas.js"></script><link rel="icon" href="../photo.jpg"><base target="_top">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--navy:#0b1f3a;--navy2:#132d52;--bg:#f3f5f9;--card:#fff;--tx:#14202f;--mu:#5d6b7d;--bd:#e1e6ee;--ac:#1d6fd6;--acbg:#e7f0fc;--gold:#f2a516;--ok:#13804b;--okbg:#e3f5ea;--warn:#a05a00;--warnbg:#fff2dc;--bad:#b42323;--badbg:#fde8e8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'DM Sans',system-ui,sans-serif;font-size:15px}
+a{color:var(--ac)}
+.topbar{background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px}
+.topbar a{color:#cfe0f7;text-decoration:none;font-size:14px;display:flex;align-items:center;gap:4px}
+.topbar h1{margin:0;font-size:18px;font-weight:500}
+.topbar .sp{flex:1}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 48px}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;margin-bottom:16px}
+.panel h2{margin:0 0 10px;font-size:16px;font-weight:500;display:flex;align-items:center;gap:8px}
+.panel h2 i{color:var(--ac);font-size:20px}
+.muted{color:var(--mu);font-size:13px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.row>label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mu)}
+input,select,textarea{font:inherit;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:#fff;color:var(--tx)}
+input[type=checkbox]{width:auto;padding:0}
+button,.btn{font:inherit;font-weight:500;padding:9px 16px;border-radius:9px;border:1px solid var(--ac);background:var(--ac);color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+button.ghost,.btn.ghost{background:#fff;color:var(--ac)}
+button:disabled{opacity:.5;cursor:default}
+.drop{border:2px dashed #b9c7da;border-radius:12px;padding:22px;text-align:center;color:var(--mu);cursor:pointer;background:#fafcff}
+.drop.over{border-color:var(--ac);background:var(--acbg)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.kpi .l{font-size:12px;color:var(--mu)}
+.kpi .v{font-size:24px;font-weight:700;margin-top:4px}
+.kpi.bad .v{color:var(--bad)}.kpi.warn .v{color:var(--warn)}.kpi.ok .v{color:var(--ok)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{background:#f7f9fc;font-weight:500;color:var(--mu);position:sticky;top:0}
+.tbl{max-height:460px;overflow:auto;border:1px solid var(--bd);border-radius:10px}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:6px;font-weight:500}
+.pill.bad{background:var(--badbg);color:var(--bad)}.pill.warn{background:var(--warnbg);color:var(--warn)}.pill.ok{background:var(--okbg);color:var(--ok)}.pill.info{background:var(--acbg);color:var(--ac)}
+.err{color:var(--bad);font-size:13px;margin-top:6px}
+.hide{display:none!important}
+pre.code{background:#0f1b2d;color:#d8e4f5;font-family:'JetBrains Mono',monospace;font-size:12.5px;padding:14px;border-radius:10px;overflow:auto;white-space:pre}
+.foot{text-align:center;font-size:12px;color:var(--mu);margin-top:28px}
+@media(max-width:600px){.topbar h1{font-size:16px}.wrap{padding:14px 10px 40px}}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head><body>
+<div class="topbar"><a href="../"><i class="ti ti-arrow-left"></i> All tools</a><span class="sp"></span><h1><i class="ti ti-bolt"></i> Energy waste finder</h1><span class="sp"></span></div>
+<div class="wrap">
+  <div class="panel">
+    <h2><i class="ti ti-upload"></i>1. Load Niagara history exports</h2>
+    <p class="muted">Export each history (or a multi-point history table) from Workbench to CSV and drop them all here: fan status, valve outputs, supply air temp and setpoint, room temps, kW meters. Name files like <b>AHU-01_FAN_STS.csv</b> so I can group them by equipment. Everything runs in your browser.</p>
+    <div class="drop" id="drop"><i class="ti ti-chart-line" style="font-size:30px"></i><br>Drop history CSV files here or tap to choose<input type="file" id="file" accept=".csv,.txt" multiple class="hide"></div>
+    <div class="row" style="margin-top:10px"><button class="ghost" id="demo"><i class="ti ti-flask"></i> Try with sample data</button><span class="muted" id="loaded"></span></div>
+    <div class="err" id="err"></div>
+  </div>
+
+  <div class="panel hide" id="cfgP">
+    <h2><i class="ti ti-adjustments"></i>2. Check what each point is</h2>
+    <div class="tbl" style="max-height:360px"><table id="tSer"></table></div>
+    <h2 style="margin-top:18px"><i class="ti ti-calendar-time"></i>Occupied hours and tariff</h2>
+    <div class="row">
+      <label>Occupied days<span id="days"></span></label>
+      <label>From<input type="time" id="occS" value="07:00"></label>
+      <label>To<input type="time" id="occE" value="19:00"></label>
+      <label>Tariff (SAR/kWh)<input type="number" id="tariff" value="0.20" step="0.01" style="width:100px"></label>
+    </div>
+    <h2 style="margin-top:18px"><i class="ti ti-engine"></i>Equipment ratings (edit to match the schedule)</h2>
+    <div class="tbl" style="max-height:300px"><table id="tEq"></table></div>
+    <p class="muted">Cooling kW = chiller-plant electrical kW this unit draws at 100 % valve (about 0.7 kW per ton of coil capacity). Set it to 0 to leave cooling out of the cost.</p>
+    <div class="row" style="margin-top:8px"><button id="run"><i class="ti ti-search"></i> Find waste</button></div>
+  </div>
+
+  <div id="out" class="hide">
+    <div class="kpis" id="kpis"></div>
+    <div class="panel"><h2><i class="ti ti-coin"></i>Estimated waste per equipment (SAR per year)</h2><div style="height:280px"><canvas id="chart"></canvas></div></div>
+    <div class="panel"><h2><i class="ti ti-alert-triangle"></i>Findings</h2><div class="tbl"><table id="tFind"></table></div></div>
+    <div class="row"><button id="xls"><i class="ti ti-download"></i> Download Excel report</button></div>
+    <p class="muted" style="margin-top:10px">Costs are estimates from the ratings above and the trend data. Niagara change-of-value histories are held at their last value until the next record. Check findings on site before acting.</p>
+  </div>
+  <p class="foot">Mohamed Zakaria tools</p>
+</div>
+<script>
+var SER=[],RES=null,chart=null;
+var ROLES=[['ign','Ignore'],['fsts','Fan status'],['fcmd','Fan command'],['clg','Cooling valve %'],['htg','Heating valve %'],['sat','Supply air temp'],['satsp','Supply air temp setpoint'],['rmt','Room temp'],['rmsp','Room temp setpoint'],['kw','Power kW']];
+var DAYN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],OCCD=[1,1,1,1,1,0,0];
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var MON={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+function parseTs(s){
+  if(s==null)return NaN;s=String(s).trim();if(!s)return NaN;
+  var m=s.match(/^(\d{1,2})-([A-Za-z]{3})-(\d{2,4})\s+(\d{1,2}):(\d{2})(?::(\d{2}))?(?:\.\d+)?\s*(AM|PM)?/i);
+  if(m){var y=+m[3];if(y<100)y+=2000;var h=+m[4];if(m[7]){var pm=/pm/i.test(m[7]);if(h==12)h=pm?12:0;else if(pm)h+=12;}return new Date(y,MON[m[2].toLowerCase()],+m[1],h,+m[5],+(m[6]||0)).getTime();}
+  m=s.match(/^(\d{1,2})[\/.](\d{1,2})[\/.](\d{4})\s+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?/i);
+  if(m){var h2=+m[4];if(m[7]){var p2=/pm/i.test(m[7]);if(h2==12)h2=p2?12:0;else if(p2)h2+=12;}return new Date(+m[3],+m[2]-1,+m[1],h2,+m[5],+(m[6]||0)).getTime();}
+  m=s.match(/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2}))?/);
+  if(m)return new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+(m[6]||0)).getTime();
+  return Date.parse(s.replace(/\s+[A-Z]{2,5}$/,''));
+}
+function val(v){if(v==null)return NaN;v=String(v).trim();if(/^(true|on|active|running|run|start|open|occupied|1)\b/i.test(v))return 1;if(/^(false|off|inactive|stopped|stop|closed|unoccupied|0)\b/i.test(v))return 0;var n=parseFloat(v.replace(/[^\d.\-eE]/g,''));return n}
+function guessRole(n){n=n.toUpperCase();
+  if(/K?W(H)?\b|POWER|KW_/.test(n)&&!/SW/.test(n))return 'kw';
+  if(/SAT.?SP|SA.?T.?SP|SUP.*SP|SAT_SET/.test(n))return 'satsp';
+  if(/(RM|ROOM|SPACE|ZN|ZONE).*(SP|SET)/.test(n))return 'rmsp';
+  if(/\bSAT\b|SAT$|_SAT|SUPPLY.?(AIR)?.?TEMP|SA_T/.test(n))return 'sat';
+  if(/(RM|ROOM|SPACE|ZN|ZONE).*T(EMP)?|RAT\b/.test(n))return 'rmt';
+  if(/CHW|CLG|COOL|\bCW/.test(n))return 'clg';
+  if(/(^|[^C])HW|HTG|HEAT|REHEAT/.test(n))return 'htg';
+  if(/VLV|VALVE/.test(n))return 'clg';
+  if(/(STS|STATUS|RUN|FB)/.test(n)&&!/VLV|VALVE|SPD|SPEED/.test(n))return 'fsts';
+  if(/(CMD|START|S\/S|SS)/.test(n)&&!/VLV|VALVE|SPD|SPEED/.test(n))return 'fcmd';
+  return 'ign'}
+var PTW=/^(FAN|STS|STATUS|CMD|CHW|HW|VLV|VALVE|SAT|SP|SET|SETP|RM|ROOM|TEMP|T|KW|POWER|SA|RA|RAT|CLG|HTG|RUN|FB|SPD|SPEED|OUT|PCT|ZN|ZONE|SPACE)$/i;
+function guessEq(n){var s=n.replace(/\.(csv|txt)$/i,'');var p=s.split(/[\/|]/).filter(Boolean);if(p.length>1)return p[p.length-2];var q=s.split(/[_ ]/);while(q.length>1&&PTW.test(q[q.length-1]))q.pop();return q.join('_')}
+function addFile(txt,name){
+  var d=Papa.parse(txt.replace(/^﻿/,''),{skipEmptyLines:true}).data;if(!d.length)return;
+  var hi=-1;for(var i=0;i<Math.min(15,d.length);i++){if(d[i].some(function(c){return /time ?stamp|^date|^time/i.test(String(c).trim())})){hi=i;break}}
+  if(hi<0)return;var h=d[hi].map(function(c){return String(c).trim()});
+  var ti=h.findIndex(function(c){return /time ?stamp|^date|^time/i.test(c)});
+  var cols=h.map(function(c,i){return i}).filter(function(i){return i!=ti&&!/trend ?flags|^status$|^flags$/i.test(h[i])});
+  var base=name.replace(/\.(csv|txt)$/i,'');
+  cols.forEach(function(ci){
+    var nm=(cols.length==1||/^value/i.test(h[ci]))?base:h[ci];var pts=[];
+    for(var j=hi+1;j<d.length;j++){var t=parseTs(d[j][ti]),v=val(d[j][ci]);if(!isNaN(t)&&!isNaN(v))pts.push([t,v])}
+    if(pts.length>1){pts.sort(function(a,b){return a[0]-b[0]});SER.push({name:nm,pts:pts,role:guessRole(nm),eq:guessEq(nm)})}
+  });
+}
+function showCfg(){
+  $('cfgP').classList.remove('hide');
+  $('loaded').textContent=SER.length+' points loaded';
+  $('tSer').innerHTML='<tr><th>Point</th><th>Records</th><th>From</th><th>To</th><th>Equipment</th><th>What it is</th></tr>'+SER.map(function(s,i){return '<tr><td><b>'+esc(s.name)+'</b></td><td>'+s.pts.length+'</td><td>'+new Date(s.pts[0][0]).toLocaleDateString('en-GB')+'</td><td>'+new Date(s.pts[s.pts.length-1][0]).toLocaleDateString('en-GB')+'</td><td><input data-i="'+i+'" class="eq" value="'+esc(s.eq)+'" style="width:150px"></td><td><select data-i="'+i+'" class="role">'+ROLES.map(function(r){return '<option value="'+r[0]+'"'+(r[0]==s.role?' selected':'')+'>'+r[1]+'</option>'}).join('')+'</select></td></tr>'}).join('');
+  document.querySelectorAll('.eq').forEach(function(e){e.onchange=function(){SER[e.dataset.i].eq=e.value;eqTable()}});
+  document.querySelectorAll('.role').forEach(function(e){e.onchange=function(){SER[e.dataset.i].role=e.value}});
+  $('days').innerHTML=DAYN.map(function(d,i){return '<span style="margin-right:6px;color:var(--tx)"><input type="checkbox" class="dchk" data-i="'+i+'"'+(OCCD[i]?' checked':'')+'> '+d+'</span>'}).join('');
+  eqTable();
+}
+var EQR={};
+function eqTable(){
+  var eqs=[];SER.forEach(function(s){if(eqs.indexOf(s.eq)<0)eqs.push(s.eq)});
+  eqs.forEach(function(e){if(!EQR[e]){var fcu=/FCU/i.test(e);EQR[e]={fan:fcu?0.15:5.5,cool:fcu?1.5:15}}});
+  $('tEq').innerHTML='<tr><th>Equipment</th><th>Fan kW</th><th>Cooling kW at 100 % valve</th></tr>'+eqs.map(function(e){return '<tr><td><b>'+esc(e)+'</b></td><td><input type="number" step="0.1" class="ef" data-e="'+esc(e)+'" value="'+EQR[e].fan+'" style="width:90px"></td><td><input type="number" step="0.5" class="ec" data-e="'+esc(e)+'" value="'+EQR[e].cool+'" style="width:90px"></td></tr>'}).join('');
+  document.querySelectorAll('.ef').forEach(function(x){x.onchange=function(){EQR[x.dataset.e].fan=+x.value}});
+  document.querySelectorAll('.ec').forEach(function(x){x.onchange=function(){EQR[x.dataset.e].cool=+x.value}});
+}
+function files(fl){$('err').textContent='';var n=fl.length,done=0;if(!n)return;Array.prototype.forEach.call(fl,function(f){var rd=new FileReader();rd.onload=function(){addFile(rd.result,f.name);if(++done==n){if(!SER.length){$('err').textContent='I could not find a Timestamp column with values in those files.';return}showCfg()}};rd.readAsText(f)})}
+$('drop').onclick=function(){$('file').click()};
+$('file').onchange=function(e){SER=[];EQR={};files(e.target.files)};
+['dragover','dragenter'].forEach(function(ev){$('drop').addEventListener(ev,function(e){e.preventDefault();$('drop').classList.add('over')})});
+['dragleave','drop'].forEach(function(ev){$('drop').addEventListener(ev,function(e){e.preventDefault();$('drop').classList.remove('over')})});
+$('drop').addEventListener('drop',function(e){SER=[];EQR={};files(e.dataTransfer.files)});
+
+/* step-hold value of a series at time t */
+function at(s,t){var p=s.pts,lo=0,hi=p.length-1;if(t<p[0][0]||t>p[hi][0]+864e5)return NaN;while(lo<hi){var mid=(lo+hi+1)>>1;if(p[mid][0]<=t)lo=mid;else hi=mid-1}return p[lo][1]}
+function run(){
+  $('err').textContent='';
+  var occd=[];document.querySelectorAll('.dchk').forEach(function(c){occd[+c.dataset.i]=c.checked});
+  var os=$('occS').value.split(':'),oe=$('occE').value.split(':'),occS=+os[0]*60+ +os[1],occE=+oe[0]*60+ +oe[1],tariff=+$('tariff').value||0.2;
+  var eqs={};SER.forEach(function(s){if(s.role=='ign')return;(eqs[s.eq]=eqs[s.eq]||{})[s.role]=s});
+  var F=[],EQ=[],gT0=Infinity,gT1=-Infinity;
+  Object.keys(eqs).forEach(function(e){
+    var r=eqs[e],all=Object.keys(r).map(function(k){return r[k]});
+    var t0=Math.max.apply(null,all.map(function(s){return s.pts[0][0]})),t1=Math.min.apply(null,all.map(function(s){return s.pts[s.pts.length-1][0]}));
+    if(!(t1>t0)){t0=Math.min.apply(null,all.map(function(s){return s.pts[0][0]}));t1=Math.max.apply(null,all.map(function(s){return s.pts[s.pts.length-1][0]}))}
+    t0=Math.ceil(t0/900e3)*900e3;gT0=Math.min(gT0,t0);gT1=Math.max(gT1,t1);
+    var R=EQR[e]||{fan:0,cool:0},days=(t1-t0)/864e5,yr=days>0?365/days:0;
+    var fan=r.fsts||r.fcmd,st={n:0,run:0,oohH:0,oohKwh:0,oohCool:0,simH:0,simKwh:0,sat95:0,satMiss:0,satN:0,rev:0,lastDir:0,lastV:NaN,rmCold:0,rmN:0,mism:0,kwOoh:0};
+    for(var t=t0;t<=t1;t+=900e3){
+      st.n++;var d=new Date(t),mins=d.getHours()*60+d.getMinutes(),occ=occd[d.getDay()]&&mins>=occS&&mins<occE;
+      var on=fan?at(fan,t)>=0.5:(r.clg?at(r.clg,t)>1:false);
+      var c=r.clg?at(r.clg,t):NaN,h=r.htg?at(r.htg,t):NaN;
+      if(on)st.run++;
+      if(on&&!occ){st.oohH+=0.25;st.oohKwh+=R.fan*0.25;if(!isNaN(c))st.oohCool+=c/100*R.cool*0.25;if(r.kw){var k=at(r.kw,t);if(!isNaN(k))st.kwOoh+=k*0.25}}
+      if(c>10&&h>10){st.simH+=0.25;st.simKwh+=Math.min(c,h)/100*R.cool*0.25}
+      if(on&&!isNaN(c)){if(c>=95)st.sat95++;if(!isNaN(st.lastV)){var dv=c-st.lastV;if(Math.abs(dv)>=5){var dir=dv>0?1:-1;if(st.lastDir&&dir!=st.lastDir)st.rev++;st.lastDir=dir}}st.lastV=c}
+      if(on&&r.sat&&r.satsp){var a=at(r.sat,t),b=at(r.satsp,t);if(!isNaN(a)&&!isNaN(b)){st.satN++;if(Math.abs(a-b)>2)st.satMiss++}}
+      if(occ&&r.rmt){var rt=at(r.rmt,t),sp=r.rmsp?at(r.rmsp,t):23;if(!isNaN(rt)){st.rmN++;if(rt<sp-1.5)st.rmCold++}}
+      if(r.fcmd&&r.fsts){if(at(r.fcmd,t)<0.5&&at(r.fsts,t)>=0.5)st.mism+=0.25}
+    }
+    var runH=st.run*0.25,oohKwh=r.kw?st.kwOoh:st.oohKwh+st.oohCool,oohSar=oohKwh*tariff,simSar=st.simKwh*tariff;
+    function add(sev,type,detail,fix,sar){F.push({eq:e,sev:sev,type:type,detail:detail,fix:fix,sar:sar||0,sarYr:(sar||0)*yr})}
+    if(st.oohH>=1)add(st.oohH/days>4?'bad':'warn','Running out of hours',st.oohH.toFixed(1)+' h outside the occupied schedule ('+(st.oohH/days).toFixed(1)+' h/day)'+(r.kw?', metered '+oohKwh.toFixed(0)+' kWh':', about '+oohKwh.toFixed(0)+' kWh'),'Check the schedule, HOA in Hand, overrides and the fire/smoke interlock. Add optimum stop.',oohSar);
+    if(st.simH>=1)add('bad','Simultaneous heating and cooling',st.simH.toFixed(1)+' h with both valves above 10 %','Add a deadband between heating and cooling, check the sequence and valve feedback.',simSar);
+    if(runH>0&&st.sat95/st.run>0.2)add('warn','Cooling valve saturated','Valve at 95 %+ for '+(st.sat95/st.run*100).toFixed(0)+' % of running time','Check CHW supply temp and flow, coil fouling, filter, airflow and valve actuator stroke.',0);
+    if(runH>0&&st.rev/runH>2)add('warn','Valve hunting',(st.rev/runH).toFixed(1)+' direction changes per running hour','Retune the PI loop: lower gain, longer integral time, add deadband.',0);
+    if(st.satN>8&&st.satMiss/st.satN>0.2)add('warn','Supply air temp off setpoint','More than 2 °C from setpoint for '+(st.satMiss/st.satN*100).toFixed(0)+' % of running time','Check sensor location and calibration, valve authority and loop tuning.',0);
+    if(st.rmN>8&&st.rmCold/st.rmN>0.2)add('warn','Space overcooled','Room 1.5 °C+ below setpoint for '+(st.rmCold/st.rmN*100).toFixed(0)+' % of occupied time','Raise or reset the setpoint, check valve leak-by and sensor.',(R.cool*0.03*st.rmCold*0.25*tariff));
+    if(st.mism>=1)add('warn','Running without command',st.mism.toFixed(1)+' h with status ON while command OFF','Check HOA switch in Hand, contactor or status wiring.',0);
+    EQ.push({eq:e,days:days,runH:runH,sar:F.filter(function(f){return f.eq==e}).reduce(function(s,f){return s+f.sar},0),yr:yr});
+  });
+  if(!EQ.length){$('err').textContent='Give at least one point a type other than Ignore.';return}
+  EQ.forEach(function(x){x.sarYr=x.sar*x.yr});EQ.sort(function(a,b){return b.sarYr-a.sarYr});
+  var sevO={bad:0,warn:1};F.sort(function(a,b){return sevO[a.sev]-sevO[b.sev]||b.sarYr-a.sarYr});
+  var tot=EQ.reduce(function(s,x){return s+x.sar},0),totYr=EQ.reduce(function(s,x){return s+x.sarYr},0);
+  RES={F:F,EQ:EQ,tot:tot,totYr:totYr,t0:gT0,t1:gT1,tariff:tariff};
+  function sar(n){return 'SAR '+Math.round(n).toLocaleString()}
+  $('kpis').innerHTML=[['Waste in this data',sar(tot),tot>0?'bad':'ok'],['Projected per year',sar(totYr),totYr>0?'bad':'ok'],['Findings',F.length,F.length?'warn':'ok'],['Equipment checked',EQ.length,''],['Period',((gT1-gT0)/864e5).toFixed(1)+' days','']].map(function(k){return '<div class="kpi '+k[2]+'"><div class="l">'+k[0]+'</div><div class="v">'+k[1]+'</div></div>'}).join('');
+  if(chart)chart.destroy();var top=EQ.filter(function(x){return x.sarYr>0}).slice(0,15);
+  chart=new Chart($('chart'),{type:'bar',data:{labels:top.map(function(x){return x.eq}),datasets:[{data:top.map(function(x){return Math.round(x.sarYr)}),backgroundColor:'#d64545'}]},options:{indexAxis:'y',maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,ticks:{callback:function(v){return 'SAR '+v.toLocaleString()}}}}}});
+  $('tFind').innerHTML=F.length?'<tr><th>Equipment</th><th>Finding</th><th>Details</th><th>SAR / year</th><th>What to do</th></tr>'+F.map(function(f){return '<tr><td><b>'+esc(f.eq)+'</b></td><td><span class="pill '+f.sev+'">'+f.type+'</span></td><td>'+esc(f.detail)+'</td><td>'+(f.sarYr?Math.round(f.sarYr).toLocaleString():'-')+'</td><td>'+esc(f.fix)+'</td></tr>'}).join(''):'<tr><td>No waste patterns found in this data.</td></tr>';
+  $('out').classList.remove('hide');$('out').scrollIntoView({behavior:'smooth'});
+}
+$('run').onclick=run;
+$('xls').onclick=function(){if(!RES)return;var wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Energy waste report'],['Period',new Date(RES.t0).toLocaleString('en-GB')+' to '+new Date(RES.t1).toLocaleString('en-GB')],['Tariff SAR/kWh',RES.tariff],['Waste in period (SAR)',Math.round(RES.tot)],['Projected per year (SAR)',Math.round(RES.totYr)]]),'Summary');
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(RES.F.map(function(f){return{Equipment:f.eq,Severity:f.sev=='bad'?'High':'Medium',Finding:f.type,Details:f.detail,'SAR in period':Math.round(f.sar),'SAR per year':Math.round(f.sarYr),Action:f.fix}})),'Findings');
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(RES.EQ.map(function(x){return{Equipment:x.eq,'Days of data':+x.days.toFixed(1),'Running hours':x.runH,'Fan kW':(EQR[x.eq]||{}).fan,'Cooling kW':(EQR[x.eq]||{}).cool,'SAR per year':Math.round(x.sarYr)}})),'Equipment');
+  XLSX.writeFile(wb,'Energy_Waste_'+new Date().toISOString().slice(0,10)+'.xlsx')};
+$('demo').onclick=function(){
+  SER=[];EQR={};var t0=new Date(2026,10,22,0,0).getTime(),seed=3;function rnd(){seed=(seed*9301+49297)%233280;return seed/233280}
+  function f(t){var d=new Date(t);return ('0'+d.getDate()).slice(-2)+'-'+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]+'-'+String(d.getFullYear()).slice(2)+' '+(d.getHours()%12||12)+':'+('0'+d.getMinutes()).slice(-2)+':00 '+(d.getHours()<12?'AM':'PM')+' AST'}
+  function mk(name,fn,step){var L=['Timestamp,Trend Flags,Status,Value'];for(var t=t0;t<t0+7*864e5;t+=step||900e3)L.push(f(t)+',{},{ok},'+fn(t,new Date(t)));addFile(L.join('\n'),name+'.csv')}
+  function occ(d){return d.getDay()<5&&d.getHours()>=7&&d.getHours()<19}
+  mk('AHU-4.08-L3-01_FAN_STS',function(){return 'true'});
+  mk('AHU-4.08-L3-01_CHW_VLV',function(t,d){var b=occ(d)?60:35;return (b+((t/900e3)%2?18:-18)+rnd()*5).toFixed(1)+' %'});
+  mk('AHU-4.08-L3-01_SAT',function(t,d){return (13+rnd()*2).toFixed(1)+' °C'});
+  mk('AHU-4.08-L3-01_SAT_SP',function(){return '13.0 °C'});
+  mk('AHU-2.14-B1-02_FAN_STS',function(t,d){return occ(d)?'true':'false'});
+  mk('AHU-2.14-B1-02_CHW_VLV',function(t,d){return occ(d)?(97+rnd()*3).toFixed(1)+' %':'0.0 %'});
+  mk('AHU-2.14-B1-02_HW_VLV',function(t,d){return occ(d)&&d.getHours()<11?(30+rnd()*10).toFixed(1)+' %':'0.0 %'});
+  mk('AHU-2.14-B1-02_SAT',function(t,d){return (occ(d)?17+rnd()*2:24).toFixed(1)+' °C'});
+  mk('AHU-2.14-B1-02_SAT_SP',function(){return '13.0 °C'});
+  mk('FCU-L05-12_FAN_STS',function(t,d){return occ(d)?'true':'false'});
+  mk('FCU-L05-12_RM_TEMP',function(t,d){return (occ(d)?20.5+rnd():25).toFixed(1)+' °C'});
+  mk('FCU-L05-12_RM_SP',function(){return '23.0 °C'});
+  OCCD=[1,1,1,1,1,0,0];showCfg();
+};
+</script>
+<script>window.MZ_TOOL='Energy waste finder';</script>
+<script>window.MZ_TOOL="Energy waste finder";</script><!-- Mohamed Zakaria tools: shared login screen (email code) and activity logger.
+     Set window.MZ_TOOL = 'Tool name' before including this. Events go to the hub's log (Google Sheet). -->
+<style>
+#mzlg{position:fixed;inset:0;z-index:99999;background:rgba(8,20,38,.92);display:flex;align-items:center;justify-content:center;padding:16px;font-family:'DM Sans',system-ui,sans-serif}
+#mzlg .bx{background:#fff;color:#14202f;border-radius:16px;max-width:380px;width:100%;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+#mzlg h2{margin:0 0 4px;font-size:20px}
+#mzlg p{margin:0 0 16px;color:#5d6b7d;font-size:13px;line-height:1.5}
+#mzlg label{display:block;font-size:12px;color:#5d6b7d;margin:10px 0 4px}
+#mzlg input{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid #d6dde8;border-radius:9px}
+#mzlg button{width:100%;margin-top:16px;font:inherit;font-weight:600;font-size:15px;padding:12px;border:none;border-radius:10px;background:#0b1f3a;color:#fff;cursor:pointer}
+#mzlg .er{color:#b42323;font-size:13px;min-height:18px;margin-top:8px}
+#mzlg .nt{font-size:11px;color:#7b8798;margin-top:12px;line-height:1.4}
+#mzme{position:fixed;right:10px;bottom:10px;z-index:9999;background:#0b1f3a;color:#fff;font:12px 'DM Sans',system-ui,sans-serif;padding:6px 10px;border-radius:20px;display:none;align-items:center;gap:8px;opacity:.9}
+#mzme a{color:#f2a516;cursor:pointer;text-decoration:none}
+</style>
+<div id="mzlg" style="display:none"><form class="bx" id="mzlf" autocomplete="on">
+  <h2>Welcome</h2>
+  <div id="mzs1">
+  <p>Mohamed Zakaria tools are for the project team. Tell us who you are and we'll email you a 6-digit code.</p>
+  <label for="mzn">Full name *</label><input id="mzn" name="name" autocomplete="name" required maxlength="80">
+  <label for="mzc">Company *</label><input id="mzc" name="organization" autocomplete="organization" required maxlength="80">
+  <label for="mze">Work email *</label><input id="mze" name="email" type="email" autocomplete="email" required maxlength="120">
+  </div>
+  <div id="mzs2" style="display:none">
+  <p>We sent a code to <b id="mzto"></b>. It expires in 10 minutes. Check your spam folder if you don't see it.</p>
+  <label for="mzk">6-digit code *</label><input id="mzk" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}">
+  <div style="font-size:12px;margin-top:8px"><a id="mzre" style="color:#1f5fae;cursor:pointer">Send a new code</a> · <a id="mzbk" style="color:#1f5fae;cursor:pointer">Change email</a></div>
+  </div>
+  <div class="er" id="mzer"></div>
+  <button type="submit" id="mzgo">Email me a code</button>
+  <div class="nt">Your name, company and what you do in the tools (pages opened, file names, buttons used) are logged for access control. File contents are never sent.</div>
+</form></div>
+<div id="mzme"><span id="mzwho"></span><a id="mzout">Log out</a></div>
+<script>
+(function(){
+  var LOG_URL = 'https://script.google.com/macros/s/AKfycby-eXTtRmtSANs6RhXNKge28mqydNLKMsjGfY71a9M1Enlt8Ok8imIAqnb-yZguAWbytw/exec';
+  var KEY = 'mz_user_v2', TOOL = window.MZ_TOOL || document.title || 'Tool', DAYS = 14;
+  var sid = Math.random().toString(36).slice(2, 10), t0 = Date.now(), act = Date.now(), user = null, last = {}, pend = null, busy = false;
+  function $(id){ return document.getElementById(id); }
+  function load(){ try { var u = JSON.parse(localStorage.getItem(KEY)); if (u && u.email && u.tok && Date.now() - u.ts < DAYS * 864e5) return u; } catch (e) {} return null; }
+  function save(u){ try { localStorage.setItem(KEY, JSON.stringify(u)); localStorage.removeItem('mz_user_v1'); } catch (e) {} }
+  function enc(u){ try { return btoa(unescape(encodeURIComponent(JSON.stringify({ n: u.name, c: u.company, e: u.email, t: u.tok })))); } catch (e) { return ''; } }
+  function dec(s){ try { var o = JSON.parse(decodeURIComponent(escape(atob(s)))); if (o.e && o.t) return { name: o.n, company: o.c, email: o.e, tok: o.t, ts: Date.now() }; } catch (e) {} return null; }
+  /* Calls the hub (JSONP), used for the email code */
+  function call(q, cb){
+    var name = 'mzcb' + Math.random().toString(36).slice(2, 9), sc = document.createElement('script'), done = false;
+    var tm = setTimeout(function(){ if (!done) { done = true; cb({ ok: false, msg: 'No answer from the server. Check your connection and try again.' }); } }, 25000);
+    window[name] = function(r){ if (done) return; done = true; clearTimeout(tm); try { delete window[name]; } catch (e) {} sc.remove(); cb(r || {}); };
+    sc.onerror = function(){ window[name]({ ok: false, msg: 'Could not reach the server. Try again.' }); };
+    sc.src = LOG_URL + '?' + q + '&cb=' + name + '&_=' + Date.now(); document.head.appendChild(sc);
+  }
+  function mins(){ return Math.max(0, Math.round((Math.min(Date.now(), act + 60000) - t0) / 60000)); }
+  function send(action, detail, beacon){
+    if (!user) return;
+    var ev = { tool: TOOL, action: action, detail: String(detail || '').slice(0, 500), name: user.name, company: user.company, email: user.email, tok: user.tok, sid: sid, ua: navigator.userAgent.slice(0, 160) };
+    var body = JSON.stringify(ev);
+    try {
+      if (beacon && navigator.sendBeacon) { navigator.sendBeacon(LOG_URL, new Blob([body], { type: 'text/plain' })); return; }
+      fetch(LOG_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: body, keepalive: true });
+    } catch (e) {}
+  }
+  window.mzLog = function(action, detail){ var k = action + '|' + detail, n = Date.now(); if (last[k] && n - last[k] < 2500) return; last[k] = n; send(action, detail); };
+  ['click', 'keydown', 'scroll', 'touchstart', 'change'].forEach(function(ev){ document.addEventListener(ev, function(){ act = Date.now(); }, { passive: true, capture: true }); });
+  function start(how){
+    $('mzlg').style.display = 'none';
+    $('mzwho').textContent = user.name + ' · ' + user.company;
+    $('mzme').style.display = 'flex';
+    if (how) send('login', how);
+    send('open', TOOL);
+    document.querySelectorAll('a[href*="script.google.com/macros/s/"]').forEach(function(a){
+      a.addEventListener('click', function(){ try { var u = new URL(a.href); u.searchParams.set('u', enc(user)); a.href = u.toString(); } catch (e) {} });
+    });
+  }
+  function step(n){ $('mzs1').style.display = n == 1 ? '' : 'none'; $('mzs2').style.display = n == 2 ? '' : 'none'; $('mzgo').textContent = n == 1 ? 'Email me a code' : 'Verify and continue'; $('mzer').textContent = ''; setTimeout(function(){ (n == 1 ? $('mzn') : $('mzk')).focus(); }, 50); }
+  function sendCode(){
+    if (busy) return; busy = true; $('mzer').textContent = 'Sending the code...';
+    call('otp=send&email=' + encodeURIComponent(pend.email) + '&name=' + encodeURIComponent(pend.name), function(r){
+      busy = false;
+      if (r.ok) { $('mzto').textContent = pend.email; step(2); } else $('mzer').textContent = r.msg || 'Could not send the code.';
+    });
+  }
+  $('mzlf').addEventListener('submit', function(e){
+    e.preventDefault(); if (busy) return;
+    if ($('mzs2').style.display == 'none') {
+      var n = $('mzn').value.trim(), c = $('mzc').value.trim(), m = $('mze').value.trim().toLowerCase();
+      if (!n || !c || !m) { $('mzer').textContent = 'Fill in your name, company and email.'; return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)) { $('mzer').textContent = 'Check your email address.'; $('mze').focus(); return; }
+      pend = { name: n, company: c, email: m }; sendCode(); return;
+    }
+    var k = $('mzk').value.replace(/\D/g, '');
+    if (k.length != 6) { $('mzer').textContent = 'Enter the 6 digits from the email.'; return; }
+    busy = true; $('mzer').textContent = 'Checking...';
+    call('otp=check&email=' + encodeURIComponent(pend.email) + '&code=' + k, function(r){
+      busy = false;
+      if (!r.ok) { $('mzer').textContent = r.msg || 'Wrong code.'; return; }
+      user = { name: pend.name, company: pend.company, email: pend.email, tok: r.tok, ts: Date.now() }; save(user); start('email code');
+    });
+  });
+  $('mzre').addEventListener('click', function(){ if (pend) sendCode(); });
+  $('mzbk').addEventListener('click', function(){ step(1); });
+  $('mzout').addEventListener('click', function(){ send('logout', mins() + ' min'); try { localStorage.removeItem(KEY); } catch (e) {} user = null; $('mzme').style.display = 'none'; ask(); });
+  function ask(){ $('mzlg').style.display = 'flex'; try { var o = JSON.parse(localStorage.getItem('mz_user_v1') || '{}'); if (o.name && !$('mzn').value) { $('mzn').value = o.name; $('mzc').value = o.company || ''; $('mze').value = o.email || ''; } } catch (e) {} step(1); }
+  user = load();
+  function viaUrl(cb){ try { google.script.url.getLocation(function(l){ cb(l && l.parameter && l.parameter.u); }); } catch (e) { cb(null); } }
+  if (user) start(''); else viaUrl(function(u){ var p = u && dec(u); if (p) { user = p; save(user); start('link from hub'); } else ask(); });
+  /* Generic activity: files chosen and buttons used (inside [data-mz-ignore] is skipped) */
+  document.addEventListener('change', function(e){
+    var t = e.target; if (!t || t.type !== 'file' || !t.files || !t.files.length) return;
+    window.mzLog('file', t.files.length + ' file(s): ' + [].map.call(t.files, function(f){ return f.name; }).join(', '));
+  }, true);
+  document.addEventListener('drop', function(e){
+    var f = e.dataTransfer && e.dataTransfer.files; if (!f || !f.length) return;
+    window.mzLog('file', f.length + ' file(s) dropped: ' + [].map.call(f, function(x){ return x.name; }).join(', '));
+  }, true);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('button, a.btn, a.go, [role=button]');
+    if (!b || b.closest('#mzlg, #mzme, [data-mz-ignore]')) return;
+    var txt = (b.innerText || b.getAttribute('aria-label') || b.value || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+    var card = b.closest('.card, article, .panel'), ttl = card && card.querySelector('b, h2, h3');
+    if (txt) window.mzLog('click', txt + (ttl ? ' → ' + ttl.innerText.replace(/\s+/g, ' ').trim().slice(0, 60) : ''));
+  }, true);
+  window.addEventListener('pagehide', function(){ if (user) send('close', mins() + ' min active', true); });
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>VLC / DDC I/O calculator | Mohamed Zakaria Tools</title><meta name="viewport" content="width=device-width, initial-scale=1"><!-- GitHub copy of a Mohamed Zakaria Tools page; built by build.py --><script>window.MZ_API="https://script.google.com/macros/s/AKfycby-eXTtRmtSANs6RhXNKge28mqydNLKMsjGfY71a9M1Enlt8Ok8imIAqnb-yZguAWbytw/exec";window.MZ_HOME="../";</script><script src="../gas.js"></script><link rel="icon" href="../photo.jpg"><base target="_top">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--navy:#0b1f3a;--navy2:#132d52;--bg:#f3f5f9;--card:#fff;--tx:#14202f;--mu:#5d6b7d;--bd:#e1e6ee;--ac:#1d6fd6;--acbg:#e7f0fc;--gold:#f2a516;--ok:#13804b;--okbg:#e3f5ea;--warn:#a05a00;--warnbg:#fff2dc;--bad:#b42323;--badbg:#fde8e8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'DM Sans',system-ui,sans-serif;font-size:15px}
+a{color:var(--ac)}
+.topbar{background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px}
+.topbar a{color:#cfe0f7;text-decoration:none;font-size:14px;display:flex;align-items:center;gap:4px}
+.topbar h1{margin:0;font-size:18px;font-weight:500}
+.topbar .sp{flex:1}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 48px}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;margin-bottom:16px}
+.panel h2{margin:0 0 10px;font-size:16px;font-weight:500;display:flex;align-items:center;gap:8px}
+.panel h2 i{color:var(--ac);font-size:20px}
+.muted{color:var(--mu);font-size:13px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.row>label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mu)}
+input,select,textarea{font:inherit;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:#fff;color:var(--tx)}
+input[type=checkbox]{width:auto;padding:0}
+button,.btn{font:inherit;font-weight:500;padding:9px 16px;border-radius:9px;border:1px solid var(--ac);background:var(--ac);color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+button.ghost,.btn.ghost{background:#fff;color:var(--ac)}
+button:disabled{opacity:.5;cursor:default}
+.drop{border:2px dashed #b9c7da;border-radius:12px;padding:22px;text-align:center;color:var(--mu);cursor:pointer;background:#fafcff}
+.drop.over{border-color:var(--ac);background:var(--acbg)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.kpi .l{font-size:12px;color:var(--mu)}
+.kpi .v{font-size:24px;font-weight:700;margin-top:4px}
+.kpi.bad .v{color:var(--bad)}.kpi.warn .v{color:var(--warn)}.kpi.ok .v{color:var(--ok)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{background:#f7f9fc;font-weight:500;color:var(--mu);position:sticky;top:0}
+.tbl{max-height:460px;overflow:auto;border:1px solid var(--bd);border-radius:10px}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:6px;font-weight:500}
+.pill.bad{background:var(--badbg);color:var(--bad)}.pill.warn{background:var(--warnbg);color:var(--warn)}.pill.ok{background:var(--okbg);color:var(--ok)}.pill.info{background:var(--acbg);color:var(--ac)}
+.err{color:var(--bad);font-size:13px;margin-top:6px}
+.hide{display:none!important}
+pre.code{background:#0f1b2d;color:#d8e4f5;font-family:'JetBrains Mono',monospace;font-size:12.5px;padding:14px;border-radius:10px;overflow:auto;white-space:pre}
+.foot{text-align:center;font-size:12px;color:var(--mu);margin-top:28px}
+@media(max-width:600px){.topbar h1{font-size:16px}.wrap{padding:14px 10px 40px}}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head><body>
+<div class="topbar"><a href="../"><i class="ti ti-arrow-left"></i> All tools</a><span class="sp"></span><h1><i class="ti ti-cpu"></i> VLC / DDC I/O calculator</h1><span class="sp"></span></div>
+<div class="wrap">
+  <div class="panel">
+    <h2><i class="ti ti-list-details"></i>1. Equipment list</h2>
+    <div class="tbl" style="max-height:none"><table id="tEq"></table></div>
+    <div class="row" style="margin-top:10px">
+      <button class="ghost" id="addEq"><i class="ti ti-plus"></i> Add equipment</button>
+      <label>Spare I/O<span><input type="number" id="spare" value="20" min="0" max="100" style="width:80px"> %</span></label>
+      <label>Project / parcel<input id="proj" value="KAFD P2.14" style="width:160px"></label>
+      <button id="calc"><i class="ti ti-calculator"></i> Calculate</button>
+    </div>
+    <div class="err" id="err"></div>
+  </div>
+
+  <div id="out" class="hide">
+    <div class="kpis" id="kpis"></div>
+    <div class="panel"><h2><i class="ti ti-cpu"></i>Controller selection</h2><div class="tbl"><table id="tSel"></table></div></div>
+    <div class="panel"><h2><i class="ti ti-receipt"></i>BOQ</h2><div class="tbl"><table id="tBoq"></table></div></div>
+    <div class="row"><button id="xls"><i class="ti ti-download"></i> Download Excel (BOQ + I/O schedule)</button></div>
+  </div>
+
+  <div class="panel" style="margin-top:16px">
+    <h2><i class="ti ti-settings"></i>Controller types <span class="muted" style="font-weight:400">(channel counts: check against the datasheet for your model)</span></h2>
+    <div class="tbl" style="max-height:none"><table id="tCtl"></table></div>
+    <div class="row" style="margin-top:8px"><button class="ghost" id="addCtl"><i class="ti ti-plus"></i> Add controller type</button></div>
+  </div>
+  <div class="panel">
+    <h2><i class="ti ti-template"></i>Equipment I/O templates</h2>
+    <p class="muted">Each equipment type lists its points. UI = universal input (sensors and dry contacts), BO = binary output, AO = analog output. Edit freely; changes are saved in this browser.</p>
+    <div class="row"><label>Template<select id="tplSel"></select></label><button class="ghost" id="addTpl"><i class="ti ti-plus"></i> New type</button><button class="ghost" id="resetAll"><i class="ti ti-restore"></i> Reset to defaults</button></div>
+    <div class="tbl" style="max-height:none;margin-top:10px"><table id="tTpl"></table></div>
+    <div class="row" style="margin-top:8px"><button class="ghost" id="addPt"><i class="ti ti-plus"></i> Add point</button></div>
+  </div>
+  <p class="foot">Mohamed Zakaria tools</p>
+</div>
+<script>
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var DEF={
+ ctl:[{m:'VLC-853C3',ui:8,bo:5,ao:3},{m:'VLC-1188C3',ui:11,bo:8,ao:8}],
+ tpl:{
+  'AHU (CHW, VFD)':[['SAT','Supply air temperature','UI','Duct temperature sensor'],['RAT','Return air temperature','UI','Duct temperature sensor'],['RA_RH','Return air humidity','UI','Duct humidity sensor'],['RA_CO2','Return air CO2','UI','Duct CO2 sensor'],['FLT_DPS','Filter dirty','UI','Air differential pressure switch'],['FAN_STS','Fan run status','UI','Air differential pressure switch'],['VFD_FLT','VFD fault','UI','VFD fault contact'],['FA_TRIP','Fire alarm trip','UI','Fire alarm interface relay'],['DSP','Duct static pressure','UI','Duct pressure transmitter'],['FAN_CMD','Fan start/stop','BO','VFD run contact'],['CHW_VLV','Chilled water valve','AO','2-way valve with modulating actuator'],['VFD_SPD','Fan speed','AO','VFD speed input'],['FAD','Fresh air damper','AO','Modulating damper actuator']],
+  'FAHU (CHW, VFD)':[['SAT','Supply air temperature','UI','Duct temperature sensor'],['OAT','Outdoor air temperature','UI','Outdoor temperature sensor'],['FLT_DPS','Filter dirty','UI','Air differential pressure switch'],['FAN_STS','Fan run status','UI','Air differential pressure switch'],['VFD_FLT','VFD fault','UI','VFD fault contact'],['FA_TRIP','Fire alarm trip','UI','Fire alarm interface relay'],['FAN_CMD','Fan start/stop','BO','VFD run contact'],['DMP_CMD','Inlet damper open/close','BO','On/off damper actuator'],['CHW_VLV','Chilled water valve','AO','2-way valve with modulating actuator'],['VFD_SPD','Fan speed','AO','VFD speed input']],
+  'FCU (modulating valve)':[['RM_T','Room temperature','UI','Room temperature sensor'],['FAN_STS','Fan run status','UI','Current switch'],['FAN_CMD','Fan start/stop','BO','Fan relay'],['CHW_VLV','Chilled water valve','AO','2-way valve with modulating actuator']],
+  'Fan DOL (EF/SF/PF)':[['FAN_STS','Fan run status','UI','Current switch'],['TRIP','Overload trip','UI','Starter trip contact'],['AUTO','Hand/Auto selector','UI','Selector switch contact'],['FAN_CMD','Fan start/stop','BO','Starter run contact']],
+  'Jet fan (2-speed)':[['FAN_STS','Fan run status','UI','Current switch'],['TRIP','Overload trip','UI','Starter trip contact'],['AUTO','Hand/Auto selector','UI','Selector switch contact'],['LOW_CMD','Low speed command','BO','Starter low-speed contact'],['HIGH_CMD','High speed command','BO','Starter high-speed contact']],
+  'CHW pump (VFD)':[['PMP_STS','Pump run status','UI','Current switch'],['VFD_FLT','VFD fault','UI','VFD fault contact'],['AUTO','Hand/Auto selector','UI','Selector switch contact'],['PMP_CMD','Pump start/stop','BO','VFD run contact'],['VFD_SPD','Pump speed','AO','VFD speed input']]
+ },
+ eq:[['AHU (CHW, VFD)','AHU-L03-',4],['FCU (modulating valve)','FCU-L05-',12],['Fan DOL (EF/SF/PF)','EF-B1-',6],['Jet fan (2-speed)','JF-B2-',8],['CHW pump (VFD)','CHWP-',3]]
+};
+var S;
+function load(){try{S=JSON.parse(localStorage.getItem('mz_iocalc_v1'))}catch(e){S=null}if(!S||!S.tpl)S=JSON.parse(JSON.stringify(DEF))}
+function save(){try{localStorage.setItem('mz_iocalc_v1',JSON.stringify(S))}catch(e){}}
+load();
+function drawEq(){
+  var types=Object.keys(S.tpl);
+  $('tEq').innerHTML='<tr><th>Equipment type</th><th>Tag prefix</th><th>Qty</th><th>I/O per unit</th><th></th></tr>'+S.eq.map(function(e,i){var c=count(S.tpl[e[0]]||[]);return '<tr><td><select data-i="'+i+'" data-k="0">'+types.map(function(t){return '<option'+(t==e[0]?' selected':'')+'>'+esc(t)+'</option>'}).join('')+'</select></td><td><input data-i="'+i+'" data-k="1" value="'+esc(e[1])+'" style="width:130px"></td><td><input type="number" min="1" data-i="'+i+'" data-k="2" value="'+e[2]+'" style="width:80px"></td><td class="muted">'+c.ui+' UI · '+c.bo+' BO · '+c.ao+' AO</td><td><button class="ghost" data-del="'+i+'" aria-label="Remove"><i class="ti ti-trash"></i></button></td></tr>'}).join('');
+  $('tEq').querySelectorAll('[data-k]').forEach(function(x){x.onchange=function(){var v=x.value;if(x.dataset.k=='2')v=Math.max(1,parseInt(v)||1);S.eq[x.dataset.i][x.dataset.k]=v;save();drawEq()}});
+  $('tEq').querySelectorAll('[data-del]').forEach(function(x){x.onclick=function(){S.eq.splice(+x.dataset.del,1);save();drawEq()}});
+}
+function drawCtl(){
+  $('tCtl').innerHTML='<tr><th>Model</th><th>UI</th><th>BO</th><th>AO</th><th></th></tr>'+S.ctl.map(function(c,i){return '<tr><td><input data-i="'+i+'" data-k="m" value="'+esc(c.m)+'" style="width:150px"></td>'+['ui','bo','ao'].map(function(k){return '<td><input type="number" min="0" data-i="'+i+'" data-k="'+k+'" value="'+c[k]+'" style="width:70px"></td>'}).join('')+'<td><button class="ghost" data-del="'+i+'" aria-label="Remove"><i class="ti ti-trash"></i></button></td></tr>'}).join('');
+  $('tCtl').querySelectorAll('[data-k]').forEach(function(x){x.onchange=function(){S.ctl[x.dataset.i][x.dataset.k]=x.dataset.k=='m'?x.value:Math.max(0,parseInt(x.value)||0);save()}});
+  $('tCtl').querySelectorAll('[data-del]').forEach(function(x){x.onclick=function(){if(S.ctl.length>1){S.ctl.splice(+x.dataset.del,1);save();drawCtl()}}});
+}
+function drawTpl(sel){
+  var types=Object.keys(S.tpl);sel=sel||$('tplSel').value||types[0];
+  $('tplSel').innerHTML=types.map(function(t){return '<option'+(t==sel?' selected':'')+'>'+esc(t)+'</option>'}).join('');
+  var L=S.tpl[sel]||[];
+  $('tTpl').innerHTML='<tr><th>Point suffix</th><th>Description</th><th>I/O</th><th>Field device (for BOQ)</th><th></th></tr>'+L.map(function(p,i){return '<tr><td><input data-i="'+i+'" data-k="0" value="'+esc(p[0])+'" style="width:110px"></td><td><input data-i="'+i+'" data-k="1" value="'+esc(p[1])+'" style="width:220px"></td><td><select data-i="'+i+'" data-k="2">'+['UI','BO','AO'].map(function(t){return '<option'+(t==p[2]?' selected':'')+'>'+t+'</option>'}).join('')+'</select></td><td><input data-i="'+i+'" data-k="3" value="'+esc(p[3])+'" style="width:260px"></td><td><button class="ghost" data-del="'+i+'" aria-label="Remove"><i class="ti ti-trash"></i></button></td></tr>'}).join('');
+  $('tTpl').querySelectorAll('[data-k]').forEach(function(x){x.onchange=function(){S.tpl[sel][x.dataset.i][x.dataset.k]=x.value;save();drawEq()}});
+  $('tTpl').querySelectorAll('[data-del]').forEach(function(x){x.onclick=function(){S.tpl[sel].splice(+x.dataset.del,1);save();drawTpl(sel);drawEq()}});
+}
+$('tplSel').onchange=function(){drawTpl($('tplSel').value)};
+$('addPt').onclick=function(){var t=$('tplSel').value;S.tpl[t].push(['NEW','New point','UI','']);save();drawTpl(t);drawEq()};
+$('addTpl').onclick=function(){var n=prompt('Name of the new equipment type');if(!n||S.tpl[n])return;S.tpl[n]=[['STS','Run status','UI','Current switch'],['CMD','Start/stop','BO','Relay']];save();drawTpl(n);drawEq()};
+$('resetAll').onclick=function(){if(confirm('Reset controllers, templates and the equipment list to the defaults?')){S=JSON.parse(JSON.stringify(DEF));save();drawAll()}};
+$('addEq').onclick=function(){S.eq.push([Object.keys(S.tpl)[0],'EQ-',1]);save();drawEq()};
+$('addCtl').onclick=function(){S.ctl.push({m:'New model',ui:8,bo:4,ao:4});save();drawCtl()};
+function count(L){var c={ui:0,bo:0,ao:0};L.forEach(function(p){c[p[2].toLowerCase()]++});return c}
+function pick(need){
+  var ctl=S.ctl.slice().sort(function(a,b){return (a.ui+a.bo+a.ao)-(b.ui+b.bo+b.ao)});
+  for(var i=0;i<ctl.length;i++){var c=ctl[i];if(c.ui>=need.ui&&c.bo>=need.bo&&c.ao>=need.ao)return{c:c,k:1}}
+  var big=ctl[ctl.length-1];var k=Math.max(big.ui?Math.ceil(need.ui/big.ui):need.ui?99:1,big.bo?Math.ceil(need.bo/big.bo):need.bo?99:1,big.ao?Math.ceil(need.ao/big.ao):need.ao?99:1,1);
+  return{c:big,k:k};
+}
+var RES=null;
+$('calc').onclick=function(){
+  $('err').textContent='';if(!S.eq.length){$('err').textContent='Add at least one equipment line.';return}
+  var sp=(+$('spare').value||0)/100,sel=[],ctlTot={},dev={},sched=[],pts={ui:0,bo:0,ao:0};
+  S.eq.forEach(function(e){
+    var L=S.tpl[e[0]]||[],c=count(L),need={ui:Math.ceil(c.ui*(1+sp)),bo:Math.ceil(c.bo*(1+sp)),ao:Math.ceil(c.ao*(1+sp))},p=pick(need),q=+e[2];
+    var ok=p.k<99,capT={ui:p.c.ui*p.k,bo:p.c.bo*p.k,ao:p.c.ao*p.k};
+    sel.push({type:e[0],pre:e[1],q:q,c:c,need:need,model:p.c.m,k:p.k,ok:ok,spare:{ui:capT.ui-c.ui,bo:capT.bo-c.bo,ao:capT.ao-c.ao}});
+    if(ok)ctlTot[p.c.m]=(ctlTot[p.c.m]||0)+p.k*q;
+    pts.ui+=c.ui*q;pts.bo+=c.bo*q;pts.ao+=c.ao*q;
+    L.forEach(function(pt){if(pt[3])dev[pt[3]]=(dev[pt[3]]||0)+q});
+    for(var u=1;u<=q;u++){var tag=e[1]+('0'+u).slice(-2),n={ui:0,bo:0,ao:0};
+      L.forEach(function(pt){var t=pt[2].toLowerCase(),idx=n[t]++,per=p.c[t]||1,ci=Math.floor(idx/per)+1;
+        sched.push({Equipment:tag,Type:e[0],Point:tag.replace(/[-\s]/g,'_')+'_'+pt[0],Description:pt[1],IO:pt[2],Controller:p.k>1?p.c.m+' #'+ci:p.c.m,Channel:pt[2]+((idx%per)+1),'Field device':pt[3]})})}
+  });
+  var nCtl=Object.keys(ctlTot).reduce(function(s,k){return s+ctlTot[k]},0),bad=sel.filter(function(s){return !s.ok});
+  RES={sel:sel,ctlTot:ctlTot,dev:dev,sched:sched,pts:pts,sp:sp};
+  $('kpis').innerHTML=[['Equipment',S.eq.reduce(function(s,e){return s+ +e[2]},0),''],['Physical points',(pts.ui+pts.bo+pts.ao).toLocaleString(),''],['Controllers',nCtl,''],['Inputs (UI)',pts.ui,''],['Outputs (BO + AO)',pts.bo+pts.ao,''],['Spare allowed',Math.round(sp*100)+'%','ok']].map(function(k){return '<div class="kpi '+k[2]+'"><div class="l">'+k[0]+'</div><div class="v">'+k[1]+'</div></div>'}).join('');
+  $('tSel').innerHTML='<tr><th>Equipment</th><th>Qty</th><th>Needed per unit (with spare)</th><th>Controller per unit</th><th>Spare per unit</th></tr>'+sel.map(function(s){return '<tr><td><b>'+esc(s.type)+'</b><div class="muted">'+esc(s.pre)+'01…</div></td><td>'+s.q+'</td><td>'+s.c.ui+' UI · '+s.c.bo+' BO · '+s.c.ao+' AO<div class="muted">→ '+s.need.ui+' UI · '+s.need.bo+' BO · '+s.need.ao+' AO</div></td><td>'+(s.ok?(s.k>1?'<span class="pill warn">'+s.k+' × '+esc(s.model)+'</span>':'<span class="pill ok">'+esc(s.model)+'</span>'):'<span class="pill bad">No controller has this I/O type</span>')+'</td><td>'+(s.ok?s.spare.ui+' UI · '+s.spare.bo+' BO · '+s.spare.ao+' AO':'-')+'</td></tr>'}).join('');
+  $('tBoq').innerHTML='<tr><th>Item</th><th>Qty</th></tr>'+Object.keys(ctlTot).map(function(k){return '<tr><td><b>'+esc(k)+'</b> controller</td><td>'+ctlTot[k]+'</td></tr>'}).join('')+Object.keys(dev).sort().map(function(k){return '<tr><td>'+esc(k)+'</td><td>'+dev[k]+'</td></tr>'}).join('');
+  if(bad.length)$('err').textContent=bad.length+' line(s) need an I/O type that no controller has. Add a controller type with those channels.';
+  $('out').classList.remove('hide');$('out').scrollIntoView({behavior:'smooth'});
+};
+$('xls').onclick=function(){if(!RES)return;var wb=XLSX.utils.book_new(),proj=$('proj').value;
+  var boq=[['BOQ - '+proj],[],['Item','Qty','Unit']];Object.keys(RES.ctlTot).forEach(function(k){boq.push([k+' controller',RES.ctlTot[k],'No.'])});Object.keys(RES.dev).sort().forEach(function(k){boq.push([k,RES.dev[k],'No.'])});
+  boq.push([]);boq.push(['Physical points: '+RES.pts.ui+' UI, '+RES.pts.bo+' BO, '+RES.pts.ao+' AO. Spare allowed: '+Math.round(RES.sp*100)+'%']);
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(boq),'BOQ');
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(RES.sel.map(function(s){return{Equipment:s.type,'Tag prefix':s.pre,Qty:s.q,UI:s.c.ui,BO:s.c.bo,AO:s.c.ao,'Controller per unit':s.ok?(s.k>1?s.k+' x ':'')+s.model:'NOT FOUND','Spare UI':s.spare.ui,'Spare BO':s.spare.bo,'Spare AO':s.spare.ao}})),'Controller selection');
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(RES.sched),'IO schedule');
+  XLSX.writeFile(wb,'IO_BOQ_'+proj.replace(/\W+/g,'_')+'.xlsx')};
+function drawAll(){drawEq();drawCtl();drawTpl()}
+drawAll();
+</script>
+<script>window.MZ_TOOL='VLC / DDC I/O calculator';</script>
+<script>window.MZ_TOOL="VLC / DDC I/O calculator";</script><!-- Mohamed Zakaria tools: shared login screen (email code) and activity logger.
+     Set window.MZ_TOOL = 'Tool name' before including this. Events go to the hub's log (Google Sheet). -->
+<style>
+#mzlg{position:fixed;inset:0;z-index:99999;background:rgba(8,20,38,.92);display:flex;align-items:center;justify-content:center;padding:16px;font-family:'DM Sans',system-ui,sans-serif}
+#mzlg .bx{background:#fff;color:#14202f;border-radius:16px;max-width:380px;width:100%;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+#mzlg h2{margin:0 0 4px;font-size:20px}
+#mzlg p{margin:0 0 16px;color:#5d6b7d;font-size:13px;line-height:1.5}
+#mzlg label{display:block;font-size:12px;color:#5d6b7d;margin:10px 0 4px}
+#mzlg input{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid #d6dde8;border-radius:9px}
+#mzlg button{width:100%;margin-top:16px;font:inherit;font-weight:600;font-size:15px;padding:12px;border:none;border-radius:10px;background:#0b1f3a;color:#fff;cursor:pointer}
+#mzlg .er{color:#b42323;font-size:13px;min-height:18px;margin-top:8px}
+#mzlg .nt{font-size:11px;color:#7b8798;margin-top:12px;line-height:1.4}
+#mzme{position:fixed;right:10px;bottom:10px;z-index:9999;background:#0b1f3a;color:#fff;font:12px 'DM Sans',system-ui,sans-serif;padding:6px 10px;border-radius:20px;display:none;align-items:center;gap:8px;opacity:.9}
+#mzme a{color:#f2a516;cursor:pointer;text-decoration:none}
+</style>
+<div id="mzlg" style="display:none"><form class="bx" id="mzlf" autocomplete="on">
+  <h2>Welcome</h2>
+  <div id="mzs1">
+  <p>Mohamed Zakaria tools are for the project team. Tell us who you are and we'll email you a 6-digit code.</p>
+  <label for="mzn">Full name *</label><input id="mzn" name="name" autocomplete="name" required maxlength="80">
+  <label for="mzc">Company *</label><input id="mzc" name="organization" autocomplete="organization" required maxlength="80">
+  <label for="mze">Work email *</label><input id="mze" name="email" type="email" autocomplete="email" required maxlength="120">
+  </div>
+  <div id="mzs2" style="display:none">
+  <p>We sent a code to <b id="mzto"></b>. It expires in 10 minutes. Check your spam folder if you don't see it.</p>
+  <label for="mzk">6-digit code *</label><input id="mzk" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}">
+  <div style="font-size:12px;margin-top:8px"><a id="mzre" style="color:#1f5fae;cursor:pointer">Send a new code</a> · <a id="mzbk" style="color:#1f5fae;cursor:pointer">Change email</a></div>
+  </div>
+  <div class="er" id="mzer"></div>
+  <button type="submit" id="mzgo">Email me a code</button>
+  <div class="nt">Your name, company and what you do in the tools (pages opened, file names, buttons used) are logged for access control. File contents are never sent.</div>
+</form></div>
+<div id="mzme"><span id="mzwho"></span><a id="mzout">Log out</a></div>
+<script>
+(function(){
+  var LOG_URL = 'https://script.google.com/macros/s/AKfycby-eXTtRmtSANs6RhXNKge28mqydNLKMsjGfY71a9M1Enlt8Ok8imIAqnb-yZguAWbytw/exec';
+  var KEY = 'mz_user_v2', TOOL = window.MZ_TOOL || document.title || 'Tool', DAYS = 14;
+  var sid = Math.random().toString(36).slice(2, 10), t0 = Date.now(), act = Date.now(), user = null, last = {}, pend = null, busy = false;
+  function $(id){ return document.getElementById(id); }
+  function load(){ try { var u = JSON.parse(localStorage.getItem(KEY)); if (u && u.email && u.tok && Date.now() - u.ts < DAYS * 864e5) return u; } catch (e) {} return null; }
+  function save(u){ try { localStorage.setItem(KEY, JSON.stringify(u)); localStorage.removeItem('mz_user_v1'); } catch (e) {} }
+  function enc(u){ try { return btoa(unescape(encodeURIComponent(JSON.stringify({ n: u.name, c: u.company, e: u.email, t: u.tok })))); } catch (e) { return ''; } }
+  function dec(s){ try { var o = JSON.parse(decodeURIComponent(escape(atob(s)))); if (o.e && o.t) return { name: o.n, company: o.c, email: o.e, tok: o.t, ts: Date.now() }; } catch (e) {} return null; }
+  /* Calls the hub (JSONP), used for the email code */
+  function call(q, cb){
+    var name = 'mzcb' + Math.random().toString(36).slice(2, 9), sc = document.createElement('script'), done = false;
+    var tm = setTimeout(function(){ if (!done) { done = true; cb({ ok: false, msg: 'No answer from the server. Check your connection and try again.' }); } }, 25000);
+    window[name] = function(r){ if (done) return; done = true; clearTimeout(tm); try { delete window[name]; } catch (e) {} sc.remove(); cb(r || {}); };
+    sc.onerror = function(){ window[name]({ ok: false, msg: 'Could not reach the server. Try again.' }); };
+    sc.src = LOG_URL + '?' + q + '&cb=' + name + '&_=' + Date.now(); document.head.appendChild(sc);
+  }
+  function mins(){ return Math.max(0, Math.round((Math.min(Date.now(), act + 60000) - t0) / 60000)); }
+  function send(action, detail, beacon){
+    if (!user) return;
+    var ev = { tool: TOOL, action: action, detail: String(detail || '').slice(0, 500), name: user.name, company: user.company, email: user.email, tok: user.tok, sid: sid, ua: navigator.userAgent.slice(0, 160) };
+    var body = JSON.stringify(ev);
+    try {
+      if (beacon && navigator.sendBeacon) { navigator.sendBeacon(LOG_URL, new Blob([body], { type: 'text/plain' })); return; }
+      fetch(LOG_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: body, keepalive: true });
+    } catch (e) {}
+  }
+  window.mzLog = function(action, detail){ var k = action + '|' + detail, n = Date.now(); if (last[k] && n - last[k] < 2500) return; last[k] = n; send(action, detail); };
+  ['click', 'keydown', 'scroll', 'touchstart', 'change'].forEach(function(ev){ document.addEventListener(ev, function(){ act = Date.now(); }, { passive: true, capture: true }); });
+  function start(how){
+    $('mzlg').style.display = 'none';
+    $('mzwho').textContent = user.name + ' · ' + user.company;
+    $('mzme').style.display = 'flex';
+    if (how) send('login', how);
+    send('open', TOOL);
+    document.querySelectorAll('a[href*="script.google.com/macros/s/"]').forEach(function(a){
+      a.addEventListener('click', function(){ try { var u = new URL(a.href); u.searchParams.set('u', enc(user)); a.href = u.toString(); } catch (e) {} });
+    });
+  }
+  function step(n){ $('mzs1').style.display = n == 1 ? '' : 'none'; $('mzs2').style.display = n == 2 ? '' : 'none'; $('mzgo').textContent = n == 1 ? 'Email me a code' : 'Verify and continue'; $('mzer').textContent = ''; setTimeout(function(){ (n == 1 ? $('mzn') : $('mzk')).focus(); }, 50); }
+  function sendCode(){
+    if (busy) return; busy = true; $('mzer').textContent = 'Sending the code...';
+    call('otp=send&email=' + encodeURIComponent(pend.email) + '&name=' + encodeURIComponent(pend.name), function(r){
+      busy = false;
+      if (r.ok) { $('mzto').textContent = pend.email; step(2); } else $('mzer').textContent = r.msg || 'Could not send the code.';
+    });
+  }
+  $('mzlf').addEventListener('submit', function(e){
+    e.preventDefault(); if (busy) return;
+    if ($('mzs2').style.display == 'none') {
+      var n = $('mzn').value.trim(), c = $('mzc').value.trim(), m = $('mze').value.trim().toLowerCase();
+      if (!n || !c || !m) { $('mzer').textContent = 'Fill in your name, company and email.'; return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)) { $('mzer').textContent = 'Check your email address.'; $('mze').focus(); return; }
+      pend = { name: n, company: c, email: m }; sendCode(); return;
+    }
+    var k = $('mzk').value.replace(/\D/g, '');
+    if (k.length != 6) { $('mzer').textContent = 'Enter the 6 digits from the email.'; return; }
+    busy = true; $('mzer').textContent = 'Checking...';
+    call('otp=check&email=' + encodeURIComponent(pend.email) + '&code=' + k, function(r){
+      busy = false;
+      if (!r.ok) { $('mzer').textContent = r.msg || 'Wrong code.'; return; }
+      user = { name: pend.name, company: pend.company, email: pend.email, tok: r.tok, ts: Date.now() }; save(user); start('email code');
+    });
+  });
+  $('mzre').addEventListener('click', function(){ if (pend) sendCode(); });
+  $('mzbk').addEventListener('click', function(){ step(1); });
+  $('mzout').addEventListener('click', function(){ send('logout', mins() + ' min'); try { localStorage.removeItem(KEY); } catch (e) {} user = null; $('mzme').style.display = 'none'; ask(); });
+  function ask(){ $('mzlg').style.display = 'flex'; try { var o = JSON.parse(localStorage.getItem('mz_user_v1') || '{}'); if (o.name && !$('mzn').value) { $('mzn').value = o.name; $('mzc').value = o.company || ''; $('mze').value = o.email || ''; } } catch (e) {} step(1); }
+  user = load();
+  function viaUrl(cb){ try { google.script.url.getLocation(function(l){ cb(l && l.parameter && l.parameter.u); }); } catch (e) { cb(null); } }
+  if (user) start(''); else viaUrl(function(u){ var p = u && dec(u); if (p) { user = p; save(user); start('link from hub'); } else ask(); });
+  /* Generic activity: files chosen and buttons used (inside [data-mz-ignore] is skipped) */
+  document.addEventListener('change', function(e){
+    var t = e.target; if (!t || t.type !== 'file' || !t.files || !t.files.length) return;
+    window.mzLog('file', t.files.length + ' file(s): ' + [].map.call(t.files, function(f){ return f.name; }).join(', '));
+  }, true);
+  document.addEventListener('drop', function(e){
+    var f = e.dataTransfer && e.dataTransfer.files; if (!f || !f.length) return;
+    window.mzLog('file', f.length + ' file(s) dropped: ' + [].map.call(f, function(x){ return x.name; }).join(', '));
+  }, true);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('button, a.btn, a.go, [role=button]');
+    if (!b || b.closest('#mzlg, #mzme, [data-mz-ignore]')) return;
+    var txt = (b.innerText || b.getAttribute('aria-label') || b.value || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+    var card = b.closest('.card, article, .panel'), ttl = card && card.querySelector('b, h2, h3');
+    if (txt) window.mzLog('click', txt + (ttl ? ' → ' + ttl.innerText.replace(/\s+/g, ' ').trim().slice(0, 60) : ''));
+  }, true);
+  window.addEventListener('pagehide', function(){ if (user) send('close', mins() + ' min active', true); });
+})();
+</script>
+
+</body></html>

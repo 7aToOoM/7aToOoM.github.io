@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>STS meter knowledge base | Mohamed Zakaria Tools</title><meta name="viewport" content="width=device-width, initial-scale=1"><!-- GitHub copy of a Mohamed Zakaria Tools page; built by build.py --><script>window.MZ_API="https://script.google.com/macros/s/AKfycby-eXTtRmtSANs6RhXNKge28mqydNLKMsjGfY71a9M1Enlt8Ok8imIAqnb-yZguAWbytw/exec";window.MZ_HOME="../";</script><script src="../gas.js"></script><link rel="icon" href="../photo.jpg"><base target="_top">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--navy:#0b1f3a;--navy2:#132d52;--bg:#f3f5f9;--card:#fff;--tx:#14202f;--mu:#5d6b7d;--bd:#e1e6ee;--ac:#1d6fd6;--acbg:#e7f0fc;--gold:#f2a516;--ok:#13804b;--okbg:#e3f5ea;--warn:#a05a00;--warnbg:#fff2dc;--bad:#b42323;--badbg:#fde8e8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'DM Sans',system-ui,sans-serif;font-size:15px}
+a{color:var(--ac)}
+.topbar{background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px}
+.topbar a{color:#cfe0f7;text-decoration:none;font-size:14px;display:flex;align-items:center;gap:4px}
+.topbar h1{margin:0;font-size:18px;font-weight:500}
+.topbar .sp{flex:1}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 48px}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;margin-bottom:16px}
+.panel h2{margin:0 0 10px;font-size:16px;font-weight:500;display:flex;align-items:center;gap:8px}
+.panel h2 i{color:var(--ac);font-size:20px}
+.muted{color:var(--mu);font-size:13px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.row>label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mu)}
+input,select,textarea{font:inherit;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:#fff;color:var(--tx)}
+input[type=checkbox]{width:auto;padding:0}
+button,.btn{font:inherit;font-weight:500;padding:9px 16px;border-radius:9px;border:1px solid var(--ac);background:var(--ac);color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+button.ghost,.btn.ghost{background:#fff;color:var(--ac)}
+button:disabled{opacity:.5;cursor:default}
+.drop{border:2px dashed #b9c7da;border-radius:12px;padding:22px;text-align:center;color:var(--mu);cursor:pointer;background:#fafcff}
+.drop.over{border-color:var(--ac);background:var(--acbg)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.kpi .l{font-size:12px;color:var(--mu)}
+.kpi .v{font-size:24px;font-weight:700;margin-top:4px}
+.kpi.bad .v{color:var(--bad)}.kpi.warn .v{color:var(--warn)}.kpi.ok .v{color:var(--ok)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{background:#f7f9fc;font-weight:500;color:var(--mu);position:sticky;top:0}
+.tbl{max-height:460px;overflow:auto;border:1px solid var(--bd);border-radius:10px}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:6px;font-weight:500}
+.pill.bad{background:var(--badbg);color:var(--bad)}.pill.warn{background:var(--warnbg);color:var(--warn)}.pill.ok{background:var(--okbg);color:var(--ok)}.pill.info{background:var(--acbg);color:var(--ac)}
+.err{color:var(--bad);font-size:13px;margin-top:6px}
+.hide{display:none!important}
+pre.code{background:#0f1b2d;color:#d8e4f5;font-family:'JetBrains Mono',monospace;font-size:12.5px;padding:14px;border-radius:10px;overflow:auto;white-space:pre}
+.foot{text-align:center;font-size:12px;color:var(--mu);margin-top:28px}
+@media(max-width:600px){.topbar h1{font-size:16px}.wrap{padding:14px 10px 40px}}
+</style>
+
+<style>
+.cats{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px}
+.cats button{background:#fff;color:var(--tx);border:1px solid var(--bd);padding:6px 12px;font-size:13px}
+.cats button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.kb{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.art{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:16px;cursor:pointer}
+.art:hover{border-color:var(--ac)}
+.art h3{margin:0 0 4px;font-size:15px;display:flex;gap:8px;align-items:center}
+.art h3 i{color:var(--ac);font-size:19px}
+.art .sum{font-size:13px;color:var(--mu);line-height:1.5}
+.art .body{display:none;margin-top:10px;font-size:14px;line-height:1.6;border-top:1px solid var(--bd);padding-top:10px}
+.art.open .body{display:block}
+.art.open{grid-column:1/-1;cursor:default}
+.body ol,.body ul{margin:6px 0 10px;padding-left:20px}
+.body code{background:#eef2f7;padding:1px 6px;border-radius:5px;font-family:'JetBrains Mono',monospace;font-size:12.5px}
+.body table{margin:8px 0}
+mark{background:#fff2b8;padding:0 2px;border-radius:3px}
+.src{font-size:11.5px;color:var(--mu);margin-top:8px}
+</style>
+</head><body>
+<div class="topbar"><a href="../"><i class="ti ti-arrow-left"></i> All tools</a><span class="sp"></span><h1><i class="ti ti-books"></i> STS meter knowledge base</h1><span class="sp"></span></div>
+<div class="wrap">
+  <div class="panel">
+    <h2><i class="ti ti-search"></i>Search my STS prepaid-meter notes</h2>
+    <p class="muted">Field notes from configuring, testing and producing ISKRA STS prepaid meters (ME512, ME516, MT512, MT516) for Burundi, Togo, Madagascar and Nigeria. Type a word such as <b>TOU</b>, <b>MPL</b>, <b>buzzer</b> or <b>accuracy</b>.</p>
+    <input id="q" placeholder="Search: TOU, credit levels, tamper, accuracy, takt..." style="width:100%;font-size:15px;padding:11px 12px">
+    <div class="cats" id="cats"></div>
+    <div class="muted" id="cnt"></div>
+  </div>
+  <div class="kb" id="kb"></div>
+  <p class="foot">Mohamed Zakaria tools · Source: Mohamed's ISKRA STS notes. Meter-specific tokens and manufacturer files are kept out of this page.</p>
+</div>
+<script>
+var A=[
+{c:'Meters',i:'ti-device-analytics',t:'Meter models and where they went',s:'ME512, ME516, MT512 and MT516: single and three phase STS prepaid meters by country.',b:
+'<table><tr><th>Model</th><th>Type</th><th>Country / utility</th><th>Notes</th></tr><tr><td>ME516</td><td>1-phase STS</td><td>Burundi, Madagascar</td><td>Full function list tested: tariff, max demand, reverse energy, payment, load profile, events, history</td></tr><tr><td>MT516</td><td>3-phase STS</td><td>Burundi</td><td>3-phase version of the Burundi meter</td></tr><tr><td>ME512</td><td>1-phase STS</td><td>Togo (1.2k and 1.5k orders)</td><td>Accuracy at rated current: 1 p.f, 0.8L, 0.5C</td></tr><tr><td>MT512</td><td>3-phase STS, class 1</td><td>Kaduna Electric (Nigeria), then re-used for Stella</td><td>Accuracy every phase, forward/reverse, active/reactive</td></tr></table>'},
+{c:'Meters',i:'ti-package',t:'Received conditions and first set-up',s:'What to do when a meter arrives without firmware: firmware, global reset, mode change, key change.',b:
+'<ol><li>Read the user manual and the SM list. Parameters to change are marked in <b>orange</b> in the SM list.</li><li>Meters may arrive <b>without firmware</b>. Install the released firmware, then run <b>Global meter reset</b>.</li><li>Change the meter from <b>DECO mode to CO mode</b> with the mode token for that batch.</li><li>Run the <b>key change token</b>: from manufacturing key <code>DITK, KT=0</code> to user key <code>DUTK, KT=2</code>.</li><li>Only then start the function tests.</li></ol><p class="src">Tokens are meter and batch specific. Get them from the token generator for the batch, never re-use a token from another order.</p>'},
+{c:'Tariff',i:'ti-clock-hour-4',t:'Flat to TOU tariff conversion',s:'Set meter payment control config, short the meter, credit changes from kWh to money.',b:
+'<ol><li>Open <b>Meter payment control config</b> and select TOU.</li><li>Apply it after a <b>short (token or hardware)</b>. A short is needed for the change to take.</li><li>The remaining credit converts from <b>kWh to money</b>.</li><li>In the <b>Activity Calendar</b> set the time and length of each rate band and the starting date.</li><li>To change rate values 1, 2, 3, 4: set the back-up, then the starting date in the format <code>0000-00-00 00:00:00</code>. This updates the active rates.</li></ol><p class="src">The sample activity calendar in the notes was the Madagascar one.</p>'},
+{c:'Tariff',i:'ti-minus',t:'TOU to flat tariff conversion',s:'Untick TOU in payment control; credit converts from money back to kWh.',b:
+'<ol><li>Open <b>Meter payment control config</b> and set the tariff to Flat.</li><li>The remaining credit converts from <b>money to kWh</b>.</li><li>Read the display and confirm the new credit unit.</li></ol>'},
+{c:'Tariff',i:'ti-stairs',t:'Step tariff table (Egypt sample)',s:'7 steps from 50 kWh to 99,999 kWh with step price and offset price.',b:
+'<table><tr><th>Step</th><th>Up to kWh</th><th>Price (EGP/kWh)</th><th>Offset (EGP)</th></tr><tr><td>T1</td><td>50</td><td>0.380</td><td>1.000</td></tr><tr><td>T2</td><td>100</td><td>0.480</td><td>1.000</td></tr><tr><td>T3</td><td>200</td><td>0.650</td><td>26.000</td></tr><tr><td>T4</td><td>350</td><td>0.960</td><td>5.000</td></tr><tr><td>T5</td><td>650</td><td>1.180</td><td>4.000</td></tr><tr><td>T6</td><td>1,000</td><td>1.180</td><td>149.000</td></tr><tr><td>T7</td><td>99,999</td><td>1.450</td><td>285.000</td></tr></table><p>Use the <b>Tariff and credit calculator</b> tool to try these values.</p>'},
+{c:'Tariff',i:'ti-checklist',t:'Tariff test steps',s:'Read credit and kWh, inject a known V and I for a set time, compare E = V × I × t.',b:
+'<ol><li>Write down the meter readings: <b>remaining credit</b> (money) and <b>consumption</b> (kWh).</li><li>Apply a known voltage and current for a set time, for example 1 minute.</li><li>Calculate <code>E = V × I × time</code> and compare with the meter.</li><li>Check that the credit dropped by E × the active rate.</li><li>Consumption in each rate band is kept in its own register. Check the right register moved.</li></ol>'},
+{c:'Tests',i:'ti-target',t:'Accuracy test, 1-phase',s:'8 load points from 0.05 Ib to Imax at 1, 0.5L and 0.8C power factor.',b:
+'<table><tr><th>Point</th><th>Current, p.f</th><th>Recorded error</th></tr><tr><td>1</td><td>0.05 Ib, 1</td><td>0.05 %</td></tr><tr><td>2</td><td>0.1 Ib, 1</td><td>0.06 %</td></tr><tr><td>3</td><td>Imax, 1</td><td>0.04 %</td></tr><tr><td>4</td><td>0.1 Ib, 0.5L</td><td>0.02 %</td></tr><tr><td>5</td><td>0.1 Ib, 0.8C</td><td>0.06 %</td></tr><tr><td>6</td><td>0.2 Ib, 0.5L</td><td>0.01 %</td></tr><tr><td>8</td><td>Imax, 0.5L</td><td>0.09 %</td></tr><tr><td>9</td><td>Imax, 0.8C</td><td>0.07 %</td></tr></table><p class="src">Burundi ME516 results. All well inside class 1 limits.</p>'},
+{c:'Tests',i:'ti-target-arrow',t:'Accuracy test, 3-phase class 1',s:'Same points on ABC, then A, B and C alone, then reverse and reactive registers.',b:
+'<ol><li>Run the 8 load points on all phases (ABC), <b>active forward</b>.</li><li>Repeat the same points on phase A only, B only, C only.</li><li>Repeat all 36 points for <b>active reverse</b>, <b>reactive forward</b> and <b>reactive reverse</b>.</li></ol><p>Status codes used: 0 active forward, 1 active reverse, 2 reactive forward, 3 reactive reverse.</p>'},
+{c:'Tests',i:'ti-bolt',t:'Under and over voltage test',s:'Low limit 100 V, high limit 265 V, trip after 60 s, reconnect after 180 s.',b:
+'<ol><li>Apply a voltage below the <b>low voltage limit, 100 V</b>. The relay opens after the <b>LVL trip delay, 60 s</b>.</li><li>Restore rated voltage. The relay closes after the <b>LVL switch delay, 180 s</b>.</li><li>Apply a voltage above the <b>high voltage limit, 265 V</b>. The relay opens after the <b>HVL trip delay, 60 s</b>.</li><li>Restore rated voltage. The relay closes after the <b>HVL switch delay, 180 s</b>.</li></ol>'},
+{c:'Tests',i:'ti-plug-x',t:'MPL (maximum power limit) test',s:'Load above 18.4 kW: relay opens after 1 min, recloses after 5 min, repeats.',b:
+'<ol><li>Apply voltage and current so the load is above the <b>MPL, 18.4 kW</b>.</li><li>The relay opens after <b>1 minute</b>.</li><li>It closes again after <b>5 minutes</b> and the cycle repeats while the overload stays.</li></ol>'},
+{c:'Tests',i:'ti-coins',t:'Remaining credit levels (L1, L2, L3)',s:'LED and buzzer behaviour as credit falls; buzzer silence code 812.',b:
+'<table><tr><th>Credit</th><th>LED</th><th>Buzzer</th></tr><tr><td>Between L1 and L2</td><td>Solid red</td><td>On</td></tr><tr><td>Between L2 and L3</td><td>Red slow flash</td><td>On</td></tr><tr><td>Below L3</td><td>Red fast flash</td><td>On</td></tr></table><p>Silence the buzzer with keypad code <code>812</code>.</p>'},
+{c:'Tests',i:'ti-shield-lock',t:'Tamper detection',s:'Terminal cover, top cover, GPRS module, anti-magnet.',b:
+'<ul><li>Open the <b>terminal cover</b>, the <b>top cover</b> and remove the <b>GPRS module</b>: each must log a tamper event.</li><li>Hold a magnet to the meter: the <b>anti-magnet</b> event must log.</li><li>Check the events in the event log with date and time.</li></ul>'},
+{c:'Tests',i:'ti-arrow-back-up',t:'Reverse energy',s:'Reverse the current: display shows E-revers, reverse and tamper symbols, event stored.',b:
+'<ol><li>Reverse the current direction.</li><li>The display shows <b>E-revers</b> with the reverse and tamper symbols.</li><li>The event is stored with date and time. Check it in the event log.</li></ol>'},
+{c:'Tests',i:'ti-chart-line',t:'Max demand',s:'Programmable demand period, for example 60 s × 5 periods = 5 minutes.',b:
+'<ol><li>Set the demand period, for example <b>60 s sub-period × 5 = 5 minutes</b> sliding window.</li><li>Inject a known V and I and calculate P.</li><li>Check the max demand register shows P for the window and the time stamp.</li></ol>'},
+{c:'Tests',i:'ti-cash',t:'Prepaid and postpaid switch',s:'Remove the prepaid marks in payment control. Credit is cleared.',b:
+'<p>To move from prepaid to postpaid, untick the prepaid marks in <b>Meter payment control</b>.</p><p><b>Warning:</b> the remaining credit is <b>cleared</b>. Record it before you switch.</p>'},
+{c:'Tests',i:'ti-list-check',t:'Full function list (ME516)',s:'Tariff, max demand, reverse energy, payment, power, load profile, event logs, history.',b:
+'<ul><li>Tariff: flat, TOU, step</li><li>Max demand</li><li>Reverse energy</li><li>Payment functions (prepaid, postpaid)</li><li>Power readings</li><li>Load profile</li><li>Event logs</li><li>Historic data</li></ul><p>All 8 passed for Burundi.</p>'},
+{c:'Production',i:'ti-building-factory-2',t:'Nigeria factory lines and tools',s:'2 production lines, packing, 40-position test bench, calibration, HV test, laser, ultrasonic.',b:
+'<ul><li>2 production lines (old and new)</li><li>Packing line</li><li>Test bench: 1-phase, 40 positions</li><li>Calibration: 1-phase, 8 positions</li><li>High voltage test: 1-phase, 4 positions</li><li>Laser marking machine</li><li>Ultrasonic welding: closes the meter without screws</li></ul>'},
+{c:'Production',i:'ti-truck-delivery',t:'Orders handled',s:'Burundi 3k and 27k, Togo 1.2k and 1.5k, Nigeria 40k (EKO, IKEJA) and 250k.',b:
+'<ul><li><b>Burundi ME516</b>: 3,000 then 27,000</li><li><b>Togo ME512</b>: 1,200 then 1,500</li><li><b>Nigeria</b>: 40,000 (2,000 to Lagos for EKO; 2,000 waiting for stickers and UIU nameplates with the new IKEJA logo), then 250,000</li><li><b>Kaduna Electric MT512</b>, later re-used for Stella</li></ul><p>Track orders and tests in the <b>Production and test tracker</b> tool.</p>'},
+{c:'Production',i:'ti-clock-play',t:'Hourly output log (Burundi 3k)',s:'From SN 264 at 11:00 to SN 2,300 next day 9:30.',b:
+'<table><tr><th>Time</th><th>Serial reached</th></tr><tr><td>11:00</td><td>264</td></tr><tr><td>12:00</td><td>500</td></tr><tr><td>13:00</td><td>722</td></tr><tr><td>14:00</td><td>800</td></tr><tr><td>15:00</td><td>1,000</td></tr><tr><td>18:00</td><td>1,600</td></tr><tr><td>08:30 (next day)</td><td>2,000</td></tr><tr><td>09:30</td><td>2,300</td></tr></table><p>Peak hour was about 236 meters per hour (11:00 to 12:00).</p>'},
+{c:'Production',i:'ti-hourglass',t:'Lean basics: takt time, OEE, 8 wastes, 5S',s:'The production methods used on the meter lines.',b:
+'<ul><li><b>Takt time</b> = available time ÷ customer demand. For example 8 h × 3,600 s ÷ 1,000 meters = 28.8 s per meter.</li><li><b>OEE</b> = availability × performance × quality.</li><li><b>8 wastes</b>: defects, overproduction, waiting, unused talent, transport, inventory, motion, extra processing.</li><li><b>5S</b>: sort, set in order, shine, standardize, sustain.</li></ul>'}
+];
+var CAT=['All'].concat(A.map(function(a){return a.c}).filter(function(v,i,s){return s.indexOf(v)==i})),cur='All';
+function $(id){return document.getElementById(id)}
+function strip(h){var d=document.createElement('div');d.innerHTML=h;return d.textContent}
+function hl(h,q){if(!q)return h;var re=new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');return h.replace(/>([^<]+)</g,function(m,t){return '>'+t.replace(re,'<mark>$1</mark>')+'<'})}
+function draw(){var q=$('q').value.trim().toLowerCase(),n=0;$('kb').innerHTML='';
+  A.forEach(function(a,i){if(cur!='All'&&a.c!=cur)return;var txt=(a.t+' '+a.s+' '+strip(a.b)).toLowerCase();if(q&&txt.indexOf(q)<0)return;n++;
+    var d=document.createElement('div');d.className='art'+(q?' open':'');d.innerHTML='<h3><i class="ti '+a.i+'"></i>'+hl('<x>'+a.t+'</x>',q)+'</h3><div class="sum">'+a.c+' · '+a.s+'</div><div class="body">'+hl(a.b,q)+'</div>';
+    d.onclick=function(e){if(d.classList.contains('open')&&e.target.closest('.body'))return;d.classList.toggle('open');if(d.classList.contains('open')&&window.mzLog)mzLog('click','read: '+a.t)};$('kb').appendChild(d)});
+  $('cnt').textContent=n+' of '+A.length+' notes'}
+CAT.forEach(function(c){var b=document.createElement('button');b.textContent=c;b.className=c==cur?'on':'';b.onclick=function(){cur=c;[].forEach.call($('cats').children,function(x){x.className=x.textContent==c?'on':''});draw()};$('cats').appendChild(b)});
+$('q').oninput=draw;draw();
+</script>
+<script>window.MZ_TOOL='STS meter knowledge base';</script>
+<script>window.MZ_TOOL="STS meter knowledge base";</script><!-- Mohamed Zakaria tools: shared login screen (email code) and activity logger.
+     Set window.MZ_TOOL = 'Tool name' before including this. Events go to the hub's log (Google Sheet). -->
+<style>
+#mzlg{position:fixed;inset:0;z-index:99999;background:rgba(8,20,38,.92);display:flex;align-items:center;justify-content:center;padding:16px;font-family:'DM Sans',system-ui,sans-serif}
+#mzlg .bx{background:#fff;color:#14202f;border-radius:16px;max-width:380px;width:100%;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+#mzlg h2{margin:0 0 4px;font-size:20px}
+#mzlg p{margin:0 0 16px;color:#5d6b7d;font-size:13px;line-height:1.5}
+#mzlg label{display:block;font-size:12px;color:#5d6b7d;margin:10px 0 4px}
+#mzlg input{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid #d6dde8;border-radius:9px}
+#mzlg button{width:100%;margin-top:16px;font:inherit;font-weight:600;font-size:15px;padding:12px;border:none;border-radius:10px;background:#0b1f3a;color:#fff;cursor:pointer}
+#mzlg .er{color:#b42323;font-size:13px;min-height:18px;margin-top:8px}
+#mzlg .nt{font-size:11px;color:#7b8798;margin-top:12px;line-height:1.4}
+#mzme{position:fixed;right:10px;bottom:10px;z-index:9999;background:#0b1f3a;color:#fff;font:12px 'DM Sans',system-ui,sans-serif;padding:6px 10px;border-radius:20px;display:none;align-items:center;gap:8px;opacity:.9}
+#mzme a{color:#f2a516;cursor:pointer;text-decoration:none}
+</style>
+<div id="mzlg" style="display:none"><form class="bx" id="mzlf" autocomplete="on">
+  <h2>Welcome</h2>
+  <div id="mzs1">
+  <p>Mohamed Zakaria tools are for the project team. Tell us who you are and we'll email you a 6-digit code.</p>
+  <label for="mzn">Full name *</label><input id="mzn" name="name" autocomplete="name" required maxlength="80">
+  <label for="mzc">Company *</label><input id="mzc" name="organization" autocomplete="organization" required maxlength="80">
+  <label for="mze">Work email *</label><input id="mze" name="email" type="email" autocomplete="email" required maxlength="120">
+  </div>
+  <div id="mzs2" style="display:none">
+  <p>We sent a code to <b id="mzto"></b>. It expires in 10 minutes. Check your spam folder if you don't see it.</p>
+  <label for="mzk">6-digit code *</label><input id="mzk" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}">
+  <div style="font-size:12px;margin-top:8px"><a id="mzre" style="color:#1f5fae;cursor:pointer">Send a new code</a> · <a id="mzbk" style="color:#1f5fae;cursor:pointer">Change email</a></div>
+  </div>
+  <div class="er" id="mzer"></div>
+  <button type="submit" id="mzgo">Email me a code</button>
+  <div class="nt">Your name, company and what you do in the tools (pages opened, file names, buttons used) are logged for access control. File contents are never sent.</div>
+</form></div>
+<div id="mzme"><span id="mzwho"></span><a id="mzout">Log out</a></div>
+<script>
+(function(){
+  var LOG_URL = 'https://script.google.com/macros/s/AKfycby-eXTtRmtSANs6RhXNKge28mqydNLKMsjGfY71a9M1Enlt8Ok8imIAqnb-yZguAWbytw/exec';
+  var KEY = 'mz_user_v2', TOOL = window.MZ_TOOL || document.title || 'Tool', DAYS = 14;
+  var sid = Math.random().toString(36).slice(2, 10), t0 = Date.now(), act = Date.now(), user = null, last = {}, pend = null, busy = false;
+  function $(id){ return document.getElementById(id); }
+  function load(){ try { var u = JSON.parse(localStorage.getItem(KEY)); if (u && u.email && u.tok && Date.now() - u.ts < DAYS * 864e5) return u; } catch (e) {} return null; }
+  function save(u){ try { localStorage.setItem(KEY, JSON.stringify(u)); localStorage.removeItem('mz_user_v1'); } catch (e) {} }
+  function enc(u){ try { return btoa(unescape(encodeURIComponent(JSON.stringify({ n: u.name, c: u.company, e: u.email, t: u.tok })))); } catch (e) { return ''; } }
+  function dec(s){ try { var o = JSON.parse(decodeURIComponent(escape(atob(s)))); if (o.e && o.t) return { name: o.n, company: o.c, email: o.e, tok: o.t, ts: Date.now() }; } catch (e) {} return null; }
+  /* Calls the hub (JSONP), used for the email code */
+  function call(q, cb){
+    var name = 'mzcb' + Math.random().toString(36).slice(2, 9), sc = document.createElement('script'), done = false;
+    var tm = setTimeout(function(){ if (!done) { done = true; cb({ ok: false, msg: 'No answer from the server. Check your connection and try again.' }); } }, 25000);
+    window[name] = function(r){ if (done) return; done = true; clearTimeout(tm); try { delete window[name]; } catch (e) {} sc.remove(); cb(r || {}); };
+    sc.onerror = function(){ window[name]({ ok: false, msg: 'Could not reach the server. Try again.' }); };
+    sc.src = LOG_URL + '?' + q + '&cb=' + name + '&_=' + Date.now(); document.head.appendChild(sc);
+  }
+  function mins(){ return Math.max(0, Math.round((Math.min(Date.now(), act + 60000) - t0) / 60000)); }
+  function send(action, detail, beacon){
+    if (!user) return;
+    var ev = { tool: TOOL, action: action, detail: String(detail || '').slice(0, 500), name: user.name, company: user.company, email: user.email, tok: user.tok, sid: sid, ua: navigator.userAgent.slice(0, 160) };
+    var body = JSON.stringify(ev);
+    try {
+      if (beacon && navigator.sendBeacon) { navigator.sendBeacon(LOG_URL, new Blob([body], { type: 'text/plain' })); return; }
+      fetch(LOG_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: body, keepalive: true });
+    } catch (e) {}
+  }
+  window.mzLog = function(action, detail){ var k = action + '|' + detail, n = Date.now(); if (last[k] && n - last[k] < 2500) return; last[k] = n; send(action, detail); };
+  ['click', 'keydown', 'scroll', 'touchstart', 'change'].forEach(function(ev){ document.addEventListener(ev, function(){ act = Date.now(); }, { passive: true, capture: true }); });
+  function start(how){
+    $('mzlg').style.display = 'none';
+    $('mzwho').textContent = user.name + ' · ' + user.company;
+    $('mzme').style.display = 'flex';
+    if (how) send('login', how);
+    send('open', TOOL);
+    document.querySelectorAll('a[href*="script.google.com/macros/s/"]').forEach(function(a){
+      a.addEventListener('click', function(){ try { var u = new URL(a.href); u.searchParams.set('u', enc(user)); a.href = u.toString(); } catch (e) {} });
+    });
+  }
+  function step(n){ $('mzs1').style.display = n == 1 ? '' : 'none'; $('mzs2').style.display = n == 2 ? '' : 'none'; $('mzgo').textContent = n == 1 ? 'Email me a code' : 'Verify and continue'; $('mzer').textContent = ''; setTimeout(function(){ (n == 1 ? $('mzn') : $('mzk')).focus(); }, 50); }
+  function sendCode(){
+    if (busy) return; busy = true; $('mzer').textContent = 'Sending the code...';
+    call('otp=send&email=' + encodeURIComponent(pend.email) + '&name=' + encodeURIComponent(pend.name), function(r){
+      busy = false;
+      if (r.ok) { $('mzto').textContent = pend.email; step(2); } else $('mzer').textContent = r.msg || 'Could not send the code.';
+    });
+  }
+  $('mzlf').addEventListener('submit', function(e){
+    e.preventDefault(); if (busy) return;
+    if ($('mzs2').style.display == 'none') {
+      var n = $('mzn').value.trim(), c = $('mzc').value.trim(), m = $('mze').value.trim().toLowerCase();
+      if (!n || !c || !m) { $('mzer').textContent = 'Fill in your name, company and email.'; return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)) { $('mzer').textContent = 'Check your email address.'; $('mze').focus(); return; }
+      pend = { name: n, company: c, email: m }; sendCode(); return;
+    }
+    var k = $('mzk').value.replace(/\D/g, '');
+    if (k.length != 6) { $('mzer').textContent = 'Enter the 6 digits from the email.'; return; }
+    busy = true; $('mzer').textContent = 'Checking...';
+    call('otp=check&email=' + encodeURIComponent(pend.email) + '&code=' + k, function(r){
+      busy = false;
+      if (!r.ok) { $('mzer').textContent = r.msg || 'Wrong code.'; return; }
+      user = { name: pend.name, company: pend.company, email: pend.email, tok: r.tok, ts: Date.now() }; save(user); start('email code');
+    });
+  });
+  $('mzre').addEventListener('click', function(){ if (pend) sendCode(); });
+  $('mzbk').addEventListener('click', function(){ step(1); });
+  $('mzout').addEventListener('click', function(){ send('logout', mins() + ' min'); try { localStorage.removeItem(KEY); } catch (e) {} user = null; $('mzme').style.display = 'none'; ask(); });
+  function ask(){ $('mzlg').style.display = 'flex'; try { var o = JSON.parse(localStorage.getItem('mz_user_v1') || '{}'); if (o.name && !$('mzn').value) { $('mzn').value = o.name; $('mzc').value = o.company || ''; $('mze').value = o.email || ''; } } catch (e) {} step(1); }
+  user = load();
+  function viaUrl(cb){ try { google.script.url.getLocation(function(l){ cb(l && l.parameter && l.parameter.u); }); } catch (e) { cb(null); } }
+  if (user) start(''); else viaUrl(function(u){ var p = u && dec(u); if (p) { user = p; save(user); start('link from hub'); } else ask(); });
+  /* Generic activity: files chosen and buttons used (inside [data-mz-ignore] is skipped) */
+  document.addEventListener('change', function(e){
+    var t = e.target; if (!t || t.type !== 'file' || !t.files || !t.files.length) return;
+    window.mzLog('file', t.files.length + ' file(s): ' + [].map.call(t.files, function(f){ return f.name; }).join(', '));
+  }, true);
+  document.addEventListener('drop', function(e){
+    var f = e.dataTransfer && e.dataTransfer.files; if (!f || !f.length) return;
+    window.mzLog('file', f.length + ' file(s) dropped: ' + [].map.call(f, function(x){ return x.name; }).join(', '));
+  }, true);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('button, a.btn, a.go, [role=button]');
+    if (!b || b.closest('#mzlg, #mzme, [data-mz-ignore]')) return;
+    var txt = (b.innerText || b.getAttribute('aria-label') || b.value || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+    var card = b.closest('.card, article, .panel'), ttl = card && card.querySelector('b, h2, h3');
+    if (txt) window.mzLog('click', txt + (ttl ? ' → ' + ttl.innerText.replace(/\s+/g, ' ').trim().slice(0, 60) : ''));
+  }, true);
+  window.addEventListener('pagehide', function(){ if (user) send('close', mins() + ' min active', true); });
+})();
+</script>
+
+</body></html>

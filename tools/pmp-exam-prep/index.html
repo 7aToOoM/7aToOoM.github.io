@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>PMP Exam Prep | Mohamed Zakaria Tools</title><!-- GitHub copy of a Mohamed Zakaria Tools page; built by build.py --><script>window.MZ_API="https://script.google.com/macros/s/AKfycbzLOlLlijBbDhyShKWuO3NIj1OAx6-Y8uRVigZCVwBFxWZ4415QcfLb1fVBuLnVlH-k/exec";window.MZ_HOME="../";</script><script src="../gas.js"></script><link rel="icon" href="../photo.jpg">
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0a0d14">
+<style>
+:root{--bg:#0a0d14;--card:#111520;--c2:#161b28;--border:#1e2638;--text:#e2e8f8;--muted:#8391ab;--accent:#818cf8;--ok:#4ade80;--bad:#f87171}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:780px;margin:0 auto;padding:14px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px 12px;background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.bar .r{display:flex;gap:6px;flex-wrap:wrap}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:12px;overflow-wrap:anywhere}
+h1{font-size:24px;margin:8px 0}
+.muted{color:var(--muted);font-size:13px}
+button{font:inherit;cursor:pointer;color:var(--text);background:var(--c2);border:1px solid var(--border);border-radius:10px;padding:10px 14px;min-height:44px;touch-action:manipulation}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.primary{background:linear-gradient(135deg,#818cf8,#c084fc);border:none;color:#fff;font-weight:700}
+button.on{border-color:var(--accent);background:rgba(129,140,248,.15);color:var(--accent)}
+button.sm{min-height:38px;padding:7px 11px;font-size:13px}
+select{font:inherit;width:100%;background:var(--c2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:10px;min-height:44px}
+label.chk{display:flex;gap:10px;align-items:center;font-size:14px;padding:6px 0}
+label.chk input{width:22px;height:22px}
+.grid{display:grid;gap:8px}
+.g5{grid-template-columns:repeat(5,1fr)}
+.g2{grid-template-columns:1fr 1fr}
+@media(max-width:600px){.g5{grid-template-columns:repeat(2,1fr)}}
+.opt{display:flex;gap:10px;text-align:left;width:100%;line-height:1.55;align-items:flex-start;padding:12px}
+.opt .l{min-width:28px;height:28px;border-radius:6px;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--muted);flex-shrink:0}
+.opt.sel{border-color:var(--accent);background:rgba(129,140,248,.12)}
+.opt.sel .l{border-color:var(--accent);color:var(--accent)}
+.opt.right{border-color:var(--ok);background:rgba(74,222,128,.1)}
+.opt.right .l{border-color:var(--ok);color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:rgba(248,113,113,.1)}
+.opt.wrong .l{border-color:var(--bad);color:var(--bad)}
+.badge{display:inline-block;border-radius:6px;padding:2px 9px;font-size:11px;font-weight:700;text-transform:uppercase;margin:0 6px 4px 0;background:rgba(129,140,248,.15);color:#a5b4fc}
+.badge.warn{background:rgba(251,146,60,.15);color:#fdba74}
+.prog{height:6px;background:var(--border);border-radius:4px;overflow:hidden}
+.prog>div{height:100%;background:var(--accent)}
+.stem{font-size:15px;line-height:1.75}
+.expl{background:rgba(129,140,248,.08);border:1px solid #818cf844;border-radius:12px;padding:14px;margin-top:12px;font-size:13px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.res{border-radius:12px;padding:12px 14px;margin-top:12px;font-weight:700}
+.res.ok{background:rgba(74,222,128,.12);color:var(--ok)}
+.res.no{background:rgba(248,113,113,.12);color:var(--bad)}
+.res.na{background:var(--c2);color:var(--muted);font-weight:400;font-size:13px}
+.nav{display:grid;grid-template-columns:1fr 2fr 1fr;gap:8px;margin-top:16px}
+.tiny{font-size:11px;color:var(--muted)}
+.big{font-size:40px;font-weight:800;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--border);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;white-space:nowrap}
+.tw{overflow-x:auto}
+</style>
+</head>
+<body>
+<div id="app"><div class="wrap"><p class="muted">Loading questions...</p></div></div>
+
+<script>
+function ME(){ try { return JSON.parse(localStorage.getItem('mz_user_v2')) || {}; } catch (e) { return {}; } }
+function WHO(){ return String(ME().email || '').toLowerCase(); }
+
+var Q = [], AI = false, BOARD = false;
+var P = {ans:{}, bm:[], owner:false};
+var EXAM_SIZES = {};
+var cfg = {mode:'exam', exam:1, domain:'all', approach:'all', count:20, timed:true, hideBroken:true};
+var queue = [], qi = 0, sel = {}, locked = {}, timeLeft = null, timer = null, explText = {};
+var DOMAINS = ['People','Process','Uncertainty','Stakeholder','Business Environment'];
+var APPROACHES = ['Agile','Predictive','Hybrid'];
+var L = ['A','B','C','D'];
+
+function key(q){ return 'E' + q[1] + 'Q' + q[2]; }
+function el(id){ return document.getElementById(id); }
+function app(html){ el('app').innerHTML = html; window.scrollTo(0,0); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function fmt(s){ return Math.floor(s/60) + ':' + ('0' + (s%60)).slice(-2); }
+// How many answers a question needs (1, or 2/3 for "Choose two/three").
+function need(q){ var m = /choose\s+(two|three|2|3)/i.exec(q[3]); return m ? ({two:2,three:3,'2':2,'3':3})[m[1].toLowerCase()] : 1; }
+function issue(q){ return q[8].split('; ').filter(function(s){ return /only|garbled|missing|choose/.test(s); }).join('; '); }
+function broken(q){ return q[4].length < 4 && need(q) === 1 || /garbled|missing/.test(q[8]); }
+function norm(a){ return (Array.isArray(a) ? a.slice() : [a]).map(Number).sort().join(','); }
+function keyIdx(q){ return q[7] ? q[7].split('').map(function(x){ return L.indexOf(x); }).sort().join(',') : null; }
+// true = right, false = wrong, null = no answer key
+function grade(q, a){ var k = keyIdx(q); if (k === null || a === undefined) return null; return norm(a) === k; }
+function has(a, i){ return Array.isArray(a) ? a.indexOf(i) >= 0 : a === i; }
+
+google.script.run.withSuccessHandler(function(res){
+  Q = res.q; AI = res.ai; BOARD = res.board;
+  Q.forEach(function(q){ EXAM_SIZES[q[1]] = (EXAM_SIZES[q[1]]||0) + 1; });
+  (function mzLoad(){ var w = WHO(); if (!w) { setTimeout(mzLoad, 800); return; }
+    var u = ME(); google.script.run.withSuccessHandler(function(p){ P = p; home(); }).getProgress({email:w, name:u.name, company:u.company}); })();
+}).withFailureHandler(function(e){ app('<div class="wrap"><div class="card">Could not load questions: ' + esc(e.message) + '</div></div>'); }).getQuestions();
+
+function stats(list){
+  var done = 0, graded = 0, right = 0;
+  list.forEach(function(q){ var a = P.ans[key(q)]; if (a === undefined) return; done++; var g = grade(q, a); if (g !== null) { graded++; if (g) right++; } });
+  return {done:done, graded:graded, right:right, acc: graded ? Math.round(right/graded*100) : null};
+}
+function examBtns(){
+  return Object.keys(EXAM_SIZES).map(function(e){
+    var s = stats(Q.filter(function(q){ return q[1]==e; }));
+    return '<button class="' + (cfg.exam==e?'on':'') + '" onclick="setExam(' + e + ')"><b>Exam ' + e + '</b><div class="tiny">' + s.done + '/' + EXAM_SIZES[e] + (s.acc!==null?' &middot; ' + s.acc + '%':'') + '</div></button>';
+  }).join('');
+}
+function opts(arr, cur, any){
+  return (any ? '<option value="all">' + any + '</option>' : '') + arr.map(function(a){ return '<option value="' + a + '"' + (a==cur?' selected':'') + '>' + a + '</option>'; }).join('');
+}
+function keyed(){ return Q.filter(function(q){ return q[7]; }).length; }
+
+function home(){
+  var s = stats(Q);
+  var full = cfg.mode==='exam' ? EXAM_SIZES[cfg.exam] : 100;
+  var counts = [10,20,30,50,100,180].filter(function(n){ return n <= full; });
+  if (cfg.mode==='exam' && counts.indexOf(full) < 0) counts.push(full);
+  if (counts.indexOf(cfg.count) < 0) cfg.count = counts[Math.min(1, counts.length-1)];
+  var nk = keyed();
+  app('<div class="bar"><b>PMP Prep 2025</b><span class="r"><button class="sm" onclick="dash()">Dashboard</button><button class="sm" onclick="review()">Review</button><button class="sm" onclick="bookmarks()">&#9733; ' + P.bm.length + '</button>' +
+    (BOARD ? '<button class="sm" onclick="board()">Leaderboard</button>' : '') + (P.owner ? '<button class="sm" onclick="team()">Team</button>' : '') + '</span></div>' +
+  '<div class="wrap"><h1>PMP Exam Prep</h1><p class="muted">' + Q.length + ' questions &middot; ' + Object.keys(EXAM_SIZES).length + ' exams &middot; ' + s.done + ' answered' + (s.acc!==null?' &middot; ' + s.acc + '% correct':'') + '</p>' +
+  '<div class="card"><div class="grid g2" style="margin-bottom:12px"><button class="' + (cfg.mode==='exam'?'on':'') + '" onclick="setMode(\'exam\')">Full exam</button><button class="' + (cfg.mode==='custom'?'on':'') + '" onclick="setMode(\'custom\')">Custom practice</button></div>' +
+  (cfg.mode==='exam'
+    ? '<div class="grid g5" style="margin-bottom:12px">' + examBtns() + '</div>'
+    : '<div class="grid g2" style="margin-bottom:12px"><div><div class="tiny">Domain</div><select onchange="cfg.domain=this.value">' + opts(DOMAINS,cfg.domain,'All domains') + '</select></div><div><div class="tiny">Approach</div><select onchange="cfg.approach=this.value">' + opts(APPROACHES,cfg.approach,'All approaches') + '</select></div></div>') +
+  '<div class="grid g2" style="margin-bottom:8px"><div><div class="tiny">Questions</div><select onchange="cfg.count=Number(this.value)">' + counts.map(function(n){ return '<option value="' + n + '"' + (n==cfg.count?' selected':'') + '>' + (cfg.mode==='exam'&&n==full?'Full exam (' + n + ')':n) + '</option>'; }).join('') + '</select></div>' +
+  '<div><div class="tiny">Timer</div><select onchange="cfg.timed=this.value===\'on\'"><option value="on"' + (cfg.timed?' selected':'') + '>72 s per question</option><option value="off"' + (!cfg.timed?' selected':'') + '>Untimed</option></select></div></div>' +
+  '<label class="chk"><input type="checkbox"' + (cfg.hideBroken?' checked':'') + ' onchange="cfg.hideBroken=this.checked"> Hide incomplete questions (missing options or chart)</label>' +
+  '<button class="primary" style="width:100%;padding:14px;margin-top:6px" onclick="start()">Start session</button></div>' +
+  '<p class="tiny">Real exam: 180 questions in 230 minutes. ' + (nk ? nk + ' questions have an answer key and are graded.' : 'No answer key yet, so answers are not graded.') + (AI ? ' AI explanations are an AI opinion, not official.' : '') + '</p></div>');
+}
+function setMode(m){ cfg.mode = m; home(); }
+function setExam(e){ cfg.exam = e; if (cfg.count > EXAM_SIZES[e]) cfg.count = EXAM_SIZES[e]; home(); }
+
+function start(){
+  var pool = Q.filter(function(q){
+    if (cfg.hideBroken && broken(q)) return false;
+    if (cfg.mode==='exam') return q[1]===cfg.exam;
+    return (cfg.domain==='all'||q[5]===cfg.domain) && (cfg.approach==='all'||q[6]===cfg.approach);
+  });
+  if (!pool.length) { alertBox('No questions match these filters.'); return; }
+  if (cfg.mode==='exam' && cfg.count >= pool.length) { pool = pool.slice().sort(function(a,b){ return a[2]-b[2]; }); }
+  else { pool = pool.slice().sort(function(){ return Math.random()-0.5; }); }
+  runQueue(pool.slice(0, cfg.count), cfg.timed);
+}
+function runQueue(list, timed){
+  queue = list; qi = 0; sel = {}; locked = {}; explText = {};
+  clearInterval(timer);
+  timeLeft = timed ? queue.length*72 : null;
+  if (timed) timer = setInterval(tick, 1000);
+  quiz();
+}
+function alertBox(t){ app('<div class="wrap"><div class="card">' + esc(t) + '</div><button onclick="home()">&larr; Home</button></div>'); }
+function tick(){
+  if (timeLeft === null) return;
+  timeLeft = Math.max(0, timeLeft-1);
+  var t = el('timer'); if (t) { t.textContent = fmt(timeLeft); t.style.color = timeLeft<60?'#f87171':timeLeft<120?'#fb923c':'#4ade80'; }
+  if (timeLeft === 0) { clearInterval(timer); summary(true); }
+}
+
+function quiz(){
+  var q = queue[qi], k = key(q), n = need(q);
+  var isBm = P.bm.indexOf(k) >= 0, isLocked = locked[k] !== undefined;
+  var cur = sel[k], ki = keyIdx(q), g = isLocked ? grade(q, locked[k]) : null;
+  var o = q[4].map(function(t,i){
+    var c = has(cur,i) ? ' sel' : '';
+    if (isLocked && ki !== null) { var isKey = ki.split(',').indexOf(String(i)) >= 0; c = isKey ? ' right' : (has(cur,i) ? ' wrong' : ''); }
+    return '<button class="opt' + c + '" ' + (isLocked?'disabled style="opacity:1"':'onclick="pick(' + i + ')"') + '><span class="l">' + L[i] + '</span><span>' + esc(t) + '</span></button>';
+  }).join('');
+  var ready = n === 1 ? cur !== undefined : (Array.isArray(cur) && cur.length === n);
+  var last = qi+1 >= queue.length;
+  var iss = issue(q), warn = iss ? '<span class="badge warn">Data issue</span>' : '';
+  var result = '';
+  if (isLocked) {
+    result = g === true ? '<div class="res ok">Correct</div>' : g === false ? '<div class="res no">Wrong. Answer: ' + q[7].split('').join(' + ') + '</div>' : '<div class="res na">Answer saved. This question has no official answer key yet.</div>';
+    if (AI) result += '<div class="expl" id="expl">' + (explText[k] ? '<b>AI opinion, not official</b>\n' + esc(explText[k]) : '<button onclick="getExpl()">AI explanation</button> <span class="tiny">AI opinion, not official</span>') + '</div>';
+  }
+  app('<div class="bar"><button class="sm" onclick="exitQuiz()">&larr; Exit</button><span class="muted">' + (qi+1) + '/' + queue.length + ' &middot; E' + q[1] + ' Q' + q[2] + '</span>' +
+    (timeLeft!==null?'<b id="timer" style="font-variant-numeric:tabular-nums">' + fmt(timeLeft) + '</b>':'') +
+    '<button class="sm" onclick="toggleBm()" aria-label="Bookmark">' + (isBm?'&#9733;':'&#9734;') + '</button></div>' +
+    '<div class="wrap"><div class="prog" style="margin-bottom:14px"><div style="width:' + ((qi+1)/queue.length*100) + '%"></div></div>' +
+    '<div style="margin-bottom:8px"><span class="badge">' + esc(q[5]) + '</span><span class="badge">' + esc(q[6]) + '</span>' + (n>1?'<span class="badge">Pick ' + n + '</span>':'') + warn + '</div>' +
+    '<div class="card stem">' + esc(q[3]) + (iss ? '<div class="tiny" style="margin-top:8px">Note: ' + esc(iss) + '</div>' : '') + '</div><div class="grid">' + o + '</div>' + result +
+    '<div class="nav"><button onclick="go(-1)"' + (qi===0?' disabled':'') + '>&larr; Prev</button>' +
+    (isLocked ? '<button class="primary" onclick="go(1)">' + (last?'See summary':'Next') + ' &rarr;</button>'
+              : '<button class="primary" onclick="submit()"' + (ready?'':' disabled') + '>Submit</button>') +
+    '<button onclick="go(1)">' + (last?'Finish':'Skip') + ' &rarr;</button></div></div>');
+}
+function pick(i){
+  var q = queue[qi], k = key(q), n = need(q);
+  if (n === 1) sel[k] = i;
+  else {
+    var a = Array.isArray(sel[k]) ? sel[k].slice() : [], p = a.indexOf(i);
+    if (p >= 0) a.splice(p,1); else { if (a.length >= n) a.shift(); a.push(i); }
+    sel[k] = a.sort();
+  }
+  quiz();
+}
+function submit(){
+  var q = queue[qi], k = key(q);
+  if (sel[k] === undefined) return;
+  locked[k] = sel[k]; P.ans[k] = sel[k];
+  google.script.run.saveAnswer(k, sel[k], WHO());
+  quiz();
+}
+function getExpl(){
+  var q = queue[qi], k = key(q);
+  el('expl').innerHTML = 'Asking the AI...';
+  google.script.run.withSuccessHandler(function(t){ explText[k] = t; if (key(queue[qi])===k) quiz(); })
+    .withFailureHandler(function(e){ explText[k] = 'Explanation unavailable: ' + e.message; quiz(); })
+    .explain(q[3], q[4], sel[k], q[5], q[6], q[7]);
+}
+function go(d){
+  if (d > 0 && qi+1 >= queue.length) { return summary(); }
+  qi = Math.max(0, qi+d); quiz();
+}
+function toggleBm(){
+  var k = key(queue[qi]), i = P.bm.indexOf(k);
+  if (i >= 0) P.bm.splice(i,1); else P.bm.push(k);
+  google.script.run.saveBookmarks(P.bm, WHO()); quiz();
+}
+function exitQuiz(){ clearInterval(timer); timeLeft = null; home(); }
+
+function summary(timeUp){
+  clearInterval(timer);
+  var answered = queue.filter(function(q){ return locked[key(q)] !== undefined; });
+  var skipped = queue.length - answered.length, graded = 0, right = 0;
+  answered.forEach(function(q){ var g = grade(q, locked[key(q)]); if (g !== null) { graded++; if (g) right++; } });
+  var wrong = answered.filter(function(q){ return grade(q, locked[key(q)]) === false; });
+  app('<div class="wrap" style="padding-top:30px;text-align:center"><h1>' + (timeUp ? 'Time is up' : 'Session complete') + '</h1>' +
+    (graded ? '<div class="big">' + Math.round(right/graded*100) + '%</div><p class="muted">' + right + ' of ' + graded + ' graded questions correct</p>' : '<p class="muted">No answer key for these questions, so no score.</p>') +
+    '<p class="muted">' + answered.length + ' answered &middot; ' + skipped + ' skipped' + (timeLeft!==null?' &middot; ' + fmt(timeLeft) + ' left':'') + '</p>' +
+    '<div class="grid g2" style="margin-top:20px"><button class="primary" onclick="start()">New session</button><button onclick="home()">Home</button></div>' +
+    (skipped && !timeUp ? '<button style="width:100%;margin-top:10px" onclick="firstSkipped()">Go back to skipped (' + skipped + ')</button>' : '') +
+    (wrong.length ? '<button style="width:100%;margin-top:10px" onclick="retryWrong()">Retry the ' + wrong.length + ' wrong ones</button>' : '') + '</div>');
+}
+function retryWrong(){ runQueue(queue.filter(function(q){ return grade(q, locked[key(q)]) === false; }), false); }
+function firstSkipped(){
+  for (var i = 0; i < queue.length; i++) { if (locked[key(queue[i])] === undefined) { qi = i; if (timeLeft>0) { clearInterval(timer); timer = setInterval(tick,1000);} return quiz(); } }
+}
+
+function listQ(arr, empty){
+  if (!arr.length) return '<div class="card muted" style="text-align:center">' + empty + '</div>';
+  return arr.map(function(q){
+    var k = key(q), s = P.ans[k], ki = keyIdx(q), g = grade(q, s);
+    return '<div class="card"><div style="margin-bottom:8px"><span class="badge">Exam ' + q[1] + ' Q' + q[2] + '</span><span class="badge">' + esc(q[5]) + '</span><span class="badge">' + esc(q[6]) + '</span>' +
+      (g===true?'<span class="badge" style="color:#4ade80">Correct</span>':g===false?'<span class="badge" style="color:#f87171">Wrong</span>':'') + '</div>' +
+      '<div class="stem" style="margin-bottom:10px">' + esc(q[3]) + '</div>' +
+      q[4].map(function(t,i){
+        var mine = s !== undefined && has(s,i), isKey = ki !== null && ki.split(',').indexOf(String(i)) >= 0;
+        var col = isKey ? '#4ade80' : mine ? (ki !== null ? '#f87171' : '#818cf8') : 'var(--border)';
+        return '<div class="tiny" style="padding:8px 10px;border:1px solid ' + col + ';border-radius:8px;margin-bottom:5px;color:' + (isKey||mine?'var(--text)':'var(--muted)') + '"><b>' + L[i] + '.</b> ' + esc(t) + (mine?' &larr; your answer':'') + (isKey?' (key)':'') + '</div>'; }).join('') + '</div>';
+  }).join('');
+}
+function topbar(t){ return '<div class="bar"><button class="sm" onclick="home()">&larr; Home</button><b>' + t + '</b><span></span></div>'; }
+function bookmarks(){
+  var arr = Q.filter(function(q){ return P.bm.indexOf(key(q)) >= 0; });
+  app(topbar('Bookmarks (' + arr.length + ')') + '<div class="wrap">' + (arr.length ? '<button class="primary" style="width:100%;margin-bottom:12px" onclick="runQueue(Q.filter(function(q){return P.bm.indexOf(key(q))>=0;}),false)">Practise bookmarks</button>' : '') + listQ(arr,'No bookmarks yet. Tap the star during practice.') + '</div>');
+}
+var revF = 'all';
+function review(f){
+  if (f) revF = f;
+  var arr = Q.filter(function(q){ var a = P.ans[key(q)]; if (a === undefined) return false; return revF==='all' || (revF==='wrong' && grade(q,a)===false); });
+  var shown = arr.slice(0,150);
+  app(topbar('Review (' + arr.length + ')') + '<div class="wrap"><div class="grid g2" style="margin-bottom:12px"><button class="' + (revF==='all'?'on':'') + '" onclick="review(\'all\')">All answered</button><button class="' + (revF==='wrong'?'on':'') + '" onclick="review(\'wrong\')">Wrong only</button></div>' +
+    (arr.length>150?'<p class="tiny">Showing the first 150.</p>':'') + listQ(shown, revF==='wrong'?'No wrong answers (or no answer key yet).':'Answer some questions first.') + '</div>');
+}
+function bars(label, list){
+  var s = stats(list);
+  return '<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;gap:8px"><span>' + label + '</span><span class="tiny">' + s.done + '/' + list.length + (s.acc!==null?' &middot; ' + s.acc + '% right':'') + '</span></div><div class="prog"><div style="width:' + (list.length?s.done/list.length*100:0) + '%"></div></div></div>';
+}
+function dash(){
+  var dom = DOMAINS.map(function(d){ return bars(d, Q.filter(function(q){ return q[5]===d; })); }).join('');
+  var ap = APPROACHES.map(function(a){ return bars(a, Q.filter(function(q){ return q[6]===a; })); }).join('');
+  var ex = Object.keys(EXAM_SIZES).map(function(e){ return bars('Exam ' + e, Q.filter(function(q){ return q[1]==e; })); }).join('');
+  app(topbar('Dashboard') + '<div class="wrap"><div class="card"><b>By domain</b><div style="margin-top:12px">' + dom + '</div></div><div class="card"><b>By approach</b><div style="margin-top:12px">' + ap + '</div></div><div class="card"><b>By exam</b><div style="margin-top:12px">' + ex + '</div></div>' +
+    '<button onclick="if(confirm(\'Reset all your answers and bookmarks?\')){google.script.run.withSuccessHandler(function(){P.ans={};P.bm=[];dash();}).resetProgress(WHO());}">Reset my progress</button></div>');
+}
+function board(){
+  app(topbar('Leaderboard') + '<div class="wrap"><p class="muted">Loading...</p></div>');
+  google.script.run.withSuccessHandler(function(rows){
+    if (!rows) { alertBox('The leaderboard is off.'); return; }
+    var nk = keyed();
+    app(topbar('Leaderboard') + '<div class="wrap"><p class="tiny">Points = ' + (nk ? 'correct answers (graded questions only)' : 'questions answered (no answer key yet)') + '. First names only.</p><div class="card tw"><table><tr><th>#</th><th>Name</th><th>Points</th><th>Done</th><th>Acc.</th></tr>' +
+      rows.map(function(r,i){ return '<tr><td>' + (i+1) + '</td><td>' + esc(r.name) + '<div class="tiny">' + esc(r.company||'') + '</div></td><td><b>' + r.points + '</b></td><td>' + r.done + '</td><td>' + (r.acc==null?'-':r.acc+'%') + '</td></tr>'; }).join('') +
+      '</table></div></div>');
+  }).withFailureHandler(function(e){ alertBox(e.message); }).getLeaderboard();
+}
+function ago(t){ if (!t) return '-'; var d = (Date.now()-t)/864e5; return d < 1 ? 'today' : Math.floor(d) + 'd ago'; }
+function team(){
+  app(topbar('Team') + '<div class="wrap"><p class="muted">Loading...</p></div>');
+  var u = ME();
+  google.script.run.withSuccessHandler(function(res){
+    app(topbar('Team (' + res.rows.length + ')') + '<div class="wrap"><div class="card tw"><table><tr><th>Person</th><th>Done</th><th>Acc.</th><th>Last active</th><th>Weakest</th></tr>' +
+      res.rows.map(function(r){ return '<tr><td>' + esc(r.name) + '<div class="tiny">' + esc(r.email) + (r.company?' &middot; ' + esc(r.company):'') + '</div></td><td>' + r.done + '</td><td>' + (r.acc==null?'-':r.acc+'%') + '</td><td>' + ago(r.last) + '</td><td>' + esc(r.weak||'-') + '</td></tr>'; }).join('') +
+      '</table></div><label class="chk"><input type="checkbox"' + (res.board?' checked':'') + ' onchange="setBoard(this.checked)"> Show the leaderboard to the team</label><p class="tiny">Accuracy and weakest domain need the answer key (column K in the Sheet).</p></div>');
+  }).withFailureHandler(function(e){ alertBox(e.message); }).getTeam({email:u.email, tok:u.tok});
+}
+function setBoard(on){ var u = ME(); google.script.run.withSuccessHandler(function(v){ BOARD = v; }).setLeaderboard({email:u.email, tok:u.tok}, on); }
+</script>
+<script>window.MZ_TOOL="PMP Exam Prep";</script><!-- Mohamed Zakaria tools: shared login screen (email code) and activity logger.
+     Set window.MZ_TOOL = 'Tool name' before including this. Events go to the hub's log (Google Sheet). -->
+<style>
+#mzlg{position:fixed;inset:0;z-index:99999;background:rgba(8,20,38,.92);display:flex;align-items:center;justify-content:center;padding:16px;font-family:'DM Sans',system-ui,sans-serif}
+#mzlg .bx{background:#fff;color:#14202f;border-radius:16px;max-width:380px;width:100%;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+#mzlg h2{margin:0 0 4px;font-size:20px}
+#mzlg p{margin:0 0 16px;color:#5d6b7d;font-size:13px;line-height:1.5}
+#mzlg label{display:block;font-size:12px;color:#5d6b7d;margin:10px 0 4px}
+#mzlg input{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid #d6dde8;border-radius:9px}
+#mzlg button{width:100%;margin-top:16px;font:inherit;font-weight:600;font-size:15px;padding:12px;border:none;border-radius:10px;background:#0b1f3a;color:#fff;cursor:pointer}
+#mzlg .er{color:#b42323;font-size:13px;min-height:18px;margin-top:8px}
+#mzlg .nt{font-size:11px;color:#7b8798;margin-top:12px;line-height:1.4}
+#mzme{position:fixed;right:10px;bottom:10px;z-index:9999;background:#0b1f3a;color:#fff;font:12px 'DM Sans',system-ui,sans-serif;padding:6px 10px;border-radius:20px;display:none;align-items:center;gap:8px;opacity:.9}
+#mzme a{color:#f2a516;cursor:pointer;text-decoration:none}
+</style>
+<div id="mzlg" style="display:none"><form class="bx" id="mzlf" autocomplete="on">
+  <h2>Welcome</h2>
+  <div id="mzs1">
+  <p>Mohamed Zakaria tools are for the project team. Tell us who you are and we'll email you a 6-digit code.</p>
+  <label for="mzn">Full name *</label><input id="mzn" name="name" autocomplete="name" required maxlength="80">
+  <label for="mzc">Company *</label><input id="mzc" name="organization" autocomplete="organization" required maxlength="80">
+  <label for="mze">Work email *</label><input id="mze" name="email" type="email" autocomplete="email" required maxlength="120">
+  </div>
+  <div id="mzs2" style="display:none">
+  <p>We sent a code to <b id="mzto"></b>. It expires in 10 minutes. Check your spam folder if you don't see it.</p>
+  <label for="mzk">6-digit code *</label><input id="mzk" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}">
+  <div style="font-size:12px;margin-top:8px"><a id="mzre" style="color:#1f5fae;cursor:pointer">Send a new code</a> · <a id="mzbk" style="color:#1f5fae;cursor:pointer">Change email</a></div>
+  </div>
+  <div class="er" id="mzer"></div>
+  <button type="submit" id="mzgo">Email me a code</button>
+  <div class="nt">Your name, company and what you do in the tools (pages opened, file names, buttons used) are logged for access control. File contents are never sent.</div>
+</form></div>
+<div id="mzme"><span id="mzwho"></span><a id="mzout">Log out</a></div>
+<script>
+(function(){
+  var LOG_URL = 'https://script.google.com/macros/s/AKfycby-eXTtRmtSANs6RhXNKge28mqydNLKMsjGfY71a9M1Enlt8Ok8imIAqnb-yZguAWbytw/exec';
+  var KEY = 'mz_user_v2', TOOL = window.MZ_TOOL || document.title || 'Tool', DAYS = 14;
+  var sid = Math.random().toString(36).slice(2, 10), t0 = Date.now(), act = Date.now(), user = null, last = {}, pend = null, busy = false;
+  function $(id){ return document.getElementById(id); }
+  function load(){ try { var u = JSON.parse(localStorage.getItem(KEY)); if (u && u.email && u.tok && Date.now() - u.ts < DAYS * 864e5) return u; } catch (e) {} return null; }
+  function save(u){ try { localStorage.setItem(KEY, JSON.stringify(u)); localStorage.removeItem('mz_user_v1'); } catch (e) {} }
+  function enc(u){ try { return btoa(unescape(encodeURIComponent(JSON.stringify({ n: u.name, c: u.company, e: u.email, t: u.tok })))); } catch (e) { return ''; } }
+  function dec(s){ try { var o = JSON.parse(decodeURIComponent(escape(atob(s)))); if (o.e && o.t) return { name: o.n, company: o.c, email: o.e, tok: o.t, ts: Date.now() }; } catch (e) {} return null; }
+  /* Calls the hub (JSONP), used for the email code */
+  function call(q, cb){
+    var name = 'mzcb' + Math.random().toString(36).slice(2, 9), sc = document.createElement('script'), done = false;
+    var tm = setTimeout(function(){ if (!done) { done = true; cb({ ok: false, msg: 'No answer from the server. Check your connection and try again.' }); } }, 25000);
+    window[name] = function(r){ if (done) return; done = true; clearTimeout(tm); try { delete window[name]; } catch (e) {} sc.remove(); cb(r || {}); };
+    sc.onerror = function(){ window[name]({ ok: false, msg: 'Could not reach the server. Try again.' }); };
+    sc.src = LOG_URL + '?' + q + '&cb=' + name + '&_=' + Date.now(); document.head.appendChild(sc);
+  }
+  function mins(){ return Math.max(0, Math.round((Math.min(Date.now(), act + 60000) - t0) / 60000)); }
+  function send(action, detail, beacon){
+    if (!user) return;
+    var ev = { tool: TOOL, action: action, detail: String(detail || '').slice(0, 500), name: user.name, company: user.company, email: user.email, tok: user.tok, sid: sid, ua: navigator.userAgent.slice(0, 160) };
+    var body = JSON.stringify(ev);
+    try {
+      if (beacon && navigator.sendBeacon) { navigator.sendBeacon(LOG_URL, new Blob([body], { type: 'text/plain' })); return; }
+      fetch(LOG_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: body, keepalive: true });
+    } catch (e) {}
+  }
+  window.mzLog = function(action, detail){ var k = action + '|' + detail, n = Date.now(); if (last[k] && n - last[k] < 2500) return; last[k] = n; send(action, detail); };
+  ['click', 'keydown', 'scroll', 'touchstart', 'change'].forEach(function(ev){ document.addEventListener(ev, function(){ act = Date.now(); }, { passive: true, capture: true }); });
+  function start(how){
+    $('mzlg').style.display = 'none';
+    $('mzwho').textContent = user.name + ' · ' + user.company;
+    $('mzme').style.display = 'flex';
+    if (how) send('login', how);
+    send('open', TOOL);
+    document.querySelectorAll('a[href*="script.google.com/macros/s/"]').forEach(function(a){
+      a.addEventListener('click', function(){ try { var u = new URL(a.href); u.searchParams.set('u', enc(user)); a.href = u.toString(); } catch (e) {} });
+    });
+  }
+  function step(n){ $('mzs1').style.display = n == 1 ? '' : 'none'; $('mzs2').style.display = n == 2 ? '' : 'none'; $('mzgo').textContent = n == 1 ? 'Email me a code' : 'Verify and continue'; $('mzer').textContent = ''; setTimeout(function(){ (n == 1 ? $('mzn') : $('mzk')).focus(); }, 50); }
+  function sendCode(){
+    if (busy) return; busy = true; $('mzer').textContent = 'Sending the code...';
+    call('otp=send&email=' + encodeURIComponent(pend.email) + '&name=' + encodeURIComponent(pend.name), function(r){
+      busy = false;
+      if (r.ok) { $('mzto').textContent = pend.email; step(2); } else $('mzer').textContent = r.msg || 'Could not send the code.';
+    });
+  }
+  $('mzlf').addEventListener('submit', function(e){
+    e.preventDefault(); if (busy) return;
+    if ($('mzs2').style.display == 'none') {
+      var n = $('mzn').value.trim(), c = $('mzc').value.trim(), m = $('mze').value.trim().toLowerCase();
+      if (!n || !c || !m) { $('mzer').textContent = 'Fill in your name, company and email.'; return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)) { $('mzer').textContent = 'Check your email address.'; $('mze').focus(); return; }
+      pend = { name: n, company: c, email: m }; sendCode(); return;
+    }
+    var k = $('mzk').value.replace(/\D/g, '');
+    if (k.length != 6) { $('mzer').textContent = 'Enter the 6 digits from the email.'; return; }
+    busy = true; $('mzer').textContent = 'Checking...';
+    call('otp=check&email=' + encodeURIComponent(pend.email) + '&code=' + k, function(r){
+      busy = false;
+      if (!r.ok) { $('mzer').textContent = r.msg || 'Wrong code.'; return; }
+      user = { name: pend.name, company: pend.company, email: pend.email, tok: r.tok, ts: Date.now() }; save(user); start('email code');
+    });
+  });
+  $('mzre').addEventListener('click', function(){ if (pend) sendCode(); });
+  $('mzbk').addEventListener('click', function(){ step(1); });
+  $('mzout').addEventListener('click', function(){ send('logout', mins() + ' min'); try { localStorage.removeItem(KEY); } catch (e) {} user = null; $('mzme').style.display = 'none'; ask(); });
+  function ask(){ $('mzlg').style.display = 'flex'; try { var o = JSON.parse(localStorage.getItem('mz_user_v1') || '{}'); if (o.name && !$('mzn').value) { $('mzn').value = o.name; $('mzc').value = o.company || ''; $('mze').value = o.email || ''; } } catch (e) {} step(1); }
+  user = load();
+  function viaUrl(cb){ try { google.script.url.getLocation(function(l){ cb(l && l.parameter && l.parameter.u); }); } catch (e) { cb(null); } }
+  if (user) start(''); else viaUrl(function(u){ var p = u && dec(u); if (p) { user = p; save(user); start('link from hub'); } else ask(); });
+  /* Generic activity: files chosen and buttons used (inside [data-mz-ignore] is skipped) */
+  document.addEventListener('change', function(e){
+    var t = e.target; if (!t || t.type !== 'file' || !t.files || !t.files.length) return;
+    window.mzLog('file', t.files.length + ' file(s): ' + [].map.call(t.files, function(f){ return f.name; }).join(', '));
+  }, true);
+  document.addEventListener('drop', function(e){
+    var f = e.dataTransfer && e.dataTransfer.files; if (!f || !f.length) return;
+    window.mzLog('file', f.length + ' file(s) dropped: ' + [].map.call(f, function(x){ return x.name; }).join(', '));
+  }, true);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('button, a.btn, a.go, [role=button]');
+    if (!b || b.closest('#mzlg, #mzme, [data-mz-ignore]')) return;
+    var txt = (b.innerText || b.getAttribute('aria-label') || b.value || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+    var card = b.closest('.card, article, .panel'), ttl = card && card.querySelector('b, h2, h3');
+    if (txt) window.mzLog('click', txt + (ttl ? ' → ' + ttl.innerText.replace(/\s+/g, ' ').trim().slice(0, 60) : ''));
+  }, true);
+  window.addEventListener('pagehide', function(){ if (user) send('close', mins() + ' min active', true); });
+})();
+</script>
+
+</body></html>

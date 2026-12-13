@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Commissioning test runner | Mohamed Zakaria Tools</title><meta name="viewport" content="width=device-width, initial-scale=1"><!-- GitHub copy of a Mohamed Zakaria Tools page; built by build.py --><script>window.MZ_API="https://script.google.com/macros/s/AKfycbx5q9Ah0qqXI4HckSNSDQ-Oh9uoOt9BJkkOCymOvKHR6XQRRTpvJTMg0YRFEvZoweHe/exec";window.MZ_HOME="../";</script><script src="../gas.js"></script><link rel="icon" href="../photo.jpg"><base target="_top">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--navy:#0b1f3a;--navy2:#132d52;--bg:#f3f5f9;--card:#fff;--tx:#14202f;--mu:#5d6b7d;--bd:#e1e6ee;--ac:#1d6fd6;--acbg:#e7f0fc;--gold:#f2a516;--ok:#13804b;--okbg:#e3f5ea;--warn:#a05a00;--warnbg:#fff2dc;--bad:#b42323;--badbg:#fde8e8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'DM Sans',system-ui,sans-serif;font-size:15px}
+a{color:var(--ac)}
+.topbar{background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px}
+.topbar a{color:#cfe0f7;text-decoration:none;font-size:14px;display:flex;align-items:center;gap:4px}
+.topbar h1{margin:0;font-size:18px;font-weight:500}
+.topbar .sp{flex:1}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 48px}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;margin-bottom:16px}
+.panel h2{margin:0 0 10px;font-size:16px;font-weight:500;display:flex;align-items:center;gap:8px}
+.panel h2 i{color:var(--ac);font-size:20px}
+.muted{color:var(--mu);font-size:13px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.row>label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mu)}
+input,select,textarea{font:inherit;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:#fff;color:var(--tx)}
+input[type=checkbox]{width:auto;padding:0}
+button,.btn{font:inherit;font-weight:500;padding:9px 16px;border-radius:9px;border:1px solid var(--ac);background:var(--ac);color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+button.ghost,.btn.ghost{background:#fff;color:var(--ac)}
+button:disabled{opacity:.5;cursor:default}
+.drop{border:2px dashed #b9c7da;border-radius:12px;padding:22px;text-align:center;color:var(--mu);cursor:pointer;background:#fafcff}
+.drop.over{border-color:var(--ac);background:var(--acbg)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.kpi .l{font-size:12px;color:var(--mu)}
+.kpi .v{font-size:24px;font-weight:700;margin-top:4px}
+.kpi.bad .v{color:var(--bad)}.kpi.warn .v{color:var(--warn)}.kpi.ok .v{color:var(--ok)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{background:#f7f9fc;font-weight:500;color:var(--mu);position:sticky;top:0}
+.tbl{max-height:460px;overflow:auto;border:1px solid var(--bd);border-radius:10px}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:6px;font-weight:500}
+.pill.bad{background:var(--badbg);color:var(--bad)}.pill.warn{background:var(--warnbg);color:var(--warn)}.pill.ok{background:var(--okbg);color:var(--ok)}.pill.info{background:var(--acbg);color:var(--ac)}
+.err{color:var(--bad);font-size:13px;margin-top:6px}
+.hide{display:none!important}
+pre.code{background:#0f1b2d;color:#d8e4f5;font-family:'JetBrains Mono',monospace;font-size:12.5px;padding:14px;border-radius:10px;overflow:auto;white-space:pre}
+.foot{text-align:center;font-size:12px;color:var(--mu);margin-top:28px}
+@media(max-width:600px){.topbar h1{font-size:16px}.wrap{padding:14px 10px 40px}}
+</style>
+
+<style>
+.item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--bd);flex-wrap:wrap}
+.item .nm{flex:1 1 220px;font-size:14px}
+.seg{display:flex;border:1px solid var(--bd);border-radius:9px;overflow:hidden}
+.seg button{border:none;border-radius:0;background:#fff;color:var(--mu);padding:8px 12px;font-size:13px}
+.seg button+button{border-left:1px solid var(--bd)}
+.seg button.on.p{background:var(--ok);color:#fff}.seg button.on.f{background:var(--bad);color:#fff}.seg button.on.n{background:#7b8798;color:#fff}
+.item input.rd{width:100px;padding:6px 8px;font-size:13px}.item input.cm{flex:1 1 160px;padding:6px 8px;font-size:13px}
+.prog{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:8px 16px;font-size:13px;display:flex;gap:14px;align-items:center}
+.bar{flex:1;height:6px;background:#29466e;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);width:0}
+canvas.sig{border:1px dashed #b9c7da;border-radius:10px;width:100%;height:140px;background:#fff;touch-action:none}
+.grp h3{margin:16px 0 4px;font-size:15px;display:flex;gap:8px;align-items:center}.grp h3 .muted{font-weight:400}
+</style>
+</head><body>
+<div class="topbar"><i class="ti ti-clipboard-check" style="font-size:22px"></i><h1>Commissioning test runner</h1><span class="sp"></span></div>
+<div class="prog"><span id="pt">0 / 0 tested</span><div class="bar"><i id="pb"></i></div><span id="pc"></span></div>
+<div class="wrap">
+  <div class="panel">
+    <h2><i class="ti ti-id"></i>Equipment and tester</h2>
+    <div class="row">
+      <label>Parcel<input id="parcel" placeholder="P2.14" style="width:110px"></label>
+      <label>Equipment tag *<input id="tag" placeholder="AHU-4.08-L3-01" style="width:190px"></label>
+      <label>Type<select id="type"></select></label>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <label>Tester *<input id="tester" placeholder="Your name" style="width:180px"></label>
+      <label>Company<input id="company" value="GLSAN" style="width:140px"></label>
+      <label>Witness<input id="witness" placeholder="Client / consultant" style="width:180px"></label>
+    </div>
+    <p class="muted">Your answers are kept on this phone as you go, so you can close the page and come back.</p>
+  </div>
+  <div class="panel" id="list" data-mz-ignore></div>
+  <div class="panel">
+    <h2><i class="ti ti-signature"></i>Signatures</h2>
+    <div class="row" style="align-items:stretch">
+      <div style="flex:1 1 260px"><div class="muted">Tester</div><canvas class="sig" id="sig1"></canvas><button class="ghost" data-clr="sig1" style="margin-top:6px"><i class="ti ti-eraser"></i> Clear</button></div>
+      <div style="flex:1 1 260px"><div class="muted">Witness (optional)</div><canvas class="sig" id="sig2"></canvas><button class="ghost" data-clr="sig2" style="margin-top:6px"><i class="ti ti-eraser"></i> Clear</button></div>
+    </div>
+    <div class="row" style="margin-top:14px"><button id="submit"><i class="ti ti-send"></i> Save results and make PDF</button><button class="ghost" id="reset"><i class="ti ti-refresh"></i> Start a new test</button></div>
+    <div class="err" id="err"></div>
+    <div id="done" class="hide" style="margin-top:14px"></div>
+  </div>
+  <p class="foot">Mohamed Zakaria tools</p>
+</div>
+<script>
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var PRE=['Controller powered, addressed and labelled','Panel wiring terminated and labelled as per drawing','Field devices installed, wired and labelled','Controller online on the BMS network'];
+var POST=['All points shown correctly on the graphic','Alarms configured with correct class and priority','Trends configured (15 min or change of value)','Schedule linked and working'];
+var T={
+ 'AHU (CHW, VFD)':{pts:['Supply air temperature','Return air temperature','Return air humidity','Return air CO2','Filter DPS','Fan run status','VFD fault','Fire alarm trip','Duct static pressure','Fan start/stop command','Chilled water valve','VFD speed','Fresh air damper'],fn:[['Start from BMS: status proven within 30 s',0],['Stop from BMS: unit stops',0],['Selector in Hand: BMS shows Hand alarm',0],['Simulate VFD fault: trip alarm and unit stops',0],['Fire alarm signal: unit stops (hard-wired + BMS)',0],['Simulate filter DPS: filter alarm',0],['Remove run status: run-failure alarm after 30 s',0],['CHW valve stroke 0 / 50 / 100 %: actuator follows',1],['SAT loop holds setpoint ±1 °C (record SAT)',1],['Static pressure loop holds setpoint (record Pa)',1],['VFD speed 30 / 60 / 100 %: drive follows',1]]},
+ 'FAHU (100 % fresh air)':{pts:['Supply air temperature','Outdoor air temperature','Filter DPS','Fan run status','VFD fault','Fire alarm trip','Fan start/stop command','Inlet damper command','Inlet damper end switch','Chilled water valve','VFD speed'],fn:[['Start sequence: damper opens and proves before fan starts',0],['Stop from BMS: fan stops, damper closes after delay',0],['Selector in Hand: BMS shows Hand alarm',0],['Simulate VFD fault: trip alarm and unit stops',0],['Fire alarm signal: unit stops',0],['Simulate filter DPS: filter alarm',0],['Remove run status: run-failure alarm after 30 s',0],['CHW valve stroke 0 / 50 / 100 %',1],['SAT loop holds setpoint ±1 °C (record SAT)',1]]},
+ 'FCU':{pts:['Room temperature','Fan run status','Fan start/stop command','Chilled water valve'],fn:[['Start / stop from BMS',0],['Valve stroke 0 / 100 %: actuator follows',1],['Setpoint change: valve responds',0],['Room temperature reading checked against reference (record)',1],['Remove run status: run-failure alarm',0]]},
+ 'Exhaust / supply fan (DOL)':{pts:['Fan run status','Overload trip','Hand/Auto selector','Fan start/stop command'],fn:[['Start / stop from BMS: status proven within 30 s',0],['Selector in Hand: BMS shows Hand alarm',0],['Simulate overload trip: trip alarm',0],['Fire alarm signal: fan responds as per fire matrix',0],['Remove run status: run-failure alarm after 30 s',0],['Schedule start / stop',0]]},
+ 'Car park jet fan (2-speed)':{pts:['Fan run status','Overload trip','Hand/Auto selector','CO sensor','Low speed command','High speed command'],fn:[['Low speed from BMS: status proven',0],['High speed from BMS: status proven',0],['Low/high interlock: never both on, changeover delay works',0],['CO test gas above 50 ppm: low speed starts (record ppm)',1],['CO test gas above 100 ppm: high speed starts (record ppm)',1],['Fire mode override: fan runs as per fire matrix',0],['Simulate trip: trip alarm',0]]},
+ 'CHW pump (VFD)':{pts:['Pump run status','VFD fault','Hand/Auto selector','Pump start/stop command','Pump speed command','System DP'],fn:[['Start / stop from BMS: status proven within 30 s',0],['Speed 35 / 60 / 100 %: drive follows (record Hz)',1],['Simulate VFD fault on duty: standby starts, alarm raised',0],['Duty rotation by runtime / manual changeover',0],['DP loop holds setpoint (record kPa)',1],['Selector in Hand: BMS shows Hand alarm',0]]}
+};
+$('type').innerHTML=Object.keys(T).map(function(t){return '<option>'+t+'</option>'}).join('');
+var ITEMS=[],KEY='mz_tc_draft_v1';
+function build(keep){
+  var t=T[$('type').value];ITEMS=[];
+  PRE.forEach(function(n){ITEMS.push({g:'Pre-checks',n:n,r:'',v:'',c:'',rd:0})});
+  t.pts.forEach(function(n){ITEMS.push({g:'Point checks',n:n+': reads / commands correctly at the BMS',r:'',v:'',c:'',rd:0})});
+  t.fn.forEach(function(f){ITEMS.push({g:'Functional tests',n:f[0],r:'',v:'',c:'',rd:f[1]})});
+  POST.forEach(function(n){ITEMS.push({g:'BMS integration',n:n,r:'',v:'',c:'',rd:0})});
+  if(keep)keep.forEach(function(k){var it=ITEMS.find(function(x){return x.g==k.g&&x.n==k.n});if(it){it.r=k.r;it.v=k.v;it.c=k.c}});
+  draw();
+}
+function draw(){
+  var html='',g='';
+  ITEMS.forEach(function(it,i){
+    if(it.g!=g){g=it.g;var n=ITEMS.filter(function(x){return x.g==g}).length;html+=(i?'</div>':'')+'<div class="grp"><h3><i class="ti ti-point-filled" style="color:var(--ac)"></i>'+esc(g)+' <span class="muted">'+n+' items</span></h3>'}
+    html+='<div class="item"><div class="nm">'+esc(it.n)+'</div><div class="seg" data-i="'+i+'"><button class="p'+(it.r=='Pass'?' on':'')+'" data-r="Pass">Pass</button><button class="f'+(it.r=='Fail'?' on':'')+'" data-r="Fail">Fail</button><button class="n'+(it.r=='N/A'?' on':'')+'" data-r="N/A">N/A</button></div>'+(it.rd?'<input class="rd" data-i="'+i+'" data-k="v" placeholder="Reading" value="'+esc(it.v)+'">':'')+'<input class="cm" data-i="'+i+'" data-k="c" placeholder="Comment'+(it.r=='Fail'?' (required for Fail)':'')+'" value="'+esc(it.c)+'"></div>';
+  });
+  $('list').innerHTML=html+'</div>';
+  $('list').querySelectorAll('.seg button').forEach(function(b){b.onclick=function(){var i=+b.parentNode.dataset.i;ITEMS[i].r=ITEMS[i].r==b.dataset.r?'':b.dataset.r;saveDraft();draw()}});
+  $('list').querySelectorAll('input[data-k]').forEach(function(x){x.oninput=function(){ITEMS[+x.dataset.i][x.dataset.k]=x.value;saveDraft()}});
+  prog();
+}
+function prog(){var d=ITEMS.filter(function(x){return x.r}).length,f=ITEMS.filter(function(x){return x.r=='Fail'}).length;$('pt').textContent=d+' / '+ITEMS.length+' tested';$('pb').style.width=(ITEMS.length?d/ITEMS.length*100:0)+'%';$('pc').innerHTML=f?'<span style="color:#ffb4b4">'+f+' failed</span>':''}
+function head(){return{parcel:$('parcel').value.trim(),tag:$('tag').value.trim(),type:$('type').value,tester:$('tester').value.trim(),company:$('company').value.trim(),witness:$('witness').value.trim()}}
+function saveDraft(){try{localStorage.setItem(KEY,JSON.stringify({h:head(),items:ITEMS}))}catch(e){}prog()}
+['parcel','tag','tester','company','witness'].forEach(function(id){$(id).oninput=saveDraft});
+$('type').onchange=function(){build(ITEMS.filter(function(x){return x.g!='Point checks'&&x.g!='Functional tests'}));saveDraft()};
+function sigPad(id){var c=$(id),ctx=c.getContext('2d'),dr=false,used=false;
+  function size(){var r=c.getBoundingClientRect();c.width=r.width*2;c.height=r.height*2;ctx.scale(2,2);ctx.lineWidth=2;ctx.lineCap='round';ctx.strokeStyle='#0b1f3a'}size();
+  function p(e){var r=c.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return[t.clientX-r.left,t.clientY-r.top]}
+  c.addEventListener('pointerdown',function(e){dr=true;used=true;var q=p(e);ctx.beginPath();ctx.moveTo(q[0],q[1])});
+  c.addEventListener('pointermove',function(e){if(!dr)return;var q=p(e);ctx.lineTo(q[0],q[1]);ctx.stroke()});
+  window.addEventListener('pointerup',function(){dr=false});
+  return{clear:function(){ctx.clearRect(0,0,c.width,c.height);used=false},data:function(){return used?c.toDataURL('image/png'):''}}}
+var S1=sigPad('sig1'),S2=sigPad('sig2');
+document.querySelectorAll('[data-clr]').forEach(function(b){b.onclick=function(){(b.dataset.clr=='sig1'?S1:S2).clear()}});
+$('reset').onclick=function(){if(!confirm('Clear this test and start a new one?'))return;try{localStorage.removeItem(KEY)}catch(e){}['parcel','tag','witness'].forEach(function(id){$(id).value=''});S1.clear();S2.clear();$('done').classList.add('hide');build()};
+$('submit').onclick=function(){
+  $('err').textContent='';var h=head();
+  if(!h.tag||!h.tester){$('err').textContent='Fill in the equipment tag and the tester name.';return}
+  var miss=ITEMS.filter(function(x){return x.r=='Fail'&&!x.c.trim()});if(miss.length){$('err').textContent='Add a comment to each failed item ('+miss.length+' missing).';return}
+  if(!S1.data()){$('err').textContent='Sign in the tester box first.';return}
+  var open=ITEMS.filter(function(x){return !x.r}).length;if(open&&!confirm(open+' items are not tested yet. Save anyway as INCOMPLETE?'))return;
+  var b=$('submit');b.disabled=true;b.innerHTML='<i class="ti ti-loader-2"></i> Saving…';
+  google.script.run.withSuccessHandler(function(r){b.disabled=false;b.innerHTML='<i class="ti ti-send"></i> Save results and make PDF';
+    var col=r.overall=='PASSED'?'ok':r.overall=='FAILED'?'bad':'warn';
+    $('done').innerHTML='<div class="kpis"><div class="kpi '+col+'"><div class="l">Result</div><div class="v">'+r.overall+'</div></div><div class="kpi ok"><div class="l">Pass</div><div class="v">'+r.counts.Pass+'</div></div><div class="kpi bad"><div class="l">Fail</div><div class="v">'+r.counts.Fail+'</div></div></div><div class="row"><button id="dl"><i class="ti ti-download"></i> Download PDF</button></div><p class="muted">Saved to the T&amp;C Results sheet and the T&amp;C Reports folder.</p>';
+    $('done').classList.remove('hide');
+    if(window.mzLog)mzLog('T&C saved',h.parcel+' '+h.tag+' ('+h.type+') '+r.overall+' P'+r.counts.Pass+' F'+r.counts.Fail);
+    $('dl').onclick=function(){var bin=atob(r.b64),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([u],{type:'application/pdf'}));a.download=r.name;document.body.appendChild(a);a.click();a.remove()};
+    try{localStorage.removeItem(KEY)}catch(e){}
+  }).withFailureHandler(function(e){b.disabled=false;b.innerHTML='<i class="ti ti-send"></i> Save results and make PDF';$('err').textContent=(e&&e.message)||'Saving failed. Check your connection and try again; your answers are still on this phone.'}).submitTest({head:h,items:ITEMS.map(function(x){return{g:x.g,n:x.n,r:x.r,v:x.v,c:x.c}}),sig:S1.data(),wsig:S2.data()});
+};
+(function(){var d=null;try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  if(d&&d.h){['parcel','tag','tester','company','witness'].forEach(function(k){if(d.h[k]!=null)$(k).value=d.h[k]});if(T[d.h.type])$('type').value=d.h.type;build(d.items)}else build()})();
+</script>
+<script>window.MZ_TOOL='Commissioning test runner';</script>
+<script>window.MZ_TOOL="Commissioning test runner";</script><!-- Mohamed Zakaria tools: shared login screen (email code) and activity logger.
+     Set window.MZ_TOOL = 'Tool name' before including this. Events go to the hub's log (Google Sheet). -->
+<style>
+#mzlg{position:fixed;inset:0;z-index:99999;background:rgba(8,20,38,.92);display:flex;align-items:center;justify-content:center;padding:16px;font-family:'DM Sans',system-ui,sans-serif}
+#mzlg .bx{background:#fff;color:#14202f;border-radius:16px;max-width:380px;width:100%;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+#mzlg h2{margin:0 0 4px;font-size:20px}
+#mzlg p{margin:0 0 16px;color:#5d6b7d;font-size:13px;line-height:1.5}
+#mzlg label{display:block;font-size:12px;color:#5d6b7d;margin:10px 0 4px}
+#mzlg input{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid #d6dde8;border-radius:9px}
+#mzlg button{width:100%;margin-top:16px;font:inherit;font-weight:600;font-size:15px;padding:12px;border:none;border-radius:10px;background:#0b1f3a;color:#fff;cursor:pointer}
+#mzlg .er{color:#b42323;font-size:13px;min-height:18px;margin-top:8px}
+#mzlg .nt{font-size:11px;color:#7b8798;margin-top:12px;line-height:1.4}
+#mzme{position:fixed;right:10px;bottom:10px;z-index:9999;background:#0b1f3a;color:#fff;font:12px 'DM Sans',system-ui,sans-serif;padding:6px 10px;border-radius:20px;display:none;align-items:center;gap:8px;opacity:.9}
+#mzme a{color:#f2a516;cursor:pointer;text-decoration:none}
+</style>
+<div id="mzlg" style="display:none"><form class="bx" id="mzlf" autocomplete="on">
+  <h2>Welcome</h2>
+  <div id="mzs1">
+  <p>Mohamed Zakaria tools are for the project team. Tell us who you are and we'll email you a 6-digit code.</p>
+  <label for="mzn">Full name *</label><input id="mzn" name="name" autocomplete="name" required maxlength="80">
+  <label for="mzc">Company *</label><input id="mzc" name="organization" autocomplete="organization" required maxlength="80">
+  <label for="mze">Work email *</label><input id="mze" name="email" type="email" autocomplete="email" required maxlength="120">
+  </div>
+  <div id="mzs2" style="display:none">
+  <p>We sent a code to <b id="mzto"></b>. It expires in 10 minutes. Check your spam folder if you don't see it.</p>
+  <label for="mzk">6-digit code *</label><input id="mzk" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}">
+  <div style="font-size:12px;margin-top:8px"><a id="mzre" style="color:#1f5fae;cursor:pointer">Send a new code</a> · <a id="mzbk" style="color:#1f5fae;cursor:pointer">Change email</a></div>
+  </div>
+  <div class="er" id="mzer"></div>
+  <button type="submit" id="mzgo">Email me a code</button>
+  <div class="nt">Your name, company and what you do in the tools (pages opened, file names, buttons used) are logged for access control. File contents are never sent.</div>
+</form></div>
+<div id="mzme"><span id="mzwho"></span><a id="mzout">Log out</a></div>
+<script>
+(function(){
+  var LOG_URL = 'https://script.google.com/macros/s/AKfycby-eXTtRmtSANs6RhXNKge28mqydNLKMsjGfY71a9M1Enlt8Ok8imIAqnb-yZguAWbytw/exec';
+  var KEY = 'mz_user_v2', TOOL = window.MZ_TOOL || document.title || 'Tool', DAYS = 14;
+  var sid = Math.random().toString(36).slice(2, 10), t0 = Date.now(), act = Date.now(), user = null, last = {}, pend = null, busy = false;
+  function $(id){ return document.getElementById(id); }
+  function load(){ try { var u = JSON.parse(localStorage.getItem(KEY)); if (u && u.email && u.tok && Date.now() - u.ts < DAYS * 864e5) return u; } catch (e) {} return null; }
+  function save(u){ try { localStorage.setItem(KEY, JSON.stringify(u)); localStorage.removeItem('mz_user_v1'); } catch (e) {} }
+  function enc(u){ try { return btoa(unescape(encodeURIComponent(JSON.stringify({ n: u.name, c: u.company, e: u.email, t: u.tok })))); } catch (e) { return ''; } }
+  function dec(s){ try { var o = JSON.parse(decodeURIComponent(escape(atob(s)))); if (o.e && o.t) return { name: o.n, company: o.c, email: o.e, tok: o.t, ts: Date.now() }; } catch (e) {} return null; }
+  /* Calls the hub (JSONP), used for the email code */
+  function call(q, cb){
+    var name = 'mzcb' + Math.random().toString(36).slice(2, 9), sc = document.createElement('script'), done = false;
+    var tm = setTimeout(function(){ if (!done) { done = true; cb({ ok: false, msg: 'No answer from the server. Check your connection and try again.' }); } }, 25000);
+    window[name] = function(r){ if (done) return; done = true; clearTimeout(tm); try { delete window[name]; } catch (e) {} sc.remove(); cb(r || {}); };
+    sc.onerror = function(){ window[name]({ ok: false, msg: 'Could not reach the server. Try again.' }); };
+    sc.src = LOG_URL + '?' + q + '&cb=' + name + '&_=' + Date.now(); document.head.appendChild(sc);
+  }
+  function mins(){ return Math.max(0, Math.round((Math.min(Date.now(), act + 60000) - t0) / 60000)); }
+  function send(action, detail, beacon){
+    if (!user) return;
+    var ev = { tool: TOOL, action: action, detail: String(detail || '').slice(0, 500), name: user.name, company: user.company, email: user.email, tok: user.tok, sid: sid, ua: navigator.userAgent.slice(0, 160) };
+    var body = JSON.stringify(ev);
+    try {
+      if (beacon && navigator.sendBeacon) { navigator.sendBeacon(LOG_URL, new Blob([body], { type: 'text/plain' })); return; }
+      fetch(LOG_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: body, keepalive: true });
+    } catch (e) {}
+  }
+  window.mzLog = function(action, detail){ var k = action + '|' + detail, n = Date.now(); if (last[k] && n - last[k] < 2500) return; last[k] = n; send(action, detail); };
+  ['click', 'keydown', 'scroll', 'touchstart', 'change'].forEach(function(ev){ document.addEventListener(ev, function(){ act = Date.now(); }, { passive: true, capture: true }); });
+  function start(how){
+    $('mzlg').style.display = 'none';
+    $('mzwho').textContent = user.name + ' · ' + user.company;
+    $('mzme').style.display = 'flex';
+    if (how) send('login', how);
+    send('open', TOOL);
+    document.querySelectorAll('a[href*="script.google.com/macros/s/"]').forEach(function(a){
+      a.addEventListener('click', function(){ try { var u = new URL(a.href); u.searchParams.set('u', enc(user)); a.href = u.toString(); } catch (e) {} });
+    });
+  }
+  function step(n){ $('mzs1').style.display = n == 1 ? '' : 'none'; $('mzs2').style.display = n == 2 ? '' : 'none'; $('mzgo').textContent = n == 1 ? 'Email me a code' : 'Verify and continue'; $('mzer').textContent = ''; setTimeout(function(){ (n == 1 ? $('mzn') : $('mzk')).focus(); }, 50); }
+  function sendCode(){
+    if (busy) return; busy = true; $('mzer').textContent = 'Sending the code...';
+    call('otp=send&email=' + encodeURIComponent(pend.email) + '&name=' + encodeURIComponent(pend.name), function(r){
+      busy = false;
+      if (r.ok) { $('mzto').textContent = pend.email; step(2); } else $('mzer').textContent = r.msg || 'Could not send the code.';
+    });
+  }
+  $('mzlf').addEventListener('submit', function(e){
+    e.preventDefault(); if (busy) return;
+    if ($('mzs2').style.display == 'none') {
+      var n = $('mzn').value.trim(), c = $('mzc').value.trim(), m = $('mze').value.trim().toLowerCase();
+      if (!n || !c || !m) { $('mzer').textContent = 'Fill in your name, company and email.'; return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)) { $('mzer').textContent = 'Check your email address.'; $('mze').focus(); return; }
+      pend = { name: n, company: c, email: m }; sendCode(); return;
+    }
+    var k = $('mzk').value.replace(/\D/g, '');
+    if (k.length != 6) { $('mzer').textContent = 'Enter the 6 digits from the email.'; return; }
+    busy = true; $('mzer').textContent = 'Checking...';
+    call('otp=check&email=' + encodeURIComponent(pend.email) + '&code=' + k, function(r){
+      busy = false;
+      if (!r.ok) { $('mzer').textContent = r.msg || 'Wrong code.'; return; }
+      user = { name: pend.name, company: pend.company, email: pend.email, tok: r.tok, ts: Date.now() }; save(user); start('email code');
+    });
+  });
+  $('mzre').addEventListener('click', function(){ if (pend) sendCode(); });
+  $('mzbk').addEventListener('click', function(){ step(1); });
+  $('mzout').addEventListener('click', function(){ send('logout', mins() + ' min'); try { localStorage.removeItem(KEY); } catch (e) {} user = null; $('mzme').style.display = 'none'; ask(); });
+  function ask(){ $('mzlg').style.display = 'flex'; try { var o = JSON.parse(localStorage.getItem('mz_user_v1') || '{}'); if (o.name && !$('mzn').value) { $('mzn').value = o.name; $('mzc').value = o.company || ''; $('mze').value = o.email || ''; } } catch (e) {} step(1); }
+  user = load();
+  function viaUrl(cb){ try { google.script.url.getLocation(function(l){ cb(l && l.parameter && l.parameter.u); }); } catch (e) { cb(null); } }
+  if (user) start(''); else viaUrl(function(u){ var p = u && dec(u); if (p) { user = p; save(user); start('link from hub'); } else ask(); });
+  /* Generic activity: files chosen and buttons used (inside [data-mz-ignore] is skipped) */
+  document.addEventListener('change', function(e){
+    var t = e.target; if (!t || t.type !== 'file' || !t.files || !t.files.length) return;
+    window.mzLog('file', t.files.length + ' file(s): ' + [].map.call(t.files, function(f){ return f.name; }).join(', '));
+  }, true);
+  document.addEventListener('drop', function(e){
+    var f = e.dataTransfer && e.dataTransfer.files; if (!f || !f.length) return;
+    window.mzLog('file', f.length + ' file(s) dropped: ' + [].map.call(f, function(x){ return x.name; }).join(', '));
+  }, true);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('button, a.btn, a.go, [role=button]');
+    if (!b || b.closest('#mzlg, #mzme, [data-mz-ignore]')) return;
+    var txt = (b.innerText || b.getAttribute('aria-label') || b.value || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+    var card = b.closest('.card, article, .panel'), ttl = card && card.querySelector('b, h2, h3');
+    if (txt) window.mzLog('click', txt + (ttl ? ' → ' + ttl.innerText.replace(/\s+/g, ' ').trim().slice(0, 60) : ''));
+  }, true);
+  window.addEventListener('pagehide', function(){ if (user) send('close', mins() + ' min active', true); });
+})();
+</script>
+
+</body></html>

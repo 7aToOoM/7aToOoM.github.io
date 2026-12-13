@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Quick point list &amp; sequence | Mohamed Zakaria Tools</title><meta name="viewport" content="width=device-width, initial-scale=1"><!-- GitHub copy of a Mohamed Zakaria Tools page; built by build.py --><script>window.MZ_API="https://script.google.com/macros/s/AKfycby-eXTtRmtSANs6RhXNKge28mqydNLKMsjGfY71a9M1Enlt8Ok8imIAqnb-yZguAWbytw/exec";window.MZ_HOME="../";</script><script src="../gas.js"></script><link rel="icon" href="../photo.jpg"><base target="_top">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--navy:#0b1f3a;--navy2:#132d52;--bg:#f3f5f9;--card:#fff;--tx:#14202f;--mu:#5d6b7d;--bd:#e1e6ee;--ac:#1d6fd6;--acbg:#e7f0fc;--gold:#f2a516;--ok:#13804b;--okbg:#e3f5ea;--warn:#a05a00;--warnbg:#fff2dc;--bad:#b42323;--badbg:#fde8e8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'DM Sans',system-ui,sans-serif;font-size:15px}
+a{color:var(--ac)}
+.topbar{background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px}
+.topbar a{color:#cfe0f7;text-decoration:none;font-size:14px;display:flex;align-items:center;gap:4px}
+.topbar h1{margin:0;font-size:18px;font-weight:500}
+.topbar .sp{flex:1}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 48px}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;margin-bottom:16px}
+.panel h2{margin:0 0 10px;font-size:16px;font-weight:500;display:flex;align-items:center;gap:8px}
+.panel h2 i{color:var(--ac);font-size:20px}
+.muted{color:var(--mu);font-size:13px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.row>label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mu)}
+input,select,textarea{font:inherit;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:#fff;color:var(--tx)}
+input[type=checkbox]{width:auto;padding:0}
+button,.btn{font:inherit;font-weight:500;padding:9px 16px;border-radius:9px;border:1px solid var(--ac);background:var(--ac);color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+button.ghost,.btn.ghost{background:#fff;color:var(--ac)}
+button:disabled{opacity:.5;cursor:default}
+.drop{border:2px dashed #b9c7da;border-radius:12px;padding:22px;text-align:center;color:var(--mu);cursor:pointer;background:#fafcff}
+.drop.over{border-color:var(--ac);background:var(--acbg)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.kpi .l{font-size:12px;color:var(--mu)}
+.kpi .v{font-size:24px;font-weight:700;margin-top:4px}
+.kpi.bad .v{color:var(--bad)}.kpi.warn .v{color:var(--warn)}.kpi.ok .v{color:var(--ok)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{background:#f7f9fc;font-weight:500;color:var(--mu);position:sticky;top:0}
+.tbl{max-height:460px;overflow:auto;border:1px solid var(--bd);border-radius:10px}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:6px;font-weight:500}
+.pill.bad{background:var(--badbg);color:var(--bad)}.pill.warn{background:var(--warnbg);color:var(--warn)}.pill.ok{background:var(--okbg);color:var(--ok)}.pill.info{background:var(--acbg);color:var(--ac)}
+.err{color:var(--bad);font-size:13px;margin-top:6px}
+.hide{display:none!important}
+pre.code{background:#0f1b2d;color:#d8e4f5;font-family:'JetBrains Mono',monospace;font-size:12.5px;padding:14px;border-radius:10px;overflow:auto;white-space:pre}
+.foot{text-align:center;font-size:12px;color:var(--mu);margin-top:28px}
+@media(max-width:600px){.topbar h1{font-size:16px}.wrap{padding:14px 10px 40px}}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>.feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}.feat label{display:flex;gap:8px;align-items:flex-start;padding:10px;border:1px solid var(--bd);border-radius:10px;cursor:pointer;font-size:14px}.feat label:has(input:checked){border-color:var(--ac);background:var(--acbg)}.feat small{display:block;color:var(--mu);font-size:12px}.soo p{margin:0 0 10px;line-height:1.6}.soo h3{font-size:14px;margin:14px 0 6px}</style>
+</head><body>
+<div class="topbar"><a href="../"><i class="ti ti-arrow-left"></i> All tools</a><span class="sp"></span><h1><i class="ti ti-binary-tree"></i> Sequence-to-logic generator</h1><span class="sp"></span></div>
+<div class="wrap">
+  <div class="panel">
+    <h2><i class="ti ti-settings-automation"></i>1. Equipment</h2>
+    <div class="row">
+      <label>Equipment type<select id="type"></select></label>
+      <label>Tag<input id="tag" value="AHU-4.08-L3-01" style="width:180px"></label>
+      <label>Device instance<input id="dev" value="408300" style="width:120px"></label>
+    </div>
+    <h2 style="margin-top:16px"><i class="ti ti-checklist"></i>2. Features</h2>
+    <div class="feat" id="feats"></div>
+    <div class="row" style="margin-top:12px"><button id="gen"><i class="ti ti-wand"></i> Generate</button></div>
+  </div>
+  <div id="out" class="hide">
+    <div class="panel"><h2><i class="ti ti-table"></i>Point list and BACnet objects</h2><div class="tbl"><table id="tPts"></table></div></div>
+    <div class="panel soo"><h2><i class="ti ti-file-text"></i>Sequence of operation</h2><div id="soo"></div></div>
+    <div class="panel"><h2><i class="ti ti-code"></i>Control logic rules</h2><pre class="code" id="rules"></pre></div>
+    <div class="panel"><h2><i class="ti ti-shield-check"></i>Interlocks and alarms</h2><div class="tbl"><table id="tAl"></table></div></div>
+    <div class="panel"><h2><i class="ti ti-layout-list"></i>VisualLogic block plan (Alerton Compass)</h2><p class="muted">Page-by-page layout to build in VisualLogic. Block names follow your project files; check each block's pin order in Compass while wiring.</p><pre class="code" id="vl"></pre></div>
+    <div class="row"><button id="xls"><i class="ti ti-download"></i> Download Excel (points + alarms)</button><button class="ghost" id="txt"><i class="ti ti-file-download"></i> Download full text</button><button class="ghost" id="copy"><i class="ti ti-copy"></i> Copy sequence</button></div>
+  </div>
+  <p class="foot">Mohamed Zakaria tools · Starting points only: tune and verify on site</p>
+</div>
+<script>
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+/* feature library: pts [type,suffix,desc,units], soo, rules, alarms [suffix,desc,priority,condition], vl [page,lines] */
+var F={
+ sched:{n:'Time schedule',d:'Occupied / unoccupied from the BMS schedule',pts:[['BV','OCC','Occupancy from schedule','Occ/Unocc']],soo:'The unit is enabled by the BMS time schedule. When {T}_OCC is Occupied the unit runs in occupied mode; outside occupied hours it is off unless an override is active.',rules:'// Schedule\nIF {T}_OCC = OCCUPIED THEN {T}_ENABLE = ON ELSE {T}_ENABLE = OFF',vl:['Enable','[200] IN | {T}_OCC (schedule) → BR-OCC']},
+ hoa:{n:'Hand/Auto selector',d:'Auto contact from the MCC/panel',pts:[['BI','AUTO','Hand/Auto selector in Auto','Auto/Hand']],soo:'The BMS can command the unit only when the panel selector is in Auto ({T}_AUTO = ON). In Hand the unit runs from the panel and the BMS only monitors it; the run-failure alarm is suppressed.',rules:'// HOA\nIF {T}_AUTO = OFF THEN BMS command ignored, {T}_FAIL_ALM inhibited',al:[['HAND_ALM','Selector not in Auto',4,'{T}_AUTO = OFF for 5 min']],vl:['Enable','[210] IN | {T}_AUTO → BR-AUTO']},
+ prove:{n:'Run proving + failure alarm',d:'Status checked 30 s after start',motor:1,pts:[['BI','STS','Run status','On/Off'],['BV','FAIL_ALM','Run failure alarm','Normal/Alarm'],['BV','ALM_RST','Alarm reset','Reset']],soo:'After each start command the BMS waits 30 s for run status {T}_STS. If status is not proven, {T}_FAIL_ALM is raised, the command is removed and the alarm latches until reset by the operator ({T}_ALM_RST). If status is ON while the command is OFF, an uncommanded-run alarm is raised.',rules:'// Run proving\nIF {T}_CMD = ON AND {T}_STS = OFF FOR 30 s\n  THEN {T}_FAIL_ALM = ALARM (latched), {T}_CMD = OFF\nIF {T}_ALM_RST = ON THEN {T}_FAIL_ALM = NORMAL\nIF {T}_CMD = OFF AND {T}_STS = ON FOR 60 s THEN {T}_UNCMD_ALM = ALARM',al:[['FAIL_ALM','Run failure (no status 30 s after start)',3,'{T}_CMD=ON & {T}_STS=OFF 30 s'],['UNCMD_ALM','Running without command',3,'{T}_CMD=OFF & {T}_STS=ON 60 s']],vl:['Alarms','[1000] AND | {T}_CMD, NOT {T}_STS → BR-NOSTS','[1001] DOB | BR-NOSTS, 30 s → BR-FAIL','[1002] FLIPFLOP | set BR-FAIL, reset {T}_ALM_RST → {T}_FAIL_ALM','[1003] OUT | {T}_FAIL_ALM']},
+ trip:{n:'Trip / VFD fault alarm',d:'Overload or VFD fault contact',motor:1,pts:[['BI','TRIP','Trip / VFD fault','Normal/Trip']],soo:'If the trip or VFD fault contact {T}_TRIP is active, the BMS removes the start command and raises a trip alarm until the fault clears and is reset.',rules:'// Trip\nIF {T}_TRIP = ON THEN {T}_CMD = OFF, {T}_TRIP_ALM = ALARM',al:[['TRIP_ALM','Trip / VFD fault',2,'{T}_TRIP = ON']],vl:['Alarms','[1010] IN | {T}_TRIP → BR-TRIP','[1011] OUT | BR-TRIP → {T}_TRIP_ALM']},
+ fire:{n:'Fire alarm shutdown',d:'Hard-wired + BMS stop on fire signal',pts:[['BI','FA','Fire alarm signal','Normal/Fire']],soo:'On a fire alarm signal ({T}_FA) the unit is stopped by the hard-wired interlock at the panel and the BMS also removes its command. The unit stays off until the fire alarm is reset; it then restarts normally.',rules:'// Fire\nIF {T}_FA = FIRE THEN {T}_CMD = OFF (hard-wired + BMS)',al:[['FA_ALM','Shut down by fire alarm',1,'{T}_FA = FIRE']],vl:['Enable','[220] IN | {T}_FA → BR-FIRE']},
+ runtime:{n:'Run hours counter',d:'Accumulated running hours',pts:[['AV','RUNTIME','Accumulated run hours','h']],soo:'Running hours are accumulated in {T}_RUNTIME while status is ON, for maintenance planning.',rules:'// Runtime\nWHILE {T}_STS = ON: {T}_RUNTIME += elapsed hours',vl:['Runtime','[400] ACCUM | input {T}_STS → {T}_RUNTIME (hours)']},
+ sat:{n:'Supply air temp control',d:'PI loop on the CHW valve',pts:[['AI','SAT','Supply air temperature','°C'],['AV','SAT_SP','Supply air temperature setpoint','°C'],['AO','CHW_VLV','Chilled water valve','0-100 %']],soo:'While the fan is proven running, a PI loop modulates the chilled water valve {T}_CHW_VLV to hold the supply air temperature {T}_SAT at {T}_SAT_SP (default 13 °C). When the fan is off the valve closes to 0 %.',rules:'// SAT control\nIF {T}_STS = ON THEN\n  PI: Input = {T}_SAT, Setpoint = {T}_SAT_SP, Output = {T}_CHW_VLV\n      Action = REVERSE (valve opens as SAT rises), P = 3, I = 0.08\nELSE {T}_CHW_VLV = 0 %',al:[['SAT_HI_ALM','Supply air temp high',3,'{T}_SAT > {T}_SAT_SP + 3 °C for 15 min'],['SAT_FLT','Supply air sensor fault',3,'{T}_SAT < 0 or > 50 °C']],vl:['SAT control','[900] PI | input {T}_SAT, setpoint {T}_SAT_SP, enable {T}_STS → AR-SATPI','[901] LIMIT | AR-SATPI, 0–100 % → {T}_CHW_VLV','[1075] WITHIN | {T}_SAT, 0–50 °C → NOT {T}_SAT_FLT']},
+ satreset:{n:'SAT reset from return air',d:'Raise SAT setpoint at low load',req:'sat',pts:[['AI','RAT','Return air temperature','°C'],['AV','RAT_SP','Return air temperature setpoint','°C']],soo:'The supply air setpoint is reset between 12 °C and 16 °C from the return air temperature: when {T}_RAT is 1 °C or more below {T}_RAT_SP the SAT setpoint rises toward 16 °C; when {T}_RAT is 1 °C or more above it, the SAT setpoint falls toward 12 °C.',rules:'// SAT reset\n{T}_SAT_SP = reset({T}_RAT - {T}_RAT_SP: -1 °C → 16 °C, +1 °C → 12 °C), clamp 12–16 °C',vl:['SAT control','[890] SUB | {T}_RAT - {T}_RAT_SP → AR-RERR','[891] COMP | scale AR-RERR to 12–16 °C → {T}_SAT_SP']},
+ dsp:{n:'Duct static pressure (VFD)',d:'Fan speed holds duct pressure',pts:[['AI','DSP','Duct static pressure','Pa'],['AV','DSP_SP','Duct static pressure setpoint','Pa'],['AO','VFD_SPD','Fan speed command','0-100 %']],soo:'While running, a PI loop modulates the fan VFD speed {T}_VFD_SPD (minimum 30 %) to hold the duct static pressure {T}_DSP at {T}_DSP_SP (default 250 Pa). On start the speed ramps from minimum.',rules:'// Static pressure\nIF {T}_STS = ON THEN\n  PI: Input = {T}_DSP, Setpoint = {T}_DSP_SP, Output = {T}_VFD_SPD\n      Action = DIRECT, P = 2, I = 0.03, Min = 30 %\nELSE {T}_VFD_SPD = 0 %',al:[['DSP_LO_ALM','Duct static pressure low',3,'{T}_DSP < 50 % of SP for 10 min with fan on']],vl:['Speed control','[950] PI | input {T}_DSP, setpoint {T}_DSP_SP, enable {T}_STS → AR-SPD','[951] LIMIT | AR-SPD, 30–100 % → {T}_VFD_SPD']},
+ dcv:{n:'CO2 demand ventilation',d:'Fresh air damper by return CO2',pts:[['AI','RA_CO2','Return air CO2','ppm'],['AV','CO2_SP','CO2 setpoint','ppm'],['AO','FAD','Fresh air damper','0-100 %']],soo:'The fresh air damper {T}_FAD holds its minimum position (20 %) while occupied and opens further by PI control when the return air CO2 {T}_RA_CO2 rises above {T}_CO2_SP (default 800 ppm). The damper closes when the unit is off.',rules:'// DCV\nIF {T}_STS = ON THEN\n  PI: Input = {T}_RA_CO2, Setpoint = {T}_CO2_SP, Output = {T}_FAD, DIRECT, P = 3, I = 0.05, Min = 20 %\nELSE {T}_FAD = 0 %',al:[['CO2_HI_ALM','Return CO2 high',4,'{T}_RA_CO2 > 1200 ppm for 15 min']],vl:['Fresh air','[960] PI | input {T}_RA_CO2, setpoint {T}_CO2_SP, enable {T}_STS → AR-DCV','[961] LIMIT | AR-DCV, 20–100 % → {T}_FAD']},
+ filter:{n:'Filter dirty alarm',d:'Differential pressure switch',pts:[['BI','FLT','Filter dirty','Clean/Dirty']],soo:'A differential pressure switch across the filter raises {T}_FLT_ALM when the filter is dirty for more than 60 s while the fan runs.',rules:'// Filter\nIF {T}_FLT = DIRTY AND {T}_STS = ON FOR 60 s THEN {T}_FLT_ALM = ALARM',al:[['FLT_ALM','Filter dirty',4,'{T}_FLT = DIRTY 60 s with fan on']],vl:['Alarms','[1020] AND | {T}_FLT, {T}_STS → BR-FLT','[1021] DOB | BR-FLT, 60 s → {T}_FLT_ALM']},
+ oad:{n:'Inlet damper interlock',d:'Damper opens before fan start',pts:[['BO','DMP_CMD','Inlet damper open command','Open/Close'],['BI','DMP_STS','Inlet damper end switch','Open/Closed']],soo:'On a start request the inlet damper {T}_DMP_CMD opens first; the fan starts only after the end switch {T}_DMP_STS proves the damper open (max 90 s). The damper closes 30 s after the fan stops.',rules:'// Damper interlock\nIF start request THEN {T}_DMP_CMD = OPEN\nIF {T}_DMP_STS = OPEN THEN allow {T}_CMD = ON\nIF {T}_DMP_CMD = OPEN AND {T}_DMP_STS = CLOSED FOR 90 s THEN {T}_DMP_ALM = ALARM',al:[['DMP_ALM','Damper failed to open',3,'Open command, no end switch 90 s']],vl:['Enable','[230] OUT | start request → {T}_DMP_CMD','[231] AND | start request, {T}_DMP_STS → BR-DMPOK']},
+ rmt:{n:'Room temperature control',d:'PI loop on the FCU valve',pts:[['AI','RM_T','Room temperature','°C'],['AV','RM_SP','Room temperature setpoint','°C'],['AO','CHW_VLV','Chilled water valve','0-100 %']],soo:'While occupied and the fan runs, a PI loop modulates the valve {T}_CHW_VLV to hold the room temperature {T}_RM_T at {T}_RM_SP (default 23 °C, user adjustable ±2 °C). Unoccupied, the setpoint is raised to 28 °C (setback) and the fan cycles only to hold it.',rules:'// Room temp\nIF {T}_OCC = OCCUPIED THEN SP = {T}_RM_SP ELSE SP = 28 °C\nPI: Input = {T}_RM_T, Setpoint = SP, Output = {T}_CHW_VLV, REVERSE, P = 4, I = 0.1\nIF {T}_OCC = UNOCC AND {T}_RM_T > 28 °C THEN {T}_CMD = ON (setback cooling)',al:[['RMT_HI_ALM','Room temp high',4,'{T}_RM_T > SP + 3 °C for 30 min']],vl:['Room control','[905] SWITCH | {T}_OCC: {T}_RM_SP / 28 °C → AR-RSP','[906] PI | input {T}_RM_T, setpoint AR-RSP → AR-RPI','[907] LIMIT | AR-RPI, 0–100 % → {T}_CHW_VLV']},
+ co:{n:'CO staging (2-speed)',d:'Low / high speed from CO level',pts:[['AI','CO','Carbon monoxide level','ppm'],['BO','LOW_CMD','Low speed command','On/Off'],['BO','HIGH_CMD','High speed command','On/Off']],soo:'The fan runs at low speed when the CO level {T}_CO exceeds 50 ppm and at high speed above 100 ppm, with 10 ppm hysteresis and a minimum run time of 10 min per speed. Low and high outputs are interlocked so only one is on, with a 5 s changeover delay.',rules:'// CO staging\nIF {T}_CO > 100 ppm THEN {T}_HIGH_CMD = ON, {T}_LOW_CMD = OFF\nELSE IF {T}_CO > 50 ppm THEN {T}_LOW_CMD = ON, {T}_HIGH_CMD = OFF\nELSE IF {T}_CO < 40 ppm (min run 10 min) THEN both OFF',al:[['CO_HI_ALM','CO level high',2,'{T}_CO > 150 ppm']],vl:['CO staging','[300] COMP | {T}_CO > 50 → BR-LOW','[301] COMP | {T}_CO > 100 → BR-HIGH','[302] DOB | BR-HIGH, 600 s min run → {T}_HIGH_CMD','[303] AND | BR-LOW, NOT BR-HIGH → {T}_LOW_CMD']},
+ leadlag:{n:'Duty / standby with rotation',d:'Two units, runtime-based rotation, auto change on fault',pts:[['BV','LEAD_SEL','Lead unit selection','1/2'],['AV','ROT_HRS','Rotation interval','h']],soo:'Two units run duty/standby. The lead unit is changed every {T}_ROT_HRS running hours (default 168 h) so runtime is shared. If the duty unit trips or fails to prove, the standby starts automatically and an alarm is raised.',rules:'// Lead/lag\nIF duty RUNTIME since change >= {T}_ROT_HRS THEN toggle {T}_LEAD_SEL\nIF duty FAIL or TRIP THEN start standby, raise {T}_CHANGEOVER_ALM',al:[['CHANGEOVER_ALM','Standby started on duty failure',3,'Duty fail/trip']],vl:['Lead/lag','[50] ONESHOT | rotation timer done → BR-ROT','[51] FLIPFLOP | toggle on BR-ROT → {T}_LEAD_SEL','[60] 6OR | duty FAIL, duty TRIP → BR-SWAP']},
+ dp:{n:'Differential pressure (VFD)',d:'Pump speed holds system DP',pts:[['AI','DP','System differential pressure','kPa'],['AV','DP_SP','DP setpoint','kPa'],['AO','VFD_SPD','Pump speed command','0-100 %']],soo:'The running pump speed {T}_VFD_SPD is modulated by a PI loop (minimum 35 %) to hold the index-circuit differential pressure {T}_DP at {T}_DP_SP.',rules:'// DP control\nPI: Input = {T}_DP, Setpoint = {T}_DP_SP, Output = {T}_VFD_SPD, DIRECT, P = 1.5, I = 0.03, Min = 35 %',al:[['DP_LO_ALM','System DP low',3,'{T}_DP < 70 % SP for 10 min']],vl:['Speed control','[950] PI | input {T}_DP, setpoint {T}_DP_SP → AR-SPD','[951] LIMIT | AR-SPD, 35–100 % → {T}_VFD_SPD']}
+};
+var TYPES={
+ 'AHU (CHW, VFD)':{feat:['sched','hoa','prove','trip','fire','runtime','sat','satreset','dsp','dcv','filter'],on:['sched','hoa','prove','trip','fire','sat','dsp','filter'],tag:'AHU-4.08-L3-01'},
+ 'FAHU (100 % fresh air)':{feat:['sched','hoa','prove','trip','fire','runtime','sat','oad','filter','dsp'],on:['sched','hoa','prove','trip','fire','sat','oad','filter'],tag:'FAHU-RF-01'},
+ 'FCU':{feat:['sched','prove','rmt','filter'],on:['sched','prove','rmt'],tag:'FCU-L05-12'},
+ 'Exhaust / supply fan (DOL)':{feat:['sched','hoa','prove','trip','fire','runtime','filter'],on:['sched','hoa','prove','trip','fire','runtime'],tag:'EF-B1-03'},
+ 'Car park jet fan (2-speed)':{feat:['hoa','prove','trip','fire','co','runtime'],on:['hoa','prove','trip','fire','co'],tag:'JF-B2-07'},
+ 'CHW pumps (duty / standby)':{feat:['hoa','prove','trip','leadlag','dp','runtime'],on:['hoa','prove','trip','leadlag','dp','runtime'],tag:'CHWP-01'}
+};
+$('type').innerHTML=Object.keys(TYPES).map(function(t){return '<option>'+t+'</option>'}).join('');
+function drawFeat(){var T=TYPES[$('type').value];$('tag').value=T.tag;$('feats').innerHTML=T.feat.map(function(k){return '<label><input type="checkbox" value="'+k+'"'+(T.on.indexOf(k)>=0?' checked':'')+'><span>'+F[k].n+'<small>'+F[k].d+'</small></span></label>'}).join('')}
+$('type').onchange=drawFeat;drawFeat();
+var OUT=null;
+$('gen').onclick=function(){
+  var type=$('type').value,tagRaw=$('tag').value.trim()||'EQ-01',T=tagRaw.replace(/[-.\s]+/g,'_').toUpperCase(),dev=$('dev').value.trim();
+  var sel=[].map.call(document.querySelectorAll('#feats input:checked'),function(c){return c.value});
+  if(sel.indexOf('satreset')>=0&&sel.indexOf('sat')<0)sel.push('sat');
+  var pts=[],seen={},ctr={BI:0,BO:0,AI:0,AO:0,BV:0,AV:0};
+  function addP(p){var name=T+'_'+p[1];if(seen[name])return;seen[name]=1;ctr[p[0]]=(ctr[p[0]]||0)+1;pts.push({name:name,type:p[0],obj:p[0]+'-'+ctr[p[0]],desc:p[2],units:p[3]})}
+  if(type.indexOf('jet')<0)addP(['BO','CMD','Start/stop command','On/Off']);else addP(['BV','CMD','Any speed commanded (low or high)','On/Off']);
+  sel.forEach(function(k){(F[k].pts||[]).forEach(addP)});
+  var al=[];sel.forEach(function(k){(F[k].al||[]).forEach(function(a){if(!seen[T+'_'+a[0]]){ctr.BV++;seen[T+'_'+a[0]]=1;pts.push({name:T+'_'+a[0],type:'BV',obj:'BV-'+ctr.BV,desc:a[1],units:'Normal/Alarm'})}al.push({name:T+'_'+a[0],desc:a[1],pri:a[2],cond:a[3].replace(/\{T\}/g,T)})})});
+  var R=function(s){return s.replace(/\{T\}/g,T)};
+  var start=type.indexOf('jet')>=0?'':'<h3>Start and stop</h3><p>'+R('The unit starts (command {T}_CMD) when it is enabled'+(sel.indexOf('sched')>=0?' by the schedule':'')+(sel.indexOf('hoa')>=0?', the selector is in Auto':'')+(sel.indexOf('fire')>=0?', there is no fire alarm':'')+(sel.indexOf('trip')>=0?' and there is no trip':'')+'. On stop, outputs return to their safe position: valves closed and dampers closed.')+'</p>';
+  var soo='<h3>General</h3><p>'+esc(tagRaw)+' ('+esc(type)+') is controlled by a dedicated DDC controller'+(dev?' (device '+esc(dev)+')':'')+'. All setpoints are adjustable from the BMS front end.</p>'+start+sel.map(function(k){return '<h3>'+F[k].n+'</h3><p>'+esc(R(F[k].soo))+'</p>'}).join('');
+  var rules='// '+tagRaw+' - '+type+'\n// ASSUMPTION: default setpoints and PI gains are commissioning starting points\n\n// Start / stop\nIF '+[sel.indexOf('sched')>=0?T+'_OCC = OCCUPIED':'',sel.indexOf('hoa')>=0?T+'_AUTO = ON':'',sel.indexOf('fire')>=0?T+'_FA = NORMAL':'',sel.indexOf('trip')>=0?T+'_TRIP = NORMAL':'',sel.indexOf('prove')>=0?T+'_FAIL_ALM = NORMAL':''].filter(Boolean).join('\n   AND ')+'\n  THEN '+T+'_CMD = ON\n  ELSE '+T+'_CMD = OFF\n\n'+sel.map(function(k){return R(F[k].rules)}).join('\n\n');
+  var pages={'Device I/O':pts.filter(function(p){return /^(BI|AI)$/.test(p.type)}).map(function(p){return 'IN  | '+p.name}).concat(pts.filter(function(p){return /^(BO|AO)$/.test(p.type)}).map(function(p){return 'OUT | '+p.name}))};
+  if(type.indexOf('jet')<0)(pages['Start / stop']=[]).push('[300] 6AND | '+[sel.indexOf('sched')>=0?T+'_OCC':'',sel.indexOf('hoa')>=0?T+'_AUTO':'',sel.indexOf('fire')>=0?'NOT '+T+'_FA':'',sel.indexOf('trip')>=0?'NOT '+T+'_TRIP':'',sel.indexOf('prove')>=0?'NOT '+T+'_FAIL_ALM':''].filter(Boolean).join(', ')+' → BR-RUN','[310] DOB | BR-RUN, 10 s start delay → BR-START','[320] OUT | BR-START → '+T+'_CMD');
+  sel.forEach(function(k){var v=F[k].vl;if(!v)return;(pages[v[0]]=pages[v[0]]||[]).push.apply(pages[v[0]],v.slice(1).map(R))});
+  var objOf={};pts.forEach(function(p){objOf[p.name]=p.obj});
+  var vl=Object.keys(pages).map(function(pg,i){return 'Page '+(i+1)+' - '+pg+'\n'+'━'.repeat(40)+'\n'+pages[pg].map(function(l){return l.replace(new RegExp(T+'_[A-Z0-9_]+','g'),function(m){return objOf[m]?objOf[m]+' ('+m+')':m})}).join('\n')}).join('\n\n');
+  OUT={type:type,tag:tagRaw,pts:pts,al:al,soo:soo,rules:rules,vl:vl};
+  $('tPts').innerHTML='<tr><th>BACnet object</th><th>Point name</th><th>Type</th><th>Description</th><th>Units</th></tr>'+pts.map(function(p){return '<tr><td>'+p.obj+'</td><td><b>'+esc(p.name)+'</b></td><td><span class="pill '+(/^(BI|AI)/.test(p.type)?'info':/^(BO|AO)/.test(p.type)?'warn':'ok')+'">'+p.type+'</span></td><td>'+esc(p.desc)+'</td><td>'+esc(p.units)+'</td></tr>'}).join('');
+  $('soo').innerHTML=soo;$('rules').textContent=rules;$('vl').textContent=vl;
+  $('tAl').innerHTML='<tr><th>Alarm object</th><th>Description</th><th>Priority</th><th>Condition</th></tr>'+al.map(function(a){return '<tr><td><b>'+esc(a.name)+'</b></td><td>'+esc(a.desc)+'</td><td>'+a.pri+'</td><td>'+esc(a.cond)+'</td></tr>'}).join('')+(sel.indexOf('fire')>=0?'<tr><td colspan="4" class="muted">Hard interlock: fire alarm stop is wired at the panel, independent of the BMS.</td></tr>':'');
+  $('out').classList.remove('hide');$('out').scrollIntoView({behavior:'smooth'});
+};
+function plain(){var d=document.createElement('div');d.innerHTML=OUT.soo;return [].map.call(d.children,function(e){return e.tagName=='H3'?'\n'+e.textContent.toUpperCase():e.textContent}).join('\n')}
+$('copy').onclick=function(){if(!OUT)return;var t=plain();if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){$('copy').innerHTML='<i class="ti ti-check"></i> Copied'},function(){})};
+$('txt').onclick=function(){if(!OUT)return;var t=OUT.tag+' - '+OUT.type+'\n\nPOINT LIST\n'+OUT.pts.map(function(p){return p.obj+'\t'+p.name+'\t'+p.desc+'\t'+p.units}).join('\n')+'\n\nSEQUENCE OF OPERATION'+plain()+'\n\nCONTROL LOGIC\n'+OUT.rules+'\n\nALARMS\n'+OUT.al.map(function(a){return a.name+'\tP'+a.pri+'\t'+a.desc+'\t'+a.cond}).join('\n')+'\n\nVISUALLOGIC BLOCK PLAN\n'+OUT.vl;var b=new Blob([t],{type:'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=OUT.tag.replace(/\W+/g,'_')+'_logic.txt';document.body.appendChild(a);a.click();a.remove()};
+$('xls').onclick=function(){if(!OUT)return;var wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(OUT.pts.map(function(p){return{'BACnet object':p.obj,'Point name':p.name,Type:p.type,Description:p.desc,Units:p.units}})),'Points');XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(OUT.al.map(function(a){return{'Alarm object':a.name,Description:a.desc,Priority:a.pri,Condition:a.cond}})),'Alarms');XLSX.writeFile(wb,OUT.tag.replace(/\W+/g,'_')+'_points.xlsx')};
+</script>
+<script>window.MZ_TOOL='Sequence-to-logic generator';</script>
+<script>window.MZ_TOOL="Quick point list & sequence";</script><!-- Mohamed Zakaria tools: shared login screen (email code) and activity logger.
+     Set window.MZ_TOOL = 'Tool name' before including this. Events go to the hub's log (Google Sheet). -->
+<style>
+#mzlg{position:fixed;inset:0;z-index:99999;background:rgba(8,20,38,.92);display:flex;align-items:center;justify-content:center;padding:16px;font-family:'DM Sans',system-ui,sans-serif}
+#mzlg .bx{background:#fff;color:#14202f;border-radius:16px;max-width:380px;width:100%;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+#mzlg h2{margin:0 0 4px;font-size:20px}
+#mzlg p{margin:0 0 16px;color:#5d6b7d;font-size:13px;line-height:1.5}
+#mzlg label{display:block;font-size:12px;color:#5d6b7d;margin:10px 0 4px}
+#mzlg input{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid #d6dde8;border-radius:9px}
+#mzlg button{width:100%;margin-top:16px;font:inherit;font-weight:600;font-size:15px;padding:12px;border:none;border-radius:10px;background:#0b1f3a;color:#fff;cursor:pointer}
+#mzlg .er{color:#b42323;font-size:13px;min-height:18px;margin-top:8px}
+#mzlg .nt{font-size:11px;color:#7b8798;margin-top:12px;line-height:1.4}
+#mzme{position:fixed;right:10px;bottom:10px;z-index:9999;background:#0b1f3a;color:#fff;font:12px 'DM Sans',system-ui,sans-serif;padding:6px 10px;border-radius:20px;display:none;align-items:center;gap:8px;opacity:.9}
+#mzme a{color:#f2a516;cursor:pointer;text-decoration:none}
+</style>
+<div id="mzlg" style="display:none"><form class="bx" id="mzlf" autocomplete="on">
+  <h2>Welcome</h2>
+  <div id="mzs1">
+  <p>Mohamed Zakaria tools are for the project team. Tell us who you are and we'll email you a 6-digit code.</p>
+  <label for="mzn">Full name *</label><input id="mzn" name="name" autocomplete="name" required maxlength="80">
+  <label for="mzc">Company *</label><input id="mzc" name="organization" autocomplete="organization" required maxlength="80">
+  <label for="mze">Work email *</label><input id="mze" name="email" type="email" autocomplete="email" required maxlength="120">
+  </div>
+  <div id="mzs2" style="display:none">
+  <p>We sent a code to <b id="mzto"></b>. It expires in 10 minutes. Check your spam folder if you don't see it.</p>
+  <label for="mzk">6-digit code *</label><input id="mzk" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}">
+  <div style="font-size:12px;margin-top:8px"><a id="mzre" style="color:#1f5fae;cursor:pointer">Send a new code</a> · <a id="mzbk" style="color:#1f5fae;cursor:pointer">Change email</a></div>
+  </div>
+  <div class="er" id="mzer"></div>
+  <button type="submit" id="mzgo">Email me a code</button>
+  <div class="nt">Your name, company and what you do in the tools (pages opened, file names, buttons used) are logged for access control. File contents are never sent.</div>
+</form></div>
+<div id="mzme"><span id="mzwho"></span><a id="mzout">Log out</a></div>
+<script>
+(function(){
+  var LOG_URL = 'https://script.google.com/macros/s/AKfycby-eXTtRmtSANs6RhXNKge28mqydNLKMsjGfY71a9M1Enlt8Ok8imIAqnb-yZguAWbytw/exec';
+  var KEY = 'mz_user_v2', TOOL = window.MZ_TOOL || document.title || 'Tool', DAYS = 14;
+  var sid = Math.random().toString(36).slice(2, 10), t0 = Date.now(), act = Date.now(), user = null, last = {}, pend = null, busy = false;
+  function $(id){ return document.getElementById(id); }
+  function load(){ try { var u = JSON.parse(localStorage.getItem(KEY)); if (u && u.email && u.tok && Date.now() - u.ts < DAYS * 864e5) return u; } catch (e) {} return null; }
+  function save(u){ try { localStorage.setItem(KEY, JSON.stringify(u)); localStorage.removeItem('mz_user_v1'); } catch (e) {} }
+  function enc(u){ try { return btoa(unescape(encodeURIComponent(JSON.stringify({ n: u.name, c: u.company, e: u.email, t: u.tok })))); } catch (e) { return ''; } }
+  function dec(s){ try { var o = JSON.parse(decodeURIComponent(escape(atob(s)))); if (o.e && o.t) return { name: o.n, company: o.c, email: o.e, tok: o.t, ts: Date.now() }; } catch (e) {} return null; }
+  /* Calls the hub (JSONP), used for the email code */
+  function call(q, cb){
+    var name = 'mzcb' + Math.random().toString(36).slice(2, 9), sc = document.createElement('script'), done = false;
+    var tm = setTimeout(function(){ if (!done) { done = true; cb({ ok: false, msg: 'No answer from the server. Check your connection and try again.' }); } }, 25000);
+    window[name] = function(r){ if (done) return; done = true; clearTimeout(tm); try { delete window[name]; } catch (e) {} sc.remove(); cb(r || {}); };
+    sc.onerror = function(){ window[name]({ ok: false, msg: 'Could not reach the server. Try again.' }); };
+    sc.src = LOG_URL + '?' + q + '&cb=' + name + '&_=' + Date.now(); document.head.appendChild(sc);
+  }
+  function mins(){ return Math.max(0, Math.round((Math.min(Date.now(), act + 60000) - t0) / 60000)); }
+  function send(action, detail, beacon){
+    if (!user) return;
+    var ev = { tool: TOOL, action: action, detail: String(detail || '').slice(0, 500), name: user.name, company: user.company, email: user.email, tok: user.tok, sid: sid, ua: navigator.userAgent.slice(0, 160) };
+    var body = JSON.stringify(ev);
+    try {
+      if (beacon && navigator.sendBeacon) { navigator.sendBeacon(LOG_URL, new Blob([body], { type: 'text/plain' })); return; }
+      fetch(LOG_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: body, keepalive: true });
+    } catch (e) {}
+  }
+  window.mzLog = function(action, detail){ var k = action + '|' + detail, n = Date.now(); if (last[k] && n - last[k] < 2500) return; last[k] = n; send(action, detail); };
+  ['click', 'keydown', 'scroll', 'touchstart', 'change'].forEach(function(ev){ document.addEventListener(ev, function(){ act = Date.now(); }, { passive: true, capture: true }); });
+  function start(how){
+    $('mzlg').style.display = 'none';
+    $('mzwho').textContent = user.name + ' · ' + user.company;
+    $('mzme').style.display = 'flex';
+    if (how) send('login', how);
+    send('open', TOOL);
+    document.querySelectorAll('a[href*="script.google.com/macros/s/"]').forEach(function(a){
+      a.addEventListener('click', function(){ try { var u = new URL(a.href); u.searchParams.set('u', enc(user)); a.href = u.toString(); } catch (e) {} });
+    });
+  }
+  function step(n){ $('mzs1').style.display = n == 1 ? '' : 'none'; $('mzs2').style.display = n == 2 ? '' : 'none'; $('mzgo').textContent = n == 1 ? 'Email me a code' : 'Verify and continue'; $('mzer').textContent = ''; setTimeout(function(){ (n == 1 ? $('mzn') : $('mzk')).focus(); }, 50); }
+  function sendCode(){
+    if (busy) return; busy = true; $('mzer').textContent = 'Sending the code...';
+    call('otp=send&email=' + encodeURIComponent(pend.email) + '&name=' + encodeURIComponent(pend.name), function(r){
+      busy = false;
+      if (r.ok) { $('mzto').textContent = pend.email; step(2); } else $('mzer').textContent = r.msg || 'Could not send the code.';
+    });
+  }
+  $('mzlf').addEventListener('submit', function(e){
+    e.preventDefault(); if (busy) return;
+    if ($('mzs2').style.display == 'none') {
+      var n = $('mzn').value.trim(), c = $('mzc').value.trim(), m = $('mze').value.trim().toLowerCase();
+      if (!n || !c || !m) { $('mzer').textContent = 'Fill in your name, company and email.'; return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)) { $('mzer').textContent = 'Check your email address.'; $('mze').focus(); return; }
+      pend = { name: n, company: c, email: m }; sendCode(); return;
+    }
+    var k = $('mzk').value.replace(/\D/g, '');
+    if (k.length != 6) { $('mzer').textContent = 'Enter the 6 digits from the email.'; return; }
+    busy = true; $('mzer').textContent = 'Checking...';
+    call('otp=check&email=' + encodeURIComponent(pend.email) + '&code=' + k, function(r){
+      busy = false;
+      if (!r.ok) { $('mzer').textContent = r.msg || 'Wrong code.'; return; }
+      user = { name: pend.name, company: pend.company, email: pend.email, tok: r.tok, ts: Date.now() }; save(user); start('email code');
+    });
+  });
+  $('mzre').addEventListener('click', function(){ if (pend) sendCode(); });
+  $('mzbk').addEventListener('click', function(){ step(1); });
+  $('mzout').addEventListener('click', function(){ send('logout', mins() + ' min'); try { localStorage.removeItem(KEY); } catch (e) {} user = null; $('mzme').style.display = 'none'; ask(); });
+  function ask(){ $('mzlg').style.display = 'flex'; try { var o = JSON.parse(localStorage.getItem('mz_user_v1') || '{}'); if (o.name && !$('mzn').value) { $('mzn').value = o.name; $('mzc').value = o.company || ''; $('mze').value = o.email || ''; } } catch (e) {} step(1); }
+  user = load();
+  function viaUrl(cb){ try { google.script.url.getLocation(function(l){ cb(l && l.parameter && l.parameter.u); }); } catch (e) { cb(null); } }
+  if (user) start(''); else viaUrl(function(u){ var p = u && dec(u); if (p) { user = p; save(user); start('link from hub'); } else ask(); });
+  /* Generic activity: files chosen and buttons used (inside [data-mz-ignore] is skipped) */
+  document.addEventListener('change', function(e){
+    var t = e.target; if (!t || t.type !== 'file' || !t.files || !t.files.length) return;
+    window.mzLog('file', t.files.length + ' file(s): ' + [].map.call(t.files, function(f){ return f.name; }).join(', '));
+  }, true);
+  document.addEventListener('drop', function(e){
+    var f = e.dataTransfer && e.dataTransfer.files; if (!f || !f.length) return;
+    window.mzLog('file', f.length + ' file(s) dropped: ' + [].map.call(f, function(x){ return x.name; }).join(', '));
+  }, true);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('button, a.btn, a.go, [role=button]');
+    if (!b || b.closest('#mzlg, #mzme, [data-mz-ignore]')) return;
+    var txt = (b.innerText || b.getAttribute('aria-label') || b.value || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+    var card = b.closest('.card, article, .panel'), ttl = card && card.querySelector('b, h2, h3');
+    if (txt) window.mzLog('click', txt + (ttl ? ' → ' + ttl.innerText.replace(/\s+/g, ' ').trim().slice(0, 60) : ''));
+  }, true);
+  window.addEventListener('pagehide', function(){ if (user) send('close', mins() + ' min active', true); });
+})();
+</script>
+
+</body></html>

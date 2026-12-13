@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Production and test tracker | Mohamed Zakaria Tools</title><meta name="viewport" content="width=device-width, initial-scale=1"><!-- GitHub copy of a Mohamed Zakaria Tools page; built by build.py --><script>window.MZ_API="https://script.google.com/macros/s/AKfycby-eXTtRmtSANs6RhXNKge28mqydNLKMsjGfY71a9M1Enlt8Ok8imIAqnb-yZguAWbytw/exec";window.MZ_HOME="../";</script><script src="../gas.js"></script><link rel="icon" href="../photo.jpg"><base target="_top">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--navy:#0b1f3a;--navy2:#132d52;--bg:#f3f5f9;--card:#fff;--tx:#14202f;--mu:#5d6b7d;--bd:#e1e6ee;--ac:#1d6fd6;--acbg:#e7f0fc;--gold:#f2a516;--ok:#13804b;--okbg:#e3f5ea;--warn:#a05a00;--warnbg:#fff2dc;--bad:#b42323;--badbg:#fde8e8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'DM Sans',system-ui,sans-serif;font-size:15px}
+a{color:var(--ac)}
+.topbar{background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px}
+.topbar a{color:#cfe0f7;text-decoration:none;font-size:14px;display:flex;align-items:center;gap:4px}
+.topbar h1{margin:0;font-size:18px;font-weight:500}
+.topbar .sp{flex:1}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 48px}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;margin-bottom:16px}
+.panel h2{margin:0 0 10px;font-size:16px;font-weight:500;display:flex;align-items:center;gap:8px}
+.panel h2 i{color:var(--ac);font-size:20px}
+.muted{color:var(--mu);font-size:13px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.row>label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mu)}
+input,select,textarea{font:inherit;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:#fff;color:var(--tx)}
+input[type=checkbox]{width:auto;padding:0}
+button,.btn{font:inherit;font-weight:500;padding:9px 16px;border-radius:9px;border:1px solid var(--ac);background:var(--ac);color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+button.ghost,.btn.ghost{background:#fff;color:var(--ac)}
+button:disabled{opacity:.5;cursor:default}
+.drop{border:2px dashed #b9c7da;border-radius:12px;padding:22px;text-align:center;color:var(--mu);cursor:pointer;background:#fafcff}
+.drop.over{border-color:var(--ac);background:var(--acbg)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.kpi .l{font-size:12px;color:var(--mu)}
+.kpi .v{font-size:24px;font-weight:700;margin-top:4px}
+.kpi.bad .v{color:var(--bad)}.kpi.warn .v{color:var(--warn)}.kpi.ok .v{color:var(--ok)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{background:#f7f9fc;font-weight:500;color:var(--mu);position:sticky;top:0}
+.tbl{max-height:460px;overflow:auto;border:1px solid var(--bd);border-radius:10px}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:6px;font-weight:500}
+.pill.bad{background:var(--badbg);color:var(--bad)}.pill.warn{background:var(--warnbg);color:var(--warn)}.pill.ok{background:var(--okbg);color:var(--ok)}.pill.info{background:var(--acbg);color:var(--ac)}
+.err{color:var(--bad);font-size:13px;margin-top:6px}
+.hide{display:none!important}
+pre.code{background:#0f1b2d;color:#d8e4f5;font-family:'JetBrains Mono',monospace;font-size:12.5px;padding:14px;border-radius:10px;overflow:auto;white-space:pre}
+.foot{text-align:center;font-size:12px;color:var(--mu);margin-top:28px}
+@media(max-width:600px){.topbar h1{font-size:16px}.wrap{padding:14px 10px 40px}}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+.ord{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.oc{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:14px;cursor:pointer}
+.oc.sel{border-color:var(--ac);box-shadow:0 0 0 2px var(--acbg)}
+.oc b{font-size:15px}.oc .m{font-size:12.5px;color:var(--mu);margin:3px 0 8px}
+.pb{height:8px;background:#eef2f7;border-radius:4px;overflow:hidden}.pb div{height:100%;background:var(--ok)}
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.tg .t{border:1px solid var(--bd);border-radius:10px;padding:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+.tg select{padding:4px 6px;font-size:13px}
+.sv{font-size:12px;color:var(--mu)}
+</style>
+</head><body>
+<div class="topbar"><a href="../"><i class="ti ti-arrow-left"></i> All tools</a><span class="sp"></span><h1><i class="ti ti-building-factory-2"></i> Production and test tracker</h1><span class="sp"></span><span class="sv" id="sv"></span></div>
+<div class="wrap">
+  <div class="kpis" id="kpis"></div>
+  <div class="panel">
+    <h2><i class="ti ti-clipboard-list"></i>Orders</h2>
+    <div class="ord" id="ord"></div>
+    <div class="row" style="margin-top:12px"><button class="ghost" id="newO"><i class="ti ti-plus"></i> New order</button><button class="ghost" id="xls"><i class="ti ti-download"></i> Excel</button></div>
+  </div>
+  <div id="det" class="hide">
+    <div class="panel">
+      <h2><i class="ti ti-edit"></i>Order details</h2>
+      <div class="row">
+        <label>Order<input id="oName" style="width:200px"></label>
+        <label>Country / utility<input id="oCountry" style="width:150px"></label>
+        <label>Model<select id="oModel"><option>ME512</option><option>ME516</option><option>MT512</option><option>MT516</option><option>Other</option></select></label>
+        <label>Quantity<input type="number" id="oQty" style="width:110px"></label>
+        <label>Start<input type="date" id="oStart"></label>
+        <label>Due<input type="date" id="oDue"></label>
+        <label>Status<select id="oStatus"><option>Planned</option><option>In production</option><option>Testing</option><option>Waiting</option><option>Shipped</option><option>Closed</option></select></label>
+      </div>
+      <label class="muted" style="display:block;margin-top:10px">Notes<textarea id="oNotes" rows="2" style="width:100%"></textarea></label>
+      <div class="row" style="margin-top:8px"><button class="ghost" id="delO" style="color:var(--bad);border-color:var(--bad)"><i class="ti ti-trash"></i> Delete order</button></div>
+    </div>
+    <div class="panel">
+      <h2><i class="ti ti-clock-play"></i>Output log</h2>
+      <p class="muted">Log the last serial number reached at each check. The tool works out meters per hour, the forecast finish and takt time.</p>
+      <div class="row"><label>Date and time<input type="datetime-local" id="lT"></label><label>Serial reached<input type="number" id="lSN" style="width:120px"></label><label>Rejects so far<input type="number" id="lRej" value="0" style="width:100px"></label><button id="addL"><i class="ti ti-plus"></i> Add</button></div>
+      <div class="kpis" style="margin-top:12px" id="okp"></div>
+      <div style="height:240px"><canvas id="ch"></canvas></div>
+      <div class="tbl" style="margin-top:10px;max-height:220px"><table id="tLog"></table></div>
+    </div>
+    <div class="panel">
+      <h2><i class="ti ti-test-pipe"></i>Type and function tests</h2>
+      <div class="tg" id="tests"></div>
+    </div>
+    <div class="panel">
+      <h2><i class="ti ti-gauge"></i>OEE for a shift</h2>
+      <div class="row">
+        <label>Planned time (min)<input type="number" id="eP" value="480" style="width:110px"></label>
+        <label>Stops (min)<input type="number" id="eS" value="45" style="width:100px"></label>
+        <label>Ideal cycle (s/meter)<input type="number" id="eC" value="12" style="width:110px"></label>
+        <label>Meters made<input type="number" id="eM" value="1900" style="width:110px"></label>
+        <label>Good meters<input type="number" id="eG" value="1870" style="width:110px"></label>
+      </div>
+      <div class="kpis" style="margin-top:12px" id="oee"></div>
+    </div>
+  </div>
+  <p class="foot">Mohamed Zakaria tools · Data is shared with everyone who opens this tool. Seeded with Mohamed's real STS orders.</p>
+</div>
+<script>
+var TESTS=['Firmware and global reset','Mode and key change tokens','Accuracy','Starting','Under and over voltage','MPL load limit','Remaining credit levels','Tamper and anti-magnet','Reverse energy','Max demand','Tariff (flat, TOU, step)','Prepaid / postpaid','Load profile and events','High voltage','Packing and labels'];
+var SEED={v:1,orders:[
+{id:'o1',name:'Burundi 3k',country:'Burundi',model:'ME516',qty:3000,start:'',due:'',status:'Closed',notes:'First Burundi batch, full function list tested. Log times are from the notes; dates are approximate.',log:[['2022-06-21T11:00',264,0],['2022-06-21T12:00',500,0],['2022-06-21T13:00',722,0],['2022-06-21T14:00',800,0],['2022-06-21T15:00',1000,0],['2022-06-21T18:00',1600,0],['2022-06-22T08:30',2000,0],['2022-06-22T09:30',2300,0]],tests:{'Accuracy':'Pass','Under and over voltage':'Pass','MPL load limit':'Pass','Remaining credit levels':'Pass','Tamper and anti-magnet':'Pass','Reverse energy':'Pass','Max demand':'Pass','Tariff (flat, TOU, step)':'Pass','Prepaid / postpaid':'Pass','Load profile and events':'Pass','Firmware and global reset':'Pass','Mode and key change tokens':'Pass'}},
+{id:'o2',name:'Burundi 27k',country:'Burundi',model:'ME516',qty:27000,start:'',due:'',status:'Closed',notes:'',log:[['2022-07-10T06:30',3999,0],['2022-07-10T07:00',4133,0]],tests:{}},
+{id:'o3',name:'Togo 1.2k',country:'Togo',model:'ME512',qty:1200,start:'',due:'',status:'Closed',notes:'Accuracy at rated current: 1 p.f, 0.8L, 0.5C.',log:[],tests:{'Accuracy':'Pass'}},
+{id:'o4',name:'Togo 1.5k',country:'Togo',model:'ME512',qty:1500,start:'',due:'',status:'Closed',notes:'',log:[],tests:{}},
+{id:'o5',name:'Kaduna Electric MT512',country:'Nigeria (Kaduna, then Stella)',model:'MT512',qty:0,start:'',due:'',status:'Closed',notes:'3-phase class 1, accuracy per phase.',log:[],tests:{'Accuracy':'Pass','Starting':'Pass','Tamper and anti-magnet':'Pass','Remaining credit levels':'Pass'}},
+{id:'o6',name:'Nigeria 40k',country:'Nigeria (EKO, IKEJA)',model:'ME512',qty:40000,start:'',due:'',status:'Waiting',notes:'2,000 sent to Lagos for EKO. 2,000 waiting for stickers and UIU nameplates with the new IKEJA logo.',log:[],tests:{'Packing and labels':'Open'}},
+{id:'o7',name:'Nigeria 250k',country:'Nigeria',model:'ME512',qty:250000,start:'',due:'',status:'Planned',notes:'',log:[],tests:{}},
+{id:'o8',name:'Madagascar ME516',country:'Madagascar',model:'ME516',qty:0,start:'',due:'',status:'Closed',notes:'TOU activity calendar set for Madagascar.',log:[],tests:{'Tariff (flat, TOU, step)':'Pass'}}]};
+var D=null,SEL=null,chart=null,saveT=null;
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fm(x,d){return (+x||0).toLocaleString('en-US',{maximumFractionDigits:d||0})}
+function user(){try{return JSON.parse(localStorage.getItem('mz_user_v2'))||{}}catch(e){return{}}}
+function cur(){return D.orders.filter(function(o){return o.id==SEL})[0]}
+function made(o){return o.log.length?+o.log[o.log.length-1][1]:0}
+function load(){$('sv').textContent='Loading...';
+  try{google.script.run.withSuccessHandler(function(s){try{D=s?JSON.parse(s):null}catch(e){D=null}if(!D||!D.orders)D=JSON.parse(JSON.stringify(SEED));$('sv').textContent='Shared data';draw()}).withFailureHandler(function(){local()}).stsLoad()}catch(e){local()}}
+function local(){try{D=JSON.parse(localStorage.getItem('mz_sts'))}catch(e){}if(!D||!D.orders)D=JSON.parse(JSON.stringify(SEED));$('sv').textContent='Saved on this device';draw()}
+function save(){try{localStorage.setItem('mz_sts',JSON.stringify(D))}catch(e){}clearTimeout(saveT);$('sv').textContent='Saving...';saveT=setTimeout(function(){var u=user();
+  try{google.script.run.withSuccessHandler(function(r){$('sv').textContent=r=='ok'?'Saved for the team':'Saved on this device ('+r+')'}).withFailureHandler(function(){$('sv').textContent='Saved on this device'}).stsSave(JSON.stringify(D),u.email||'',u.tok||'')}catch(e){$('sv').textContent='Saved on this device'}},900)}
+function draw(){
+  var tq=0,tm=0,open=0,tp=0,tf=0;D.orders.forEach(function(o){tq+=+o.qty||0;tm+=made(o);if(['Shipped','Closed'].indexOf(o.status)<0)open++;Object.keys(o.tests).forEach(function(k){if(o.tests[k]=='Pass')tp++;if(o.tests[k]=='Fail')tf++})});
+  $('kpis').innerHTML='<div class="kpi"><div class="l">Orders</div><div class="v">'+D.orders.length+'</div></div><div class="kpi warn"><div class="l">Open orders</div><div class="v">'+open+'</div></div><div class="kpi"><div class="l">Meters ordered</div><div class="v">'+fm(tq)+'</div></div><div class="kpi ok"><div class="l">Tests passed</div><div class="v">'+tp+'</div></div><div class="kpi '+(tf?'bad':'')+'"><div class="l">Tests failed</div><div class="v">'+tf+'</div></div>';
+  $('ord').innerHTML=D.orders.map(function(o){var m=made(o),p=o.qty?Math.min(100,m/o.qty*100):(['Shipped','Closed'].indexOf(o.status)>=0?100:0),pc={Shipped:'ok',Closed:'ok',Waiting:'warn',Planned:'info','In production':'info',Testing:'info'}[o.status]||'info';
+    return '<div class="oc'+(o.id==SEL?' sel':'')+'" data-id="'+o.id+'"><b>'+esc(o.name)+'</b> <span class="pill '+pc+'">'+esc(o.status)+'</span><div class="m">'+esc(o.model)+' · '+esc(o.country)+' · '+(o.qty?fm(o.qty)+' meters':'qty not set')+'</div><div class="pb"><div style="width:'+p+'%"></div></div><div class="m" style="margin:6px 0 0">'+(m?fm(m)+' made · ':'')+Object.keys(o.tests).filter(function(k){return o.tests[k]=='Pass'}).length+'/'+TESTS.length+' tests passed</div></div>'}).join('');
+  if(SEL&&cur())detail();else $('det').classList.add('hide')}
+function detail(){var o=cur();$('det').classList.remove('hide');
+  [['oName','name'],['oCountry','country'],['oModel','model'],['oQty','qty'],['oStart','start'],['oDue','due'],['oStatus','status'],['oNotes','notes']].forEach(function(p){if(document.activeElement!==$(p[0]))$(p[0]).value=o[p[1]]||''});
+  var L=o.log.slice().sort(function(a,b){return a[0]<b[0]?-1:1}),rates=[];
+  $('tLog').innerHTML='<tr><th>Time</th><th>Serial</th><th>Meters in period</th><th>Per hour</th><th>Rejects</th><th></th></tr>'+L.map(function(l,i){var r='',q='';if(i){var h=(new Date(l[0])-new Date(L[i-1][0]))/36e5;q=l[1]-L[i-1][1];if(h>0&&h<=4){r=q/h;rates.push(r)}}return '<tr><td>'+esc(l[0].replace('T',' '))+'</td><td>'+fm(l[1])+'</td><td>'+(q===''?'':fm(q))+'</td><td>'+(r===''?(i?'gap, not counted':''):fm(r))+'</td><td>'+fm(l[2])+'</td><td><button class="ghost" data-dl="'+i+'" style="padding:3px 7px"><i class="ti ti-x"></i></button></td></tr>'}).join('');
+  o.log=L;var m=made(o),avg=rates.length?rates.reduce(function(s,x){return s+x},0)/rates.length:0,peak=rates.length?Math.max.apply(null,rates):0,rej=L.length?+L[L.length-1][2]:0,left=Math.max(0,(+o.qty||0)-m);
+  $('okp').innerHTML='<div class="kpi"><div class="l">Made</div><div class="v">'+fm(m)+'</div></div><div class="kpi"><div class="l">Average per hour</div><div class="v">'+fm(avg)+'</div></div><div class="kpi ok"><div class="l">Peak per hour</div><div class="v">'+fm(peak)+'</div></div><div class="kpi"><div class="l">Takt at average</div><div class="v">'+(avg?fm(3600/avg,1)+' s':'-')+'</div></div><div class="kpi '+(rej&&m&&rej/m>.02?'bad':'')+'"><div class="l">First-pass yield</div><div class="v">'+(m?fm((1-rej/m)*100,1)+' %':'-')+'</div></div><div class="kpi warn"><div class="l">Hours left at average</div><div class="v">'+(avg&&left?fm(left/avg,1):'-')+'</div></div>';
+  if(chart)chart.destroy();chart=new Chart($('ch'),{type:'line',data:{labels:L.map(function(l){return l[0].replace('T',' ').slice(5)}),datasets:[{label:'Serial reached',data:L.map(function(l){return l[1]}),borderColor:'#1d6fd6',backgroundColor:'rgba(29,111,214,.1)',fill:true,tension:.2}].concat(o.qty?[{label:'Order quantity',data:L.map(function(){return o.qty}),borderColor:'#f2a516',borderDash:[6,4],pointRadius:0}]:[])},options:{maintainAspectRatio:false,plugins:{legend:{position:'bottom'}}}});
+  $('tests').innerHTML=TESTS.map(function(t){var v=o.tests[t]||'Not done',c={Pass:'ok',Fail:'bad',Open:'warn'}[v]||'';return '<div class="t"><span>'+esc(t)+'</span><select data-t="'+esc(t)+'" class="'+c+'">'+['Not done','Open','Pass','Fail','N/A'].map(function(x){return '<option'+(x==v?' selected':'')+'>'+x+'</option>'}).join('')+'</select></div>'}).join('');
+  oee()}
+function oee(){var P=+$('eP').value,S=+$('eS').value,C=+$('eC').value,M=+$('eM').value,G=+$('eG').value,run=Math.max(P-S,0),A=P?run/P:0,Pf=run?Math.min(1,C*M/(run*60)):0,Q=M?G/M:0,O=A*Pf*Q;
+  function k(l,v,good){return '<div class="kpi '+(v>=good?'ok':v>=good-.15?'warn':'bad')+'"><div class="l">'+l+'</div><div class="v">'+fm(v*100,1)+' %</div></div>'}
+  $('oee').innerHTML=k('Availability',A,.9)+k('Performance',Pf,.95)+k('Quality',Q,.99)+k('OEE',O,.85)+'<div class="kpi"><div class="l">World class</div><div class="v" style="font-size:16px">85 %</div></div>'}
+$('ord').onclick=function(e){var c=e.target.closest('.oc');if(c){SEL=c.dataset.id;draw();$('det').scrollIntoView({behavior:'smooth'})}};
+$('newO').onclick=function(){var id='o'+Date.now();D.orders.unshift({id:id,name:'New order',country:'',model:'ME512',qty:1000,start:new Date().toISOString().slice(0,10),due:'',status:'Planned',notes:'',log:[],tests:{}});SEL=id;save();draw()};
+$('delO').onclick=function(){var o=cur();if(!o)return;if(!confirmDel(o))return;D.orders=D.orders.filter(function(x){return x.id!=o.id});SEL=null;save();draw()};
+function confirmDel(o){var b=$('delO');if(b.dataset.arm!=o.id){b.dataset.arm=o.id;b.innerHTML='<i class="ti ti-alert-triangle"></i> Tap again to delete '+esc(o.name);setTimeout(function(){b.dataset.arm='';b.innerHTML='<i class="ti ti-trash"></i> Delete order'},4000);return false}return true}
+document.addEventListener('input',function(e){var o=SEL&&cur();if(!o)return;var map={oName:'name',oCountry:'country',oModel:'model',oQty:'qty',oStart:'start',oDue:'due',oStatus:'status',oNotes:'notes'};if(map[e.target.id]){o[map[e.target.id]]=e.target.id=='oQty'?(+e.target.value||0):e.target.value;save();draw()}if(/^e[PSCMG]$/.test(e.target.id))oee()});
+document.addEventListener('change',function(e){var o=SEL&&cur();if(!o)return;if(e.target.dataset.t){o.tests[e.target.dataset.t]=e.target.value;save();draw()}if(e.target.id=='oModel'||e.target.id=='oStatus'){save();draw()}});
+document.addEventListener('click',function(e){var b=e.target.closest('[data-dl]');if(!b)return;var o=cur();o.log.splice(+b.dataset.dl,1);save();draw()});
+$('addL').onclick=function(){var o=cur();if(!o)return;var t=$('lT').value||new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16),sn=+$('lSN').value;if(!sn)return;o.log.push([t,sn,+$('lRej').value||0]);if(o.status=='Planned')o.status='In production';$('lSN').value='';save();draw()};
+$('xls').onclick=function(){var wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(D.orders.map(function(o){return{Order:o.name,Country:o.country,Model:o.model,Quantity:o.qty,Made:made(o),Start:o.start,Due:o.due,Status:o.status,Notes:o.notes}})),'Orders');
+  var T=[];D.orders.forEach(function(o){TESTS.forEach(function(t){T.push({Order:o.name,Test:t,Result:o.tests[t]||'Not done'})})});XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(T),'Tests');
+  var L=[];D.orders.forEach(function(o){o.log.forEach(function(l){L.push({Order:o.name,Time:l[0].replace('T',' '),Serial:l[1],Rejects:l[2]})})});XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(L.length?L:[{Order:'',Time:'',Serial:'',Rejects:''}]),'Output log');
+  XLSX.writeFile(wb,'STS_Production_Tracker_'+new Date().toISOString().slice(0,10)+'.xlsx')};
+load();oee();
+</script>
+<script>window.MZ_TOOL='Production and test tracker';</script>
+<script>window.MZ_TOOL="Production and test tracker";</script><!-- Mohamed Zakaria tools: shared login screen (email code) and activity logger.
+     Set window.MZ_TOOL = 'Tool name' before including this. Events go to the hub's log (Google Sheet). -->
+<style>
+#mzlg{position:fixed;inset:0;z-index:99999;background:rgba(8,20,38,.92);display:flex;align-items:center;justify-content:center;padding:16px;font-family:'DM Sans',system-ui,sans-serif}
+#mzlg .bx{background:#fff;color:#14202f;border-radius:16px;max-width:380px;width:100%;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+#mzlg h2{margin:0 0 4px;font-size:20px}
+#mzlg p{margin:0 0 16px;color:#5d6b7d;font-size:13px;line-height:1.5}
+#mzlg label{display:block;font-size:12px;color:#5d6b7d;margin:10px 0 4px}
+#mzlg input{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid #d6dde8;border-radius:9px}
+#mzlg button{width:100%;margin-top:16px;font:inherit;font-weight:600;font-size:15px;padding:12px;border:none;border-radius:10px;background:#0b1f3a;color:#fff;cursor:pointer}
+#mzlg .er{color:#b42323;font-size:13px;min-height:18px;margin-top:8px}
+#mzlg .nt{font-size:11px;color:#7b8798;margin-top:12px;line-height:1.4}
+#mzme{position:fixed;right:10px;bottom:10px;z-index:9999;background:#0b1f3a;color:#fff;font:12px 'DM Sans',system-ui,sans-serif;padding:6px 10px;border-radius:20px;display:none;align-items:center;gap:8px;opacity:.9}
+#mzme a{color:#f2a516;cursor:pointer;text-decoration:none}
+</style>
+<div id="mzlg" style="display:none"><form class="bx" id="mzlf" autocomplete="on">
+  <h2>Welcome</h2>
+  <div id="mzs1">
+  <p>Mohamed Zakaria tools are for the project team. Tell us who you are and we'll email you a 6-digit code.</p>
+  <label for="mzn">Full name *</label><input id="mzn" name="name" autocomplete="name" required maxlength="80">
+  <label for="mzc">Company *</label><input id="mzc" name="organization" autocomplete="organization" required maxlength="80">
+  <label for="mze">Work email *</label><input id="mze" name="email" type="email" autocomplete="email" required maxlength="120">
+  </div>
+  <div id="mzs2" style="display:none">
+  <p>We sent a code to <b id="mzto"></b>. It expires in 10 minutes. Check your spam folder if you don't see it.</p>
+  <label for="mzk">6-digit code *</label><input id="mzk" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}">
+  <div style="font-size:12px;margin-top:8px"><a id="mzre" style="color:#1f5fae;cursor:pointer">Send a new code</a> · <a id="mzbk" style="color:#1f5fae;cursor:pointer">Change email</a></div>
+  </div>
+  <div class="er" id="mzer"></div>
+  <button type="submit" id="mzgo">Email me a code</button>
+  <div class="nt">Your name, company and what you do in the tools (pages opened, file names, buttons used) are logged for access control. File contents are never sent.</div>
+</form></div>
+<div id="mzme"><span id="mzwho"></span><a id="mzout">Log out</a></div>
+<script>
+(function(){
+  var LOG_URL = 'https://script.google.com/macros/s/AKfycby-eXTtRmtSANs6RhXNKge28mqydNLKMsjGfY71a9M1Enlt8Ok8imIAqnb-yZguAWbytw/exec';
+  var KEY = 'mz_user_v2', TOOL = window.MZ_TOOL || document.title || 'Tool', DAYS = 14;
+  var sid = Math.random().toString(36).slice(2, 10), t0 = Date.now(), act = Date.now(), user = null, last = {}, pend = null, busy = false;
+  function $(id){ return document.getElementById(id); }
+  function load(){ try { var u = JSON.parse(localStorage.getItem(KEY)); if (u && u.email && u.tok && Date.now() - u.ts < DAYS * 864e5) return u; } catch (e) {} return null; }
+  function save(u){ try { localStorage.setItem(KEY, JSON.stringify(u)); localStorage.removeItem('mz_user_v1'); } catch (e) {} }
+  function enc(u){ try { return btoa(unescape(encodeURIComponent(JSON.stringify({ n: u.name, c: u.company, e: u.email, t: u.tok })))); } catch (e) { return ''; } }
+  function dec(s){ try { var o = JSON.parse(decodeURIComponent(escape(atob(s)))); if (o.e && o.t) return { name: o.n, company: o.c, email: o.e, tok: o.t, ts: Date.now() }; } catch (e) {} return null; }
+  /* Calls the hub (JSONP), used for the email code */
+  function call(q, cb){
+    var name = 'mzcb' + Math.random().toString(36).slice(2, 9), sc = document.createElement('script'), done = false;
+    var tm = setTimeout(function(){ if (!done) { done = true; cb({ ok: false, msg: 'No answer from the server. Check your connection and try again.' }); } }, 25000);
+    window[name] = function(r){ if (done) return; done = true; clearTimeout(tm); try { delete window[name]; } catch (e) {} sc.remove(); cb(r || {}); };
+    sc.onerror = function(){ window[name]({ ok: false, msg: 'Could not reach the server. Try again.' }); };
+    sc.src = LOG_URL + '?' + q + '&cb=' + name + '&_=' + Date.now(); document.head.appendChild(sc);
+  }
+  function mins(){ return Math.max(0, Math.round((Math.min(Date.now(), act + 60000) - t0) / 60000)); }
+  function send(action, detail, beacon){
+    if (!user) return;
+    var ev = { tool: TOOL, action: action, detail: String(detail || '').slice(0, 500), name: user.name, company: user.company, email: user.email, tok: user.tok, sid: sid, ua: navigator.userAgent.slice(0, 160) };
+    var body = JSON.stringify(ev);
+    try {
+      if (beacon && navigator.sendBeacon) { navigator.sendBeacon(LOG_URL, new Blob([body], { type: 'text/plain' })); return; }
+      fetch(LOG_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: body, keepalive: true });
+    } catch (e) {}
+  }
+  window.mzLog = function(action, detail){ var k = action + '|' + detail, n = Date.now(); if (last[k] && n - last[k] < 2500) return; last[k] = n; send(action, detail); };
+  ['click', 'keydown', 'scroll', 'touchstart', 'change'].forEach(function(ev){ document.addEventListener(ev, function(){ act = Date.now(); }, { passive: true, capture: true }); });
+  function start(how){
+    $('mzlg').style.display = 'none';
+    $('mzwho').textContent = user.name + ' · ' + user.company;
+    $('mzme').style.display = 'flex';
+    if (how) send('login', how);
+    send('open', TOOL);
+    document.querySelectorAll('a[href*="script.google.com/macros/s/"]').forEach(function(a){
+      a.addEventListener('click', function(){ try { var u = new URL(a.href); u.searchParams.set('u', enc(user)); a.href = u.toString(); } catch (e) {} });
+    });
+  }
+  function step(n){ $('mzs1').style.display = n == 1 ? '' : 'none'; $('mzs2').style.display = n == 2 ? '' : 'none'; $('mzgo').textContent = n == 1 ? 'Email me a code' : 'Verify and continue'; $('mzer').textContent = ''; setTimeout(function(){ (n == 1 ? $('mzn') : $('mzk')).focus(); }, 50); }
+  function sendCode(){
+    if (busy) return; busy = true; $('mzer').textContent = 'Sending the code...';
+    call('otp=send&email=' + encodeURIComponent(pend.email) + '&name=' + encodeURIComponent(pend.name), function(r){
+      busy = false;
+      if (r.ok) { $('mzto').textContent = pend.email; step(2); } else $('mzer').textContent = r.msg || 'Could not send the code.';
+    });
+  }
+  $('mzlf').addEventListener('submit', function(e){
+    e.preventDefault(); if (busy) return;
+    if ($('mzs2').style.display == 'none') {
+      var n = $('mzn').value.trim(), c = $('mzc').value.trim(), m = $('mze').value.trim().toLowerCase();
+      if (!n || !c || !m) { $('mzer').textContent = 'Fill in your name, company and email.'; return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)) { $('mzer').textContent = 'Check your email address.'; $('mze').focus(); return; }
+      pend = { name: n, company: c, email: m }; sendCode(); return;
+    }
+    var k = $('mzk').value.replace(/\D/g, '');
+    if (k.length != 6) { $('mzer').textContent = 'Enter the 6 digits from the email.'; return; }
+    busy = true; $('mzer').textContent = 'Checking...';
+    call('otp=check&email=' + encodeURIComponent(pend.email) + '&code=' + k, function(r){
+      busy = false;
+      if (!r.ok) { $('mzer').textContent = r.msg || 'Wrong code.'; return; }
+      user = { name: pend.name, company: pend.company, email: pend.email, tok: r.tok, ts: Date.now() }; save(user); start('email code');
+    });
+  });
+  $('mzre').addEventListener('click', function(){ if (pend) sendCode(); });
+  $('mzbk').addEventListener('click', function(){ step(1); });
+  $('mzout').addEventListener('click', function(){ send('logout', mins() + ' min'); try { localStorage.removeItem(KEY); } catch (e) {} user = null; $('mzme').style.display = 'none'; ask(); });
+  function ask(){ $('mzlg').style.display = 'flex'; try { var o = JSON.parse(localStorage.getItem('mz_user_v1') || '{}'); if (o.name && !$('mzn').value) { $('mzn').value = o.name; $('mzc').value = o.company || ''; $('mze').value = o.email || ''; } } catch (e) {} step(1); }
+  user = load();
+  function viaUrl(cb){ try { google.script.url.getLocation(function(l){ cb(l && l.parameter && l.parameter.u); }); } catch (e) { cb(null); } }
+  if (user) start(''); else viaUrl(function(u){ var p = u && dec(u); if (p) { user = p; save(user); start('link from hub'); } else ask(); });
+  /* Generic activity: files chosen and buttons used (inside [data-mz-ignore] is skipped) */
+  document.addEventListener('change', function(e){
+    var t = e.target; if (!t || t.type !== 'file' || !t.files || !t.files.length) return;
+    window.mzLog('file', t.files.length + ' file(s): ' + [].map.call(t.files, function(f){ return f.name; }).join(', '));
+  }, true);
+  document.addEventListener('drop', function(e){
+    var f = e.dataTransfer && e.dataTransfer.files; if (!f || !f.length) return;
+    window.mzLog('file', f.length + ' file(s) dropped: ' + [].map.call(f, function(x){ return x.name; }).join(', '));
+  }, true);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('button, a.btn, a.go, [role=button]');
+    if (!b || b.closest('#mzlg, #mzme, [data-mz-ignore]')) return;
+    var txt = (b.innerText || b.getAttribute('aria-label') || b.value || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+    var card = b.closest('.card, article, .panel'), ttl = card && card.querySelector('b, h2, h3');
+    if (txt) window.mzLog('click', txt + (ttl ? ' → ' + ttl.innerText.replace(/\s+/g, ' ').trim().slice(0, 60) : ''));
+  }, true);
+  window.addEventListener('pagehide', function(){ if (user) send('close', mins() + ' min active', true); });
+})();
+</script>
+
+</body></html>

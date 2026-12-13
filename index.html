@@ -510,6 +510,7 @@ a:hover{color:#8FCDF2}
    Private tools stay below with "ask for a walkthrough". If the hub can't be reached, the list above stays as it is. */
 (function () {
   var HUB = 'https://script.google.com/macros/s/AKfycby-eXTtRmtSANs6RhXNKge28mqydNLKMsjGfY71a9M1Enlt8Ok8imIAqnb-yZguAWbytw/exec';
+  var GH = {"Line balancing": "tools/line-balancing/", "Lean Six Sigma toolkit": "tools/lean-six-sigma/", "Quick point list & sequence": "tools/point-list-sequence/", "VLC / DDC I/O calculator": "tools/io-calculator/", "Alarm flood analyzer": "tools/alarm-flood/", "Energy waste finder": "tools/energy-waste/", "STS meter knowledge base": "tools/sts-knowledge-base/", "Tariff and credit calculator": "tools/tariff-calculator/", "Production and test tracker": "tools/production-tracker/", "CBMS energy metering check": "tools/energy-meter-check/", "Career game: Job Hunter to PM": "tools/career-game/", "Commissioning test runner": "tools/test-runner/", "Smart Buildings Training Lab": "tools/training-lab/", "PMP Exam Prep": "tools/pmp-exam-prep/", "PX commissioning pack generator": "tools/px-pack/", "XL to BOG converter": "tools/bog-converter/", "KAFD CBMS Project Progress": "tools/kafd-cbms-progress/"};  /* GitHub copies of the tools */
   var CATS = [['BMS', 'BMS'], ['DMS', 'DMS (smart metering)'], ['Production', 'Production'], ['PMP', 'PMP and projects'], ['Games', 'Games']];
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   window.mzTools = function (d) {
@@ -526,7 +527,7 @@ a:hover{color:#8FCDF2}
       var list = d.tools.filter(function (t) { return t.cat === c[0]; });
       if (!list.length) return '';
       return '<div class="tool-group"><h3 class="tool-cat">' + c[1] + '</h3><div class="tool-pills">' + list.map(function (t) {
-        return '<a class="tool-pill" href="' + esc(t.url || HUB) + '" target="_blank" rel="noopener" title="' + esc(t.desc) + '">' + esc(t.name) + '</a>';
+        return '<a class="tool-pill" href="' + esc(GH[t.name] || t.url || HUB) + '" target="_blank" rel="noopener" title="' + esc(t.desc) + '">' + esc(t.name) + '</a>';
       }).join('') + '</div></div>';
     }).join('');
     if (priv.length) html += '<div class="tool-group"><h3 class="tool-cat">Private tools (ask for a walkthrough)</h3><div class="tool-pills">' + priv.join('') + '</div></div>';
