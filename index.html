@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-<script>window.SITE_DATA={"env": "static", "portrait": "portrait.jpg", "photos": {"timeline-glsan": "timeline-glsan.jpg", "timeline-cairo-university": "timeline-cairo-university.jpg", "app-bog-converter": "app-bog-converter.jpg", "app-snag-dashboard": "app-snag-dashboard.jpg", "app-px-extractor": "app-px-extractor.jpg", "app-vsdx-generator": "app-vsdx-generator.jpg", "app-pmp-prep": "app-pmp-prep.jpg"}, "cv": "Mohamed_Hatem_Zakaria_CV.pdf"};</script>
+<script>window.SITE_DATA={"env": "static", "portrait": "portrait.jpg", "photos": {"timeline-glsan": "timeline-glsan.jpg", "timeline-cairo-university": "timeline-cairo-university.jpg", "timeline-pmp": "timeline-pmp.jpg"}, "cv": "Mohamed_Hatem_Zakaria_CV.pdf"};</script>
 <style>
 :root{
   --bg:#0E1E2B;
@@ -175,10 +175,6 @@ a:hover{color:#8FCDF2}
 
 /* Tools */
 .tools{width:100%;border-collapse:collapse}
-.tools td.t-name a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
-.tools td.t-name a:hover{border-bottom-color:currentColor}
-.tools-more{margin-top:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.tools-note{color:var(--muted);font-size:14px}
 .tools th{padding:0 20px 12px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:.85rem;font-weight:600;font-stretch:80%;text-align:left}
 .tools td{padding:18px 20px 18px 0;border-bottom:1px solid var(--line-soft);color:var(--body);vertical-align:top}
 .tools td.t-name{color:var(--text);font-weight:650}
@@ -265,7 +261,7 @@ a:hover{color:#8FCDF2}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms !important;transition-delay:0s !important;animation-duration:.01ms !important;animation-iteration-count:1 !important}
 }
-</style>
+ /* Tools: compact teal-and-gold pills */ #tools.tools-pills{background:linear-gradient(135deg,#0f766e,#134e4a);color:#fff} #tools.tools-pills h2{color:#fff} #tools .tools-intro{color:#cde8e4} #tools .tool-group{margin:0 0 14px} #tools .tool-cat{margin:0 0 7px;color:#e7c65a;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase} #tools .tool-pills{display:flex;flex-wrap:wrap;gap:8px} #tools .tool-pill{display:inline-block;padding:7px 14px;border-radius:999px;background:#fff;color:#134e4a;font-size:14px;font-weight:600;line-height:1.25;text-decoration:none;border:1px solid #fff} #tools .tool-pill:hover{background:#e6f4f2} #tools .tool-pill--private{background:transparent;color:#f0d47c;border:1.5px solid #d4af37} #tools .tool-pill--private:hover{background:rgba(212,175,55,.14)} </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -320,7 +316,7 @@ a:hover{color:#8FCDF2}
       <div class="about-copy">
         <h2>About</h2>
         <p>I'm a BMS engineer who runs projects like a project manager. At GLSAN Contracting I lead technical delivery of the Central BMS at King Abdullah Financial District: commissioning and integrating Honeywell Alerton, Niagara N4 and BACnet systems, closing snags with consultants and subcontractors, and reporting progress to KAFD senior management every week.</p>
-        <p>Before that I was the single point of contact for BMS across 24+ buildings on NEOM's Sindalah Island, and oversaw a Johnson Controls to Honeywell migration at KAFD. I'm a PMP® candidate, and I build my own software tools to take repetitive documentation work off large projects.</p>
+        <p>Before that I was the single point of contact for BMS across 24+ buildings on NEOM's Sindalah Island, and oversaw a Johnson Controls to Honeywell migration at KAFD. I hold the PMP® certification, and I build my own software tools to take repetitive documentation work off large projects.</p>
       </div>
       <dl class="titleblock" aria-label="Profile summary">
         <div class="row"><dt>Based in</dt><dd>Riyadh, Saudi Arabia</dd></div>
@@ -329,8 +325,8 @@ a:hover{color:#8FCDF2}
         <div class="row"><dt>Platforms</dt><dd>Niagara N4, Alerton Compass, Honeywell, BACnet</dd></div>
         <div class="row"><dt>Education</dt><dd>B.Sc. Electrical and Electronics Engineering, Cairo University</dd></div>
         <div class="row"><dt>Languages</dt><dd>Arabic (native), English (professional)</dd></div>
-        <div class="row"><dt>PMP®</dt><dd><span class="dot pending" aria-hidden="true"></span>Candidate, in progress</dd></div>
-        <div class="row"><dt>Updated</dt><dd>November 2026</dd></div>
+        <div class="row"><dt>PMP®</dt><dd><span class="dot online" aria-hidden="true"></span>Certified, December 2026</dd></div>
+        <div class="row"><dt>Updated</dt><dd>December 2026</dd></div>
       </dl>
     </div>
   </section>
@@ -338,16 +334,17 @@ a:hover{color:#8FCDF2}
   <section class="section" id="career">
     <div class="wrap">
       <h2>Career</h2>
-      <p class="intro">Built floor by floor: from graduation day at Cairo University to the command screen of the KAFD Central BMS.</p>
+      <p class="intro">Built floor by floor: from graduation day at Cairo University, through the KAFD Central BMS command screen, to PMP® certification.</p>
 
       <ol class="riser">
-        <li class="floor is-next">
-          <div class="lvl"><span class="node" aria-hidden="true"></span><span class="lvl-tag">Next</span></div>
+        <li class="floor" data-photo="timeline-pmp" data-alt="Project Management Professional (PMP) certificate awarded to Mohamed Zakaria by the Project Management Institute">
+          <div class="lvl"><span class="node" aria-hidden="true"></span><span class="lvl-tag">L6</span></div>
           <div class="floor-main">
+            <figure class="floor-photo"><img alt="" loading="lazy"><figcaption></figcaption></figure>
             <div class="floor-body">
-              <p class="when"><span>In progress</span></p>
+              <p class="when"><span>December 2026</span><span>Project Management Institute</span></p>
               <h3>PMP® certification</h3>
-              <p class="desc">Formalising the project controls I already run on site: schedules, earned value, risk and recovery plans.</p>
+              <p class="desc">Certified as a Project Management Professional, formalising the project controls I already run on site: schedules, earned value, risk and recovery plans.</p>
             </div>
           </div>
         </li>
@@ -457,100 +454,94 @@ a:hover{color:#8FCDF2}
     </div>
   </section>
 
-  <section class="section" id="tools">
-    <div class="wrap">
-      <h2>Tools I've built</h2>
-      <p class="intro">Large BMS projects run on point lists, drawings and review comments. I build software to get through that work faster and with fewer errors. Most of them were built for live projects, so access stays with the project teams. Ask for a walkthrough and I'll demo any of them.</p>
-      <div class="apps">
-        <article class="app app-private" data-photo="app-bog-converter" data-alt="Screenshot of the BACnet BOG Converter">
-          <figure class="app-shot"><img alt="" loading="lazy"><figcaption class="app-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Project team only</figcaption></figure>
-          <div class="app-body">
-            <p class="app-status private"><span class="dot pending" aria-hidden="true"></span>Private project tool</p>
-            <h3>BACnet BOG Converter</h3>
-            <p>Turns a BACnet points sheet into a Niagara Workbench .bog import. It reads the parcel and zone from the sheet, checks point names, instance numbers and MAC addresses before generating, and splits the points across J-stations. Used on 22,381 points across 1,108 devices.</p>
-            <p class="app-tech">Google Apps Script, JavaScript, Niagara N4, BACnet</p>
-            <a class="btn btn-line" href="#contact" data-ask="BACnet BOG Converter">Ask for a walkthrough</a>
-          </div>
-        </article>
-        <article class="app app-private" data-photo="app-snag-dashboard" data-alt="Screenshot of the KAFD CBMS Snag Dashboard with client figures blurred">
-          <figure class="app-shot"><img alt="" loading="lazy"><figcaption class="app-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Project team only</figcaption></figure>
-          <div class="app-body">
-            <p class="app-status private"><span class="dot pending" aria-hidden="true"></span>Private client dashboard</p>
-            <h3>KAFD CBMS Snag Dashboard</h3>
-            <p>A live snag tracker for the KAFD Central BMS: parcel-by-parcel progress on rectified, signed-off and open snags over time. Visitors sign in with their company, so client data stays with the project team.</p>
-            <p class="app-tech">Google Apps Script, Google Sheets</p>
-            <a class="btn btn-line" href="#contact" data-ask="KAFD CBMS Snag Dashboard">Ask for a walkthrough</a>
-          </div>
-        </article>
-        <article class="app app-private" data-photo="app-px-extractor" data-alt="Screenshot of the PX Point Extractor web app">
-          <figure class="app-shot"><img alt="" loading="lazy"><figcaption class="app-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Project team only</figcaption></figure>
-          <div class="app-body">
-            <p class="app-status private"><span class="dot pending" aria-hidden="true"></span>Private project tool</p>
-            <h3>PX Point Extractor</h3>
-            <p>Turns Niagara graphics into a BACnet points list. Upload the navtree export and the .px displays, or one .zip, and it lists every point with its system (AHU, FCU, FAS and more), zone and source display. The classification rules are editable.</p>
-            <p class="app-tech">Google Apps Script, JavaScript, Niagara N4</p>
-            <a class="btn btn-line" href="#contact" data-ask="PX Point Extractor">Ask for a walkthrough</a>
-          </div>
-        </article>
-        <article class="app app-private" data-photo="app-vsdx-generator" data-alt="Screenshot of the Alerton VisualLogic drawing generator">
-          <figure class="app-shot"><img alt="" loading="lazy"><figcaption class="app-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Project team only</figcaption></figure>
-          <div class="app-body">
-            <p class="app-status private"><span class="dot pending" aria-hidden="true"></span>Private project tool</p>
-            <h3>Alerton VisualLogic Generator</h3>
-            <p>Builds Alerton VisualLogic control drawings (.vsdx) from a short form: pick the equipment and VLC controllers, map the I/O channels, tick the sequence and alarm options, and download a documented drawing.</p>
-            <p class="app-tech">Google Apps Script, JavaScript, Alerton VisualLogic</p>
-            <a class="btn btn-line" href="#contact" data-ask="Alerton VisualLogic Generator">Ask for a walkthrough</a>
-          </div>
-        </article>
-        <article class="app app-private app-wide" data-photo="app-pmp-prep" data-alt="Screenshot of the PMP Exam Prep app home screen">
-          <figure class="app-shot"><img alt="" loading="lazy"><figcaption class="app-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Personal use only</figcaption></figure>
-          <div class="app-body">
-            <p class="app-status private"><span class="dot pending" aria-hidden="true"></span>Private study app</p>
-            <h3>PMP Exam Prep</h3>
-            <p>The app I built to prepare for my own PMP exam: 1,581 practice questions across 10 mock exams, an exam-pace timer, and custom sessions filtered by domain and by predictive, agile or hybrid approach. It saves answers and bookmarks, tracks progress on a dashboard, and explains questions with AI on demand.</p>
-            <p class="app-tech">Google Apps Script, Google Sheets, Claude API</p>
-            <a class="btn btn-line" href="#contact" data-ask="PMP Exam Prep app">Ask for a walkthrough</a>
-          </div>
-        </article>
-      </div>
-      <h3 class="subhead" id="tools-head">More tools from my projects</h3>
-      <table class="tools">
-        <thead><tr><th scope="col">Tool</th><th scope="col">What it does</th><th scope="col">Area</th></tr></thead>
-        <tbody id="tools-body">
-          <tr><td class="t-name">AI-assisted SEQ and BOQ review</td><td>Combines AI with rule-based checks to review sequences of operation and bills of quantities.</td><td class="t-scale">Multi-parcel reviews at KAFD</td></tr>
-          <tr><td class="t-name">Alerton to Niagara graphics converter</td><td>Converts Alerton Compass .dvtx displays into Niagara .px graphics.</td><td class="t-scale">KAFD graphics migration</td></tr>
-          <tr><td class="t-name">Point-naming compliance checker</td><td>Checks BACnet point names against the project's master naming convention.</td><td class="t-scale">15,339 records in one parcel</td></tr>
-        </tbody>
-      </table>
-      <p class="tools-more"><a class="btn btn-line" id="tools-hub" href="https://script.google.com/macros/s/AKfycby-eXTtRmtSANs6RhXNKge28mqydNLKMsjGfY71a9M1Enlt8Ok8imIAqnb-yZguAWbytw/exec" target="_blank" rel="noopener">See all my tools</a> <span class="tools-note" id="tools-note"></span></p>
-      <script>
-      /* Tools table syncs itself from the Mohamed Zakaria Tools hub (public team tools only). If the hub can't be reached, the rows above stay as they are. */
-      (function () {
-        var HUB = 'https://script.google.com/macros/s/AKfycby-eXTtRmtSANs6RhXNKge28mqydNLKMsjGfY71a9M1Enlt8Ok8imIAqnb-yZguAWbytw/exec';
-        var ORDER = ['BMS', 'DMS', 'Production', 'PMP', 'Games'];
-        function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-        window.mzTools = function (d) {
-          if (!d || !d.tools || !d.tools.length) return;
-          var list = d.tools.slice().sort(function (a, b) { return ORDER.indexOf(a.cat) - ORDER.indexOf(b.cat); });
-          var rows = list.map(function (t) {
-            var name = t.url ? '<a href="' + esc(t.url) + '" target="_blank" rel="noopener">' + esc(t.name) + '</a>' : esc(t.name);
-            return '<tr class="live"><td class="t-name">' + name + '</td><td>' + esc(t.desc) + '</td><td class="t-scale">' + esc(t.cat) + '</td></tr>';
-          }).join('');
-          var body = document.getElementById('tools-body');
-          body.insertAdjacentHTML('afterbegin', rows);
-          var n = body.querySelectorAll('tr').length;
-          document.getElementById('tools-head').textContent = 'More tools from my projects (' + n + ')';
-          document.getElementById('tools-note').textContent = 'Live list from my tools hub. Team tools need a sign-in.';
-        };
-        var s = document.createElement('script');
-        s.src = HUB + '?tools=1&cb=mzTools';
-        s.async = true;
-        document.body.appendChild(s);
-      })();
-      </script>
-    </div>
-  </section>
+  <section class="section tools-pills" id="tools">
+<div class="wrap">
+<h2>Tools I've built</h2>
+<p class="intro tools-intro" id="toolsIntro">All 20 tools — tap a tool to open it. Private tools: ask for a walkthrough.</p>
+<div class="tool-group">
+<h3 class="tool-cat">Commissioning</h3>
+<div class="tool-pills">
+<a class="tool-pill" href="https://script.google.com/macros/s/AKfycbzFG1fSv6OUopdmR6pehbYgLnt4Hiihb7rqBtuK8EgOIC79WbSt8uatVWSHSzDmEY1Z/exec" target="_blank" rel="noopener">PX commissioning pack generator</a>
+<a class="tool-pill tool-pill--private" href="#contact" data-ask="PX point extractor">PX point extractor</a>
+<a class="tool-pill" href="https://script.google.com/macros/s/AKfycbx5q9Ah0qqXI4HckSNSDQ-Oh9uoOt9BJkkOCymOvKHR6XQRRTpvJTMg0YRFEvZoweHe/exec" target="_blank" rel="noopener">Commissioning test runner</a>
+</div>
+</div>
+<div class="tool-group">
+<h3 class="tool-cat">Design &amp; engineering</h3>
+<div class="tool-pills">
+<a class="tool-pill tool-pill--private" href="#contact" data-ask="VSDX generator">VSDX generator</a>
+<a class="tool-pill" href="https://script.google.com/macros/s/AKfycby-eXTtRmtSANs6RhXNKge28mqydNLKMsjGfY71a9M1Enlt8Ok8imIAqnb-yZguAWbytw/exec?page=logic" target="_blank" rel="noopener">Quick point list &amp; sequence</a>
+<a class="tool-pill" href="https://script.google.com/macros/s/AKfycby-eXTtRmtSANs6RhXNKge28mqydNLKMsjGfY71a9M1Enlt8Ok8imIAqnb-yZguAWbytw/exec?page=io" target="_blank" rel="noopener">VLC/DDC I/O calculator</a>
+<a class="tool-pill tool-pill--private" href="#contact" data-ask="BACnet BOG Converter">BACnet BOG Converter</a>
+<a class="tool-pill tool-pill--private" href="#contact" data-ask="Alerton to Niagara graphics converter">Alerton to Niagara graphics converter</a>
+<a class="tool-pill tool-pill--private" href="#contact" data-ask="AI-assisted SEQ and BOQ review">AI-assisted SEQ and BOQ review</a>
+<a class="tool-pill tool-pill--private" href="#contact" data-ask="Point-naming compliance checker">Point-naming compliance checker</a>
+</div>
+</div>
+<div class="tool-group">
+<h3 class="tool-cat">Operations</h3>
+<div class="tool-pills">
+<a class="tool-pill" href="https://script.google.com/macros/s/AKfycbw9VKMmysgcqxZHf8WJQsROAvTI7yQsb38m3W453y-BafBfRzp5ff1LoVLMTX8-X1lN/exec" target="_blank" rel="noopener">KAFD snag dashboard</a>
+<a class="tool-pill" href="https://script.google.com/macros/s/AKfycby-eXTtRmtSANs6RhXNKge28mqydNLKMsjGfY71a9M1Enlt8Ok8imIAqnb-yZguAWbytw/exec?page=alarm" target="_blank" rel="noopener">Alarm flood analyzer</a>
+<a class="tool-pill" href="https://script.google.com/macros/s/AKfycby-eXTtRmtSANs6RhXNKge28mqydNLKMsjGfY71a9M1Enlt8Ok8imIAqnb-yZguAWbytw/exec?page=energy" target="_blank" rel="noopener">Energy waste finder</a>
+</div>
+</div>
+<div class="tool-group">
+<h3 class="tool-cat">Smart metering</h3>
+<div class="tool-pills">
+<a class="tool-pill" href="https://script.google.com/macros/s/AKfycby-eXTtRmtSANs6RhXNKge28mqydNLKMsjGfY71a9M1Enlt8Ok8imIAqnb-yZguAWbytw/exec?page=meter" target="_blank" rel="noopener">CBMS energy metering check</a>
+<a class="tool-pill" href="https://script.google.com/macros/s/AKfycby-eXTtRmtSANs6RhXNKge28mqydNLKMsjGfY71a9M1Enlt8Ok8imIAqnb-yZguAWbytw/exec?page=stskb" target="_blank" rel="noopener">STS meter knowledge base</a>
+<a class="tool-pill" href="https://script.google.com/macros/s/AKfycby-eXTtRmtSANs6RhXNKge28mqydNLKMsjGfY71a9M1Enlt8Ok8imIAqnb-yZguAWbytw/exec?page=tariff" target="_blank" rel="noopener">Tariff and credit calculator</a>
+<a class="tool-pill" href="https://script.google.com/macros/s/AKfycby-eXTtRmtSANs6RhXNKge28mqydNLKMsjGfY71a9M1Enlt8Ok8imIAqnb-yZguAWbytw/exec?page=ststrack" target="_blank" rel="noopener">Production and test tracker</a>
+</div>
+</div>
+<div class="tool-group">
+<h3 class="tool-cat">Training &amp; personal</h3>
+<div class="tool-pills">
+<a class="tool-pill" href="https://script.google.com/macros/s/AKfycbyG-lEKMEShTueixVT7Rfb2MfrzRAfCwXLwYZ6_STuB0dvF2Cw40m-pNpAgO1LpEqVCrw/exec" target="_blank" rel="noopener">Smart Buildings Training Lab</a>
+<a class="tool-pill" href="https://script.google.com/macros/s/AKfycby-eXTtRmtSANs6RhXNKge28mqydNLKMsjGfY71a9M1Enlt8Ok8imIAqnb-yZguAWbytw/exec?page=career" target="_blank" rel="noopener">Career game</a>
+<a class="tool-pill tool-pill--private" href="#contact" data-ask="PMP Exam Prep">PMP Exam Prep</a>
+</div>
+</div>
+</div>
 
+<script>
+/* Tool pills sync live from the Mohamed Zakaria Tools hub (public team tools only).
+   Private tools stay below with "ask for a walkthrough". If the hub can't be reached, the list above stays as it is. */
+(function () {
+  var HUB = 'https://script.google.com/macros/s/AKfycby-eXTtRmtSANs6RhXNKge28mqydNLKMsjGfY71a9M1Enlt8Ok8imIAqnb-yZguAWbytw/exec';
+  var CATS = [['BMS', 'BMS'], ['DMS', 'DMS (smart metering)'], ['Production', 'Production'], ['PMP', 'PMP and projects'], ['Games', 'Games']];
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  window.mzTools = function (d) {
+    if (!d || !d.tools || !d.tools.length) return;
+    var sec = document.getElementById('tools'), groups = sec.querySelectorAll('.tool-group');
+    if (!groups.length) return;
+    var live = {}, SAME = { 'bacnet bog converter': 'xl to bog converter' };
+    d.tools.forEach(function (t) { live[String(t.name).toLowerCase()] = 1; });
+    var priv = [].slice.call(sec.querySelectorAll('.tool-pill--private')).filter(function (a) {
+      var k = String(a.getAttribute('data-ask') || a.textContent).toLowerCase().trim();
+      return !live[k] && !live[SAME[k] || ''];   // skip private pills that are now public team tools
+    }).map(function (a) { return a.outerHTML; });
+    var html = CATS.map(function (c) {
+      var list = d.tools.filter(function (t) { return t.cat === c[0]; });
+      if (!list.length) return '';
+      return '<div class="tool-group"><h3 class="tool-cat">' + c[1] + '</h3><div class="tool-pills">' + list.map(function (t) {
+        return '<a class="tool-pill" href="' + esc(t.url || HUB) + '" target="_blank" rel="noopener" title="' + esc(t.desc) + '">' + esc(t.name) + '</a>';
+      }).join('') + '</div></div>';
+    }).join('');
+    if (priv.length) html += '<div class="tool-group"><h3 class="tool-cat">Private tools (ask for a walkthrough)</h3><div class="tool-pills">' + priv.join('') + '</div></div>';
+    var first = groups[0], box = document.createElement('div');
+    box.innerHTML = html;
+    first.parentNode.insertBefore(box, first);
+    [].forEach.call(groups, function (gEl) { gEl.parentNode.removeChild(gEl); });
+    [].forEach.call(box.querySelectorAll('[data-ask]'), function (a) { a.addEventListener('click', function () { var m = document.querySelector('#contact textarea, #contact [name=message]'); if (m && !m.value) m.value = 'Hi Mohamed, I’d like a walkthrough of the ' + a.getAttribute('data-ask') + '.'; }); });
+    var n = d.tools.length + priv.length;
+    document.getElementById('toolsIntro').innerHTML = 'All ' + n + ' tools, live from my <a href="' + HUB + '" target="_blank" rel="noopener">tools hub</a>. Tap a tool to open it (team tools need a sign-in). Private tools: ask for a walkthrough.';
+  };
+  var s = document.createElement('script'); s.src = HUB + '?tools=1&cb=mzTools'; s.async = true; document.body.appendChild(s);
+})();
+</script>
+</section>
   <section class="section" id="skills">
     <div class="wrap">
       <h2>Skills</h2>
@@ -791,19 +782,7 @@ a:hover{color:#8FCDF2}
     if (!fields.name || !fields.email || !fields.message) { setStatus('Add your name, email and message, then send again.', 'err'); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(fields.email)) { setStatus('Check your email address, then send again.', 'err'); document.getElementById('f-email').focus(); return; }
     if (!GAS) {
-      if (fields.website) { form.reset(); setStatus('Message sent. I’ll reply by email.', 'ok'); return; }
-      submitBtn.disabled = true;
-      setStatus('Sending…', '');
-      fetch('https://formsubmit.co/ajax/' + EMAIL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ name: fields.name, email: fields.email, company: fields.company, message: fields.message, _subject: 'Website message from ' + fields.name + (fields.company ? ' (' + fields.company + ')' : ''), _template: 'table', _captcha: 'false' }) })
-        .then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'failed'); }); })
-        .then(function () { form.reset(); submitBtn.disabled = false; setStatus('Message sent. I’ll reply by email.', 'ok'); })
-        .catch(function () {
-          submitBtn.disabled = false;
-          var body = fields.message + '\n\n' + fields.name + (fields.company ? ', ' + fields.company : '') + '\n' + fields.email;
-          setStatus('The form could not send right now, so your email app will open instead.', 'err');
-          location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Website message from ' + fields.name) + '&body=' + encodeURIComponent(body);
-        });
+      setStatus('This is a preview, so nothing was sent. On the live site this form emails ' + EMAIL + '.', 'err');
       return;
     }
     submitBtn.disabled = true;
