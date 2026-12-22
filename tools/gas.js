@@ -8,10 +8,19 @@
   function call(fn, args, ok, fail, uo) {
     var api = window.MZ_API;
     if (!api) { if (fail) setTimeout(function () { fail(new Error('This tool has no server link.'), uo); }); return; }
+    // Verified-email gate (opt-in per tool page): session token from the
+    // email-code step is sent with every API call; data calls before
+    // verification never reach the server. Other tools are unaffected.
+    var gated = !!window.MZ_VERIFIED_GATE;
+    var tok = window.__tok || (fn === 'vgLogout' ? args[0] : '') || '';
+    if (gated && !tok && fn !== 'vgSendCode' && fn !== 'vgVerifyCode') {
+      if (fail) setTimeout(function () { fail(new Error('Verify your email to continue.'), uo); });
+      return;
+    }
     fetch(api, {
       method: 'POST', redirect: 'follow',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ api: 1, fn: fn, args: args })
+      body: JSON.stringify(gated ? { api: 1, fn: fn, args: args, tok: tok } : { api: 1, fn: fn, args: args })
     }).then(function (r) { return r.text(); }).then(function (t) {
       var d; try { d = JSON.parse(t); } catch (e) { throw new Error('The server sent an unexpected answer.'); }
       if (d && d.ok) { if (ok) ok(d.r, uo); }
