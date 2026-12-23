@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>CCTV | Mohamed Zakaria Tools</title><meta name="viewport" content="width=device-width, initial-scale=1"><!-- GitHub copy of a Mohamed Zakaria Tools page; built by build.py --><script>window.MZ_API="https://script.google.com/macros/s/AKfycby-eXTtRmtSANs6RhXNKge28mqydNLKMsjGfY71a9M1Enlt8Ok8imIAqnb-yZguAWbytw/exec";window.MZ_HOME="../";</script><script src="../gas.js"></script><link rel="icon" href="../photo.jpg"><base target="_top">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--navy:#0b1f3a;--navy2:#132d52;--bg:#f3f5f9;--card:#fff;--tx:#14202f;--mu:#5d6b7d;--bd:#e1e6ee;--ac:#1d6fd6;--acbg:#e7f0fc;--gold:#f2a516;--ok:#13804b;--okbg:#e3f5ea;--warn:#a05a00;--warnbg:#fff2dc;--bad:#b42323;--badbg:#fde8e8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'DM Sans',system-ui,sans-serif;font-size:15px}
+a{color:var(--ac)}
+.topbar{background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px}
+.topbar a{color:#cfe0f7;text-decoration:none;font-size:14px;display:flex;align-items:center;gap:4px}
+.topbar h1{margin:0;font-size:18px;font-weight:500}
+.topbar .sp{flex:1}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 48px}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;margin-bottom:16px}
+.panel h2{margin:0 0 10px;font-size:16px;font-weight:500;display:flex;align-items:center;gap:8px}
+.panel h2 i{color:var(--ac);font-size:20px}
+.muted{color:var(--mu);font-size:13px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.row>label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mu)}
+input,select,textarea{font:inherit;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:#fff;color:var(--tx)}
+input[type=checkbox]{width:auto;padding:0}
+button,.btn{font:inherit;font-weight:500;padding:9px 16px;border-radius:9px;border:1px solid var(--ac);background:var(--ac);color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+button.ghost,.btn.ghost{background:#fff;color:var(--ac)}
+button:disabled{opacity:.5;cursor:default}
+.drop{border:2px dashed #b9c7da;border-radius:12px;padding:22px;text-align:center;color:var(--mu);cursor:pointer;background:#fafcff}
+.drop.over{border-color:var(--ac);background:var(--acbg)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.kpi .l{font-size:12px;color:var(--mu)}
+.kpi .v{font-size:24px;font-weight:700;margin-top:4px}
+.kpi.bad .v{color:var(--bad)}.kpi.warn .v{color:var(--warn)}.kpi.ok .v{color:var(--ok)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{background:#f7f9fc;font-weight:500;color:var(--mu);position:sticky;top:0}
+.tbl{max-height:460px;overflow:auto;border:1px solid var(--bd);border-radius:10px}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:6px;font-weight:500}
+.pill.bad{background:var(--badbg);color:var(--bad)}.pill.warn{background:var(--warnbg);color:var(--warn)}.pill.ok{background:var(--okbg);color:var(--ok)}.pill.info{background:var(--acbg);color:var(--ac)}
+.err{color:var(--bad);font-size:13px;margin-top:6px}
+.hide{display:none!important}
+pre.code{background:#0f1b2d;color:#d8e4f5;font-family:'JetBrains Mono',monospace;font-size:12.5px;padding:14px;border-radius:10px;overflow:auto;white-space:pre}
+.foot{text-align:center;font-size:12px;color:var(--mu);margin-top:28px}
+@media(max-width:600px){.topbar h1{font-size:16px}.wrap{padding:14px 10px 40px}}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{background:#fff;color:var(--navy);border-color:var(--bd);font-size:13.5px;padding:8px 12px}
+.tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.tabs button i{color:var(--ac)}.tabs button.on i{color:var(--gold)}
+.stdsw{display:flex;gap:0;border:1px solid #2d4a74;border-radius:9px;overflow:hidden}
+.stdsw button{background:transparent;border:0;border-radius:0;color:#cfe0f7;font-size:12.5px;padding:6px 10px}
+.stdsw button.on{background:var(--gold);color:var(--navy)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.g2>.panel{margin-bottom:0}
+.note{font-size:13px;color:var(--mu);line-height:1.55}
+.fx{font-family:'JetBrains Mono',monospace;font-size:12.5px;background:#f4f7fb;border:1px solid var(--bd);border-radius:8px;padding:8px 10px;margin-top:10px;color:#24364d;white-space:pre-wrap}
+.row>label input,.row>label select{min-width:0;width:100%}
+.row>label{flex:1 1 130px}
+.res{margin-top:12px}
+.big{font-size:22px;font-weight:700}
+.et td input,.et td select{width:100%;min-width:64px;padding:5px 6px;font-size:13px}
+.et td.n input{width:74px;min-width:60px}
+.et td.x{width:34px}.et td.x button{padding:4px 8px;background:#fff;color:var(--bad);border-color:var(--bd)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:12px 14px}
+.card .q{font-size:13px;color:var(--mu)}.card .a{font-size:16px;font-weight:700;margin:4px 0;color:var(--navy)}
+.card .s{font-size:11px}
+.qz .opt{display:block;width:100%;text-align:left;background:#fff;color:var(--tx);border-color:var(--bd);margin:6px 0;font-weight:400}
+.qz .opt.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:500}
+.qz .opt.no{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.res-sel{min-width:86px}
+.res-sel.Pass{background:var(--okbg);color:var(--ok)}.res-sel.Fail{background:var(--badbg);color:var(--bad)}.res-sel.NA{background:#eef1f5}
+.sig{border:1px dashed #b9c7da;border-radius:10px;background:#fff;width:100%;height:120px;touch-action:none;display:block}
+.prt{display:none}
+.sv{font-size:12px;color:#cfe0f7}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi .v{font-size:19px}.topbar{flex-wrap:wrap}.topbar .stdsw{order:5;width:100%}.topbar .stdsw button{flex:1}}
+@media print{.topbar,.noprint,.tabs{display:none!important}.panel{break-inside:avoid;border:none;padding:0}body{background:#fff}.prt{display:block}
+ .et td input,.et td select{border:none;padding:0;background:none!important;-webkit-appearance:none;appearance:none}}
+</style>
+<script>
+/* Shared engine for the ELV tools (Fire alarm, CCTV, Access control, PA/VA, Network, Intercom).
+   Each tool page calls ELV.init(cfg). Mohamed Hatem Zakaria, 2026. */
+var ELV = (function () {
+  var C, std, tab, D = {};
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function fm(x, d) { return (isFinite(x) ? +x : 0).toLocaleString('en-US', { maximumFractionDigits: d == null ? 0 : d, minimumFractionDigits: 0 }); }
+  function num(v) { var n = parseFloat(String(v == null ? '' : v).replace(',', '.')); return isFinite(n) ? n : 0; }
+  function user() { try { return JSON.parse(localStorage.getItem('mz_user_v2')) || {}; } catch (e) { return {}; } }
+  function get(k, d) { try { var v = localStorage.getItem('mz_elv_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
+  function put(k, v) { try { localStorage.setItem('mz_elv_' + k, JSON.stringify(v)); } catch (e) {} }
+  function pick(o) { return typeof o === 'function' ? o(std) : (o && (o[std] || o.both)) || o; }
+  function xlsx(name, sheets) {
+    if (typeof XLSX == 'undefined') { alert('Excel library is still loading, try again in a moment.'); return; }
+    var wb = XLSX.utils.book_new();
+    sheets.forEach(function (s) { XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(s[1]), s[0].slice(0, 30)); });
+    XLSX.writeFile(wb, name + '.xlsx');
+  }
+  function readSheet(file, cb) {
+    var r = new FileReader();
+    r.onload = function (e) {
+      try {
+        var wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
+        cb(null, XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: '' }));
+      } catch (x) { cb(x); }
+    };
+    r.readAsArrayBuffer(file);
+  }
+  function col(row, names) {
+    var ks = Object.keys(row);
+    for (var i = 0; i < names.length; i++) for (var j = 0; j < ks.length; j++)
+      if (ks[j].toLowerCase().replace(/[^a-z0-9]/g, '') === names[i]) return row[ks[j]];
+    for (i = 0; i < names.length; i++) for (j = 0; j < ks.length; j++)
+      if (ks[j].toLowerCase().replace(/[^a-z0-9]/g, '').indexOf(names[i]) >= 0) return row[ks[j]];
+    return '';
+  }
+  /* wire inputs inside el: any change re-runs fn and saves values under key */
+  function bind(el, key, fn) {
+    var saved = get('f_' + C.key + '_' + key, {});
+    el.querySelectorAll('[data-k]').forEach(function (i) {
+      if (saved[i.dataset.k] != null) i.value = saved[i.dataset.k];
+      i.addEventListener('input', go); i.addEventListener('change', go);
+    });
+    function go() {
+      var o = {}; el.querySelectorAll('[data-k]').forEach(function (i) { o[i.dataset.k] = i.value; });
+      put('f_' + C.key + '_' + key, o); fn(o);
+    }
+    go();
+  }
+  function v(el, k) { var i = el.querySelector('[data-k="' + k + '"]'); return i ? i.value : ''; }
+  function setv(el, k, val) { var i = el.querySelector('[data-k="' + k + '"]'); if (i) i.value = val; }
+
+  /* ---------- commissioning sheet (shared by all ELV tools) ---------- */
+  function comm(el) {
+    var cf = C.com, key = 'com_' + C.key + '_' + std, s = get(key, null);
+    var types = pick(cf.types), dtests = pick(cf.devTests), sys = pick(cf.sys);
+    if (!s) s = { h: {}, sys: {}, dev: [], sig: {} };
+    var u = user();
+    if (!s.h.tester && u.name) s.h.tester = u.name;
+    if (!s.h.company && u.company) s.h.company = u.company;
+    if (!s.h.date) s.h.date = new Date().toISOString().slice(0, 10);
+    function save() { put(key, s); }
+    var H = [['project', 'Project'], ['area', 'Building / area'], ['ref', cf.refLabel || 'System / panel ref'], ['tester', 'Tested by'], ['company', 'Company'], ['witness', 'Witnessed by'], ['date', 'Date']];
+    var sel = function (val, attr) {
+      return '<select class="res-sel ' + (val === 'N/A' ? 'NA' : val || '') + '" ' + attr + '><option value="">-</option><option' + (val == 'Pass' ? ' selected' : '') + '>Pass</option><option' + (val == 'Fail' ? ' selected' : '') + '>Fail</option><option' + (val == 'N/A' ? ' selected' : '') + '>N/A</option></select>';
+    };
+    var h = '<div class="prt"><h2 style="margin:0">' + esc(C.name) + ' commissioning report</h2><div class="muted">' + esc(C.std[std]) + '</div></div>' +
+      '<div class="panel"><h2><i class="ti ti-file-description"></i> Test details</h2><div class="row">' +
+      H.map(function (f) { return '<label>' + f[1] + '<input data-h="' + f[0] + '" ' + (f[0] == 'date' ? 'type="date" ' : '') + 'value="' + esc(s.h[f[0]] || '') + '"></label>'; }).join('') +
+      '</div></div>' +
+      '<div class="panel"><h2><i class="ti ti-list-check"></i> ' + esc(cf.sysTitle || 'System tests') + '</h2><div class="tbl" style="max-height:none"><table class="et"><tr><th>Test</th><th>Result</th><th>Reading</th><th>Comment</th></tr>' +
+      sys.map(function (t, i) {
+        var r = s.sys[t] || {};
+        return '<tr><td>' + esc(t) + '</td><td>' + sel(r.r, 'data-s="' + i + '" data-f="r"') + '</td><td class="n"><input data-s="' + i + '" data-f="v" value="' + esc(r.v || '') + '"></td><td><input data-s="' + i + '" data-f="c" value="' + esc(r.c || '') + '"></td></tr>';
+      }).join('') + '</table></div><div class="row noprint" style="margin-top:8px"><button class="ghost" id="cAllS"><i class="ti ti-checks"></i> Mark empty as Pass</button></div></div>' +
+      '<div class="panel"><h2><i class="ti ti-cpu"></i> ' + esc(cf.devTitle || 'Devices') + ' <span class="muted" id="cDn"></span></h2>' +
+      '<p class="note noprint">Add one row per ' + esc(cf.devWord || 'device') + ', or import your list from Excel (columns: ' + esc(cf.importCols || 'Tag, Type, Location') + ').</p>' +
+      '<div class="tbl"><table class="et" id="cDt"></table></div>' +
+      '<div class="row noprint" style="margin-top:8px"><button class="ghost" id="cAdd"><i class="ti ti-plus"></i> Add row</button><button class="ghost" id="cImp"><i class="ti ti-upload"></i> Import Excel</button><input type="file" id="cFile" accept=".xlsx,.xls,.csv" class="hide"><button class="ghost" id="cAllD"><i class="ti ti-checks"></i> Mark empty as Pass</button><button class="ghost" id="cClr" style="color:var(--bad)"><i class="ti ti-trash"></i> Clear sheet</button></div></div>' +
+      '<div class="panel"><h2><i class="ti ti-signature"></i> Signatures</h2><div class="g2"><div><div class="muted">Tested by</div><canvas class="sig" id="sg1"></canvas><button class="ghost noprint" data-clr="sg1" style="margin-top:6px">Clear</button></div><div><div class="muted">Witnessed by</div><canvas class="sig" id="sg2"></canvas><button class="ghost noprint" data-clr="sg2" style="margin-top:6px">Clear</button></div></div></div>' +
+      '<div class="kpis" id="cK"></div>' +
+      '<div class="panel noprint"><div class="row"><button id="cSave"><i class="ti ti-cloud-upload"></i> Save to team sheet</button><button class="ghost" id="cPdf"><i class="ti ti-file-type-pdf"></i> PDF report</button><button class="ghost" id="cXl"><i class="ti ti-file-spreadsheet"></i> Excel</button></div><div class="note" id="cMsg" style="margin-top:8px">Your sheet is kept on this device until you clear it. Saving to the team sheet needs you to be signed in.</div></div>';
+    el.innerHTML = h;
+    el.querySelectorAll('[data-h]').forEach(function (i) { i.oninput = function () { s.h[i.dataset.h] = i.value; save(); }; });
+    el.querySelectorAll('[data-s]').forEach(function (i) {
+      i.onchange = i.oninput = function () {
+        var t = sys[+i.dataset.s]; s.sys[t] = s.sys[t] || {}; s.sys[t][i.dataset.f] = i.value;
+        if (i.tagName == 'SELECT') i.className = 'res-sel ' + (i.value == 'N/A' ? 'NA' : i.value);
+        save(); kpi();
+      };
+    });
+    function devTable() {
+      var t = $('cDt');
+      t.innerHTML = '<tr><th>' + esc(cf.tagLabel || 'Tag / address') + '</th><th>Type</th><th>Location</th>' + dtests.map(function (x) { return '<th>' + esc(x) + '</th>'; }).join('') + '<th>Comment</th><th class="noprint"></th></tr>' +
+        s.dev.map(function (d, i) {
+          return '<tr><td><input data-d="' + i + '" data-f="tag" value="' + esc(d.tag || '') + '"></td><td><select data-d="' + i + '" data-f="type">' + types.map(function (ty) { return '<option' + (d.type == ty ? ' selected' : '') + '>' + esc(ty) + '</option>'; }).join('') + '</select></td><td><input data-d="' + i + '" data-f="loc" value="' + esc(d.loc || '') + '"></td>' +
+            dtests.map(function (x, j) { return '<td>' + sel((d.r || [])[j], 'data-d="' + i + '" data-j="' + j + '"') + '</td>'; }).join('') +
+            '<td><input data-d="' + i + '" data-f="c" value="' + esc(d.c || '') + '"></td><td class="x noprint"><button data-del="' + i + '" aria-label="Delete row"><i class="ti ti-x"></i></button></td></tr>';
+        }).join('');
+      t.querySelectorAll('[data-d]').forEach(function (i) {
+        i.onchange = i.oninput = function () {
+          var d = s.dev[+i.dataset.d];
+          if (i.dataset.j != null) { d.r = d.r || []; d.r[+i.dataset.j] = i.value; i.className = 'res-sel ' + (i.value == 'N/A' ? 'NA' : i.value); }
+          else d[i.dataset.f] = i.value;
+          save(); kpi();
+        };
+      });
+      t.querySelectorAll('[data-del]').forEach(function (b) { b.onclick = function () { s.dev.splice(+b.dataset.del, 1); save(); devTable(); kpi(); }; });
+      $('cDn').textContent = s.dev.length ? '(' + s.dev.length + ')' : '';
+    }
+    function stats() {
+      var c = { Pass: 0, Fail: 0, 'N/A': 0, '': 0 };
+      sys.forEach(function (t) { var r = (s.sys[t] || {}).r || ''; c[r] = (c[r] || 0) + 1; });
+      s.dev.forEach(function (d) { dtests.forEach(function (x, j) { var r = (d.r || [])[j] || ''; c[r] = (c[r] || 0) + 1; }); });
+      c.overall = c.Fail ? 'FAILED' : c[''] ? 'INCOMPLETE' : 'PASSED';
+      return c;
+    }
+    function kpi() {
+      var c = stats();
+      $('cK').innerHTML = '<div class="kpi ' + (c.overall == 'PASSED' ? 'ok' : c.overall == 'FAILED' ? 'bad' : 'warn') + '"><div class="l">Overall</div><div class="v">' + c.overall + '</div></div>' +
+        '<div class="kpi ok"><div class="l">Pass</div><div class="v">' + c.Pass + '</div></div><div class="kpi bad"><div class="l">Fail</div><div class="v">' + c.Fail + '</div></div>' +
+        '<div class="kpi"><div class="l">N/A</div><div class="v">' + c['N/A'] + '</div></div><div class="kpi warn"><div class="l">Not tested</div><div class="v">' + c[''] + '</div></div>';
+    }
+    devTable(); kpi();
+    $('cAdd').onclick = function () { var last = s.dev[s.dev.length - 1] || {}; s.dev.push({ type: last.type || types[0], loc: last.loc || '' }); save(); devTable(); kpi(); };
+    $('cAllS').onclick = function () { sys.forEach(function (t) { s.sys[t] = s.sys[t] || {}; if (!s.sys[t].r) s.sys[t].r = 'Pass'; }); save(); comm(el); };
+    $('cAllD').onclick = function () { s.dev.forEach(function (d) { d.r = d.r || []; dtests.forEach(function (x, j) { if (!d.r[j]) d.r[j] = 'Pass'; }); }); save(); devTable(); kpi(); };
+    $('cClr').onclick = function () { if (confirmClear()) { put(key, null); comm(el); } };
+    function confirmClear() { var b = $('cClr'); if (b.dataset.sure) return true; b.dataset.sure = 1; b.innerHTML = '<i class="ti ti-alert-triangle"></i> Tap again to clear'; setTimeout(function () { if (b) { delete b.dataset.sure; b.innerHTML = '<i class="ti ti-trash"></i> Clear sheet'; } }, 3000); return false; }
+    $('cImp').onclick = function () { $('cFile').click(); };
+    $('cFile').onchange = function () {
+      var f = this.files[0]; if (!f) return;
+      readSheet(f, function (err, rows) {
+        if (err) { $('cMsg').textContent = 'Could not read that file.'; return; }
+        var n = 0;
+        rows.forEach(function (r) {
+          var tag = col(r, cf.tagCols || ['tag', 'address', 'addr', 'device', 'id', 'name']);
+          if (!String(tag).trim()) return;
+          var ty = String(col(r, ['type', 'devicetype', 'kind']) || ''), m = types.filter(function (x) { return x.toLowerCase() == ty.toLowerCase(); })[0] ||
+            types.filter(function (x) { return ty && x.toLowerCase().indexOf(ty.toLowerCase().split(' ')[0]) >= 0; })[0] || types[0];
+          s.dev.push({ tag: String(tag), type: m, loc: String(col(r, ['location', 'loc', 'room', 'area', 'text', 'description']) || '') }); n++;
+        });
+        save(); devTable(); kpi(); $('cMsg').textContent = n + ' rows imported.';
+      });
+      this.value = '';
+    };
+    /* signatures */
+    ['sg1', 'sg2'].forEach(function (id) {
+      var c = $(id), x = c.getContext('2d'), down = false;
+      function size() { var r = c.getBoundingClientRect(); c.width = r.width * 2; c.height = r.height * 2; x.scale(2, 2); x.lineWidth = 2; x.lineCap = 'round'; x.strokeStyle = '#0b1f3a';
+        if (s.sig[id]) { var im = new Image(); im.onload = function () { x.drawImage(im, 0, 0, r.width, r.height); }; im.src = s.sig[id]; } }
+      size();
+      function p(e) { var r = c.getBoundingClientRect(), t = e.touches ? e.touches[0] : e; return [t.clientX - r.left, t.clientY - r.top]; }
+      function st(e) { down = true; var q = p(e); x.beginPath(); x.moveTo(q[0], q[1]); e.preventDefault(); }
+      function mv(e) { if (!down) return; var q = p(e); x.lineTo(q[0], q[1]); x.stroke(); e.preventDefault(); }
+      function en() { if (!down) return; down = false; s.sig[id] = c.toDataURL('image/png'); save(); }
+      c.addEventListener('pointerdown', st); c.addEventListener('pointermove', mv); window.addEventListener('pointerup', en);
+    });
+    el.querySelectorAll('[data-clr]').forEach(function (b) { b.onclick = function () { var c = $(b.dataset.clr); c.getContext('2d').clearRect(0, 0, c.width, c.height); delete s.sig[b.dataset.clr]; save(); }; });
+    function rows() {
+      var out = [];
+      sys.forEach(function (t) { var r = s.sys[t] || {}; out.push([cf.sysTitle || 'System tests', t, '', r.r || '', r.v || '', r.c || '']); });
+      s.dev.forEach(function (d) { dtests.forEach(function (x, j) { out.push([d.type || '', (d.tag || '') + (d.loc ? ' - ' + d.loc : ''), x, (d.r || [])[j] || '', '', d.c || '']); }); });
+      return out;
+    }
+    $('cXl').onclick = function () {
+      var c = stats();
+      xlsx(C.name + ' commissioning - ' + (s.h.ref || s.h.project || 'sheet'), [['Commissioning', [[C.name + ' commissioning', C.std[std]]].concat(H.map(function (f) { return [f[1], s.h[f[0]] || '']; })).concat([['Overall', c.overall], [], ['Group', 'Item', 'Test', 'Result', 'Reading', 'Comment']]).concat(rows())]]);
+    };
+    $('cPdf').onclick = function () { $('cMsg').textContent = 'In the print window choose "Save as PDF".'; setTimeout(function () { window.print(); }, 200); };
+    $('cSave').onclick = function () {
+      var u = user(), m = $('cMsg');
+      if (!u.email || !u.tok) { m.innerHTML = '<span class="err">Sign in first (refresh the page and enter your email code), then save.</span>'; return; }
+      if (!s.h.tester || !(s.h.ref || s.h.project)) { m.innerHTML = '<span class="err">Fill in the project or system ref, and the tester name.</span>'; return; }
+      var c = stats();
+      if (typeof google == 'undefined' || !google.script) { m.textContent = 'Saving is not available here.'; return; }
+      m.textContent = 'Saving...'; $('cSave').disabled = true;
+      google.script.run.withSuccessHandler(function (r) {
+        $('cSave').disabled = false;
+        m.innerHTML = r && r.ok ? '<span style="color:var(--ok)"><i class="ti ti-check"></i> Saved ' + r.rows + ' rows to the team sheet. Overall: ' + esc(c.overall) + '</span>' : '<span class="err">' + esc((r && r.msg) || 'Could not save.') + '</span>';
+      }).withFailureHandler(function (e) { $('cSave').disabled = false; var t = String(e.message || e); m.innerHTML = '<span class="err">' + esc(/Not allowed|not a function|not found/i.test(t) ? 'Saving to the team sheet is not switched on yet. Use PDF or Excel for now; your sheet stays on this device.' : t) + '</span>'; })
+        .elvLog(C.name, { std: C.std[std], head: s.h, overall: c.overall, rows: rows() }, u.email, u.tok);
+    };
+  }
+
+  /* ---------- training: key number cards + quiz ---------- */
+  function train(el) {
+    var all = C.cards.filter(function (c) { return c.s == '*' || c.s == (std == 'nfpa' ? 'n' : 'b'); });
+    var best = get('quiz_' + C.key + '_' + std, null);
+    el.innerHTML = '<div class="panel"><h2><i class="ti ti-help-hexagon"></i> Quiz</h2><p class="note">10 questions from the cards below (' + esc(C.std[std]) + '). ' + (best != null ? 'Your best: <b>' + best + ' / 10</b>.' : '') + '</p><div id="qz" class="qz"><button id="qGo"><i class="ti ti-player-play"></i> Start quiz</button></div></div>' +
+      '<div class="panel"><h2><i class="ti ti-cards"></i> Key numbers and rules <span class="muted">(' + all.length + ')</span></h2><input id="cq" placeholder="Search the cards" style="width:100%;margin-bottom:10px"><div class="cards" id="cds"></div><p class="note" style="margin-top:10px">Quick reference for site work. Always confirm against the current edition of the standard, the project specification and the manufacturer listing.</p></div>';
+    function draw(f) {
+      $('cds').innerHTML = all.filter(function (c) { return !f || (c.q + ' ' + c.a + ' ' + (c.n || '')).toLowerCase().indexOf(f) >= 0; }).map(function (c) {
+        return '<div class="card"><div class="q">' + esc(c.q) + '</div><div class="a">' + esc(c.a) + '</div>' + (c.n ? '<div class="note">' + esc(c.n) + '</div>' : '') + '<span class="pill ' + (c.s == '*' ? 'info' : c.s == 'n' ? 'warn' : 'ok') + ' s">' + (c.s == '*' ? 'Both' : c.s == 'n' ? 'NFPA / SBC' : 'BS / EN') + '</span></div>';
+      }).join('');
+    }
+    draw(''); $('cq').oninput = function () { draw(this.value.toLowerCase().trim()); };
+    $('qGo').onclick = start;
+    function start() {
+      var qs = all.filter(function (c) { return c.w && c.w.length >= 2; }).sort(function () { return Math.random() - 0.5; }).slice(0, 10), i = 0, sc = 0;
+      function show() {
+        if (i >= qs.length) {
+          if (best == null || sc > best) { best = sc; put('quiz_' + C.key + '_' + std, sc); }
+          $('qz').innerHTML = '<div class="big">' + sc + ' / ' + qs.length + '</div><p class="note">' + (sc >= 8 ? 'Strong. You know the numbers.' : sc >= 5 ? 'Good. Review the cards you missed.' : 'Keep going. Read the cards and try again.') + '</p><button id="qGo"><i class="ti ti-refresh"></i> Try again</button>';
+          $('qGo').onclick = start; return;
+        }
+        var q = qs[i], opts = [q.a].concat(q.w.slice(0, 3)).sort(function () { return Math.random() - 0.5; });
+        $('qz').innerHTML = '<div class="muted">Question ' + (i + 1) + ' of ' + qs.length + ' · score ' + sc + '</div><p style="font-weight:500;margin:8px 0">' + esc(q.q) + '</p>' +
+          opts.map(function (o, k) { return '<button class="opt" data-o="' + k + '">' + esc(o) + '</button>'; }).join('') + '<div id="qf" class="note" aria-live="polite"></div>';
+        $('qz').querySelectorAll('.opt').forEach(function (b) {
+          b.onclick = function () {
+            if ($('qz').dataset.done == i) return; $('qz').dataset.done = i;
+            var ok = opts[+b.dataset.o] === q.a; if (ok) sc++;
+            $('qz').querySelectorAll('.opt').forEach(function (x) { if (opts[+x.dataset.o] === q.a) x.classList.add('ok'); });
+            if (!ok) b.classList.add('no');
+            $('qf').innerHTML = (ok ? '<b style="color:var(--ok)">Correct.</b> ' : '<b style="color:var(--bad)">Not quite.</b> ') + esc(q.n || ('Answer: ' + q.a)) + '<br><button style="margin-top:8px" id="qN">Next <i class="ti ti-arrow-right"></i></button>';
+            $('qN').onclick = function () { i++; show(); };
+          };
+        });
+      }
+      show();
+    }
+  }
+
+
+  /* ---------- building blocks: calculator form (+ optional editable table) and Excel list check ---------- */
+  function kp(list) { return (list || []).map(function (k) { return '<div class="kpi ' + (k[2] || '') + '"><div class="l">' + esc(k[0]) + '</div><div class="v">' + esc(k[1]) + '</div></div>'; }).join(''); }
+  function msgs(r) { return (r.bad || []).map(function (x) { return '<div class="err"><i class="ti ti-alert-triangle"></i> ' + esc(x) + '</div>'; }).join('') + (r.ok && !(r.bad || []).length ? '<div style="color:var(--ok);font-size:13px"><i class="ti ti-check"></i> ' + esc(r.ok) + '</div>' : ''); }
+  function field(f) {
+    if (f[3]) return '<label>' + esc(f[1]) + '<select data-k="' + f[0] + '">' + f[3].map(function (o) { return '<option value="' + esc(o[0]) + '"' + (String(o[0]) == String(f[2]) ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select></label>';
+    return '<label>' + esc(f[1]) + '<input data-k="' + f[0] + '" ' + (typeof f[2] == 'number' ? 'type="number" step="any" min="0" ' : '') + 'value="' + esc(f[2]) + '"></label>';
+  }
+  function form(par, c) {
+    var d = document.createElement('div'); d.className = 'panel'; par.appendChild(d);
+    d.innerHTML = '<h2><i class="ti ' + c.icon + '"></i> ' + esc(c.title) + '</h2>' + (c.note ? '<p class="note">' + esc(c.note) + '</p>' : '') +
+      (c.cols ? '<div class="tbl" style="max-height:420px"><table class="et"></table></div><div class="row noprint" style="margin:8px 0 12px"><button class="ghost" data-add><i class="ti ti-plus"></i> Add row</button><button class="ghost" data-ex><i class="ti ti-restore"></i> Example values</button><button class="ghost" data-xl><i class="ti ti-file-spreadsheet"></i> Excel</button></div>' : '') +
+      '<div class="row" data-f>' + (c.fields || []).map(field).join('') + '</div><div class="kpis res" data-kp></div><div data-ms aria-live="polite"></div><div class="fx" data-fx></div>';
+    var q = function (x) { return d.querySelector(x); }, o = {}, rows = null, rk = 'rows_' + C.key + '_' + c.key, last = {};
+    function fresh() { return c.def.map(function (r) { var x = {}; c.cols.forEach(function (k, i) { x[k[0]] = r[i]; }); return x; }); }
+    function run() {
+      var r = last = c.run(o, rows) || {};
+      q('[data-kp]').innerHTML = kp(r.k); q('[data-ms]').innerHTML = msgs(r);
+      q('[data-fx]').textContent = r.fx || ''; q('[data-fx]').style.display = r.fx ? '' : 'none';
+    }
+    function draw() {
+      var t = q('table');
+      t.innerHTML = '<tr>' + c.cols.map(function (k) { return '<th>' + esc(k[1]) + '</th>'; }).join('') + '<th class="noprint"></th></tr>' + rows.map(function (r, i) {
+        return '<tr>' + c.cols.map(function (k) {
+          var val = r[k[0]];
+          return '<td' + (k[2] == 'n' ? ' class="n"' : '') + '>' + (k[3] ? '<select data-r="' + i + '" data-c="' + k[0] + '">' + k[3].map(function (op) { return '<option' + (op == val ? ' selected' : '') + '>' + esc(op) + '</option>'; }).join('') + '</select>'
+            : '<input data-r="' + i + '" data-c="' + k[0] + '" ' + (k[2] == 'n' ? 'type="number" step="any" min="0" ' : '') + 'value="' + esc(val) + '">') + '</td>';
+        }).join('') + '<td class="x noprint"><button data-x="' + i + '" aria-label="Delete row"><i class="ti ti-x"></i></button></td></tr>';
+      }).join('');
+      t.querySelectorAll('[data-r]').forEach(function (e) { e.oninput = e.onchange = function () { rows[+e.dataset.r][e.dataset.c] = e.value; put(rk, rows); run(); }; });
+      t.querySelectorAll('[data-x]').forEach(function (b) { b.onclick = function () { rows.splice(+b.dataset.x, 1); put(rk, rows); draw(); run(); }; });
+    }
+    if (c.cols) {
+      rows = get(rk, null) || fresh(); draw();
+      q('[data-add]').onclick = function () { var l = rows[rows.length - 1], x = {}; if (l) for (var k in l) x[k] = l[k]; else x = fresh()[0]; rows.push(x); put(rk, rows); draw(); run(); };
+      q('[data-ex]').onclick = function () { rows = fresh(); put(rk, rows); draw(); run(); };
+      q('[data-xl]').onclick = function () { xlsx(c.title, [[c.title, [c.cols.map(function (k) { return k[1]; })].concat(rows.map(function (r) { return c.cols.map(function (k) { return k[2] == 'n' ? num(r[k[0]]) : r[k[0]]; }); }))], ['Result', (last.k || []).map(function (k) { return [k[0], k[1]]; }).concat((last.bad || []).map(function (b) { return ['Check', b]; }))]]); };
+    }
+    bind(q('[data-f]'), c.key + (c.byStd ? '_' + std : ''), function (v) { o = v; run(); });
+    return d;
+  }
+  function tableHtml(t) { return '<h3 style="font-size:14px">' + esc(t[0]) + '</h3><div class="tbl" style="max-height:280px"><table><tr>' + t[1].map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr>' + t[2].map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div>'; }
+  /* c: {title, note, fields, tpl: [header, rows...], check(rows, o) -> {k, issues:[[issue, where]], tables:[[title, head, rows]]}} */
+  function listCheck(par, c) {
+    var d = document.createElement('div'); d.className = 'panel'; par.appendChild(d);
+    d.innerHTML = '<h2><i class="ti ti-file-search"></i> ' + esc(c.title) + '</h2><p class="note">' + esc(c.note) + ' Columns: ' + esc(c.tpl[0].join(', ')) + '.</p><div class="row" data-f>' + (c.fields || []).map(field).join('') + '</div>' +
+      '<div class="drop" style="margin-top:10px" role="button" tabindex="0"><i class="ti ti-upload" style="font-size:26px"></i><br>Drop the Excel file here or tap to choose</div><input type="file" accept=".xlsx,.xls,.csv" class="hide">' +
+      '<div class="row" style="margin-top:8px"><button class="ghost" data-tp><i class="ti ti-download"></i> Template</button><button class="ghost" data-dm><i class="ti ti-player-play"></i> Try the example</button></div><div class="res" data-out aria-live="polite"></div>';
+    var q = function (x) { return d.querySelector(x); }, o = {}, data = null, drop = q('.drop'), file = q('input[type=file]');
+    function show() {
+      if (!data) return;
+      var r = c.check(data, o), n = r.issues.length;
+      q('[data-out]').innerHTML = '<div class="kpis">' + kp((r.k || []).concat([['Issues', n, n ? 'bad' : 'ok']])) + '</div>' + (n ? tableHtml(['Issues', ['Issue', 'Where'], r.issues]) : '<p style="color:var(--ok)"><i class="ti ti-check"></i> No issues found.</p>') + (r.tables || []).map(tableHtml).join('') +
+        '<div class="row" style="margin-top:8px"><button class="ghost" data-rx><i class="ti ti-file-spreadsheet"></i> Excel report</button></div>';
+      q('[data-rx]').onclick = function () { xlsx(c.title, [['Issues', [['Issue', 'Where']].concat(r.issues)]].concat((r.tables || []).map(function (t) { return [t[0], [t[1]].concat(t[2])]; }))); };
+    }
+    function load(f) { readSheet(f, function (err, rows) { if (err || !rows.length) { data = null; q('[data-out]').innerHTML = '<div class="err">Could not read that file. Use the template columns.</div>'; return; } data = rows; show(); }); }
+    drop.onclick = function () { file.click(); };
+    drop.onkeydown = function (e) { if (e.key == 'Enter' || e.key == ' ') { e.preventDefault(); file.click(); } };
+    drop.ondragover = function (e) { e.preventDefault(); drop.classList.add('over'); };
+    drop.ondragleave = function () { drop.classList.remove('over'); };
+    drop.ondrop = function (e) { e.preventDefault(); drop.classList.remove('over'); if (e.dataTransfer.files[0]) load(e.dataTransfer.files[0]); };
+    file.onchange = function () { if (this.files[0]) load(this.files[0]); this.value = ''; };
+    q('[data-tp]').onclick = function () { xlsx(c.title + ' template', [['List', c.tpl]]); };
+    q('[data-dm]').onclick = function () { data = c.tpl.slice(1).map(function (r) { var x = {}; c.tpl[0].forEach(function (h, i) { x[h] = r[i]; }); return x; }); show(); };
+    bind(q('[data-f]'), 'lc', function (v) { o = v; show(); });
+  }
+  function group(par) { var g = document.createElement('div'); g.className = 'g2'; g.style.marginBottom = '16px'; par.appendChild(g); return g; }
+  function yes(x) { return /^(y|yes|1|true|x)$/i.test(String(x).trim()); }
+
+  var TABS = [['calc', 'Calculators', 'ti-calculator'], ['design', 'Design check', 'ti-ruler-measure'], ['com', 'Commissioning', 'ti-clipboard-check'], ['train', 'Training + quiz', 'ti-school']];
+  function render() {
+    $('tabs').innerHTML = TABS.map(function (t) { return '<button data-t="' + t[0] + '" class="' + (t[0] == tab ? 'on' : '') + '"><i class="ti ' + t[2] + '"></i> ' + t[1] + '</button>'; }).join('');
+    $('tabs').querySelectorAll('button').forEach(function (b) { b.onclick = function () { tab = b.dataset.t; put('tab_' + C.key, tab); render(); }; });
+    var m = $('main'); m.innerHTML = '';
+    if (tab == 'calc') C.calc(m, std); else if (tab == 'design') C.design(m, std); else if (tab == 'com') comm(m); else train(m);
+    document.querySelectorAll('.stdsw button').forEach(function (b) { b.classList.toggle('on', b.dataset.s == std); });
+  }
+  function init(cfg) {
+    C = cfg; std = get('std', 'nfpa'); tab = get('tab_' + C.key, 'calc');
+    var sw = document.createElement('div'); sw.className = 'stdsw';
+    sw.innerHTML = '<button data-s="nfpa">' + esc(C.std.nfpa) + '</button><button data-s="bs">' + esc(C.std.bs) + '</button>';
+    sw.querySelectorAll('button').forEach(function (b) { b.onclick = function () { std = b.dataset.s; put('std', std); render(); }; });
+    $('sv').replaceWith(sw);
+    render();
+  }
+  return { init: init, esc: esc, fm: fm, num: num, bind: bind, v: v, setv: setv, xlsx: xlsx, readSheet: readSheet, col: col, form: form, listCheck: listCheck, group: group, yes: yes, get: get, put: put, std: function () { return std; } };
+})();
+</script>
+
+</head><body>
+<div class="topbar"><a href="../"><i class="ti ti-arrow-left"></i> All tools</a><span class="sp"></span><h1><i class="ti ti-device-cctv"></i> CCTV</h1><span class="sp"></span><span class="sv" id="sv"></span></div>
+<div class="wrap">
+  <div class="tabs" id="tabs"></div>
+  <div id="main"></div>
+  <p class="foot">Developed by Mohamed Hatem Zakaria · Smart Buildings PM · © 2026<br>Quick design aid. Final design must follow the current standard edition, the project specification and the manufacturer data.</p>
+</div>
+<script>
+(function () {
+  var E = ELV, fm = E.fm, n = E.num;
+  var MP = { '2 MP (1080p)': [1920, 4], '4 MP': [2560, 8], '5 MP': [2592, 10], '8 MP (4K)': [3840, 16] };
+  var CODEC = { 'H.264': 1, 'H.265': 0.5, 'H.265+ / smart': 0.3 };
+  var SENS = [['4.8', '1/3" (4.8 mm)'], ['5.4', '1/2.8" (5.4 mm)'], ['6.4', '1/2" (6.4 mm)'], ['7.2', '1/1.8" (7.2 mm)'], ['10.7', '1/1.2" (10.7 mm)']];
+  var DORI = [['Identify', 250], ['Recognise', 125], ['Observe', 62.5], ['Detect', 25]];
+  function rate(mp, codec, fps) { return (MP[mp] || MP['4 MP'])[1] * (CODEC[codec] || 1) * n(fps) / 25; }
+  function calc(m) {
+    E.form(m, { key: 'store', icon: 'ti-database', title: 'NVR storage and bandwidth', note: 'One row per camera group. Bitrate is a typical value for a busy scene, or type your own from the camera data sheet (0 = use typical).',
+      cols: [['g', 'Camera group'], ['q', 'Qty', 'n'], ['mp', 'Resolution', '', Object.keys(MP)], ['c', 'Codec', '', Object.keys(CODEC)], ['f', 'FPS', 'n'], ['b', 'Bitrate Mbps', 'n'], ['r', 'Recording %', 'n']],
+      def: [['Corridors', 40, '4 MP', 'H.265', 15, 0, 100], ['Entrances', 8, '8 MP (4K)', 'H.265', 25, 0, 100], ['Car park', 16, '4 MP', 'H.265', 15, 0, 100]],
+      fields: [['d', 'Retention (days)', 30], ['sp', 'Spare capacity (%)', 20], ['hd', 'Hard disk size (TB)', 10], ['rd', 'RAID', '6', [['0', 'None'], ['5', 'RAID 5 (1 parity disk)'], ['6', 'RAID 6 (2 parity disks)']]]],
+      run: function (o, rows) {
+        var bw = 0, rec = 0, q = 0;
+        rows.forEach(function (r) { var b = n(r.b) || rate(r.mp, r.c, r.f); q += n(r.q); bw += n(r.q) * b; rec += n(r.q) * b * n(r.r) / 100; });
+        var tb = rec * 86400 * n(o.d) / 8 / 1e6, need = tb * (1 + n(o.sp) / 100), use = n(o.hd) * 0.91, disks = use ? Math.ceil(need / use) : 0, par = +o.rd == 5 ? 1 : +o.rd == 6 ? 2 : 0;
+        return { k: [['Cameras', fm(q)], ['Total bandwidth', fm(bw, 1) + ' Mbps'], ['Storage for ' + fm(n(o.d)) + ' days', fm(tb, 1) + ' TB'], ['With spare', fm(need, 1) + ' TB'], ['Disks to fit', disks ? (disks + par) + ' × ' + fm(n(o.hd)) + ' TB' : '-', 'ok']],
+          bad: bw > 700 ? ['Over 700 Mbps: too much for one 1 Gbps link to the recorder. Split across NVRs or use 10 Gbps.'] : [],
+          fx: 'TB = Mbps × 86,400 s × days ÷ 8 ÷ 1,000,000\n   = ' + fm(rec, 1) + ' × 86,400 × ' + fm(n(o.d)) + ' ÷ 8,000,000 = ' + fm(tb, 1) + ' TB\nDisks: ' + disks + ' data + ' + par + ' parity. Formatted capacity taken as 91 % of the label.' };
+      } });
+    var g = E.group(m);
+    E.form(g, { key: 'lens', icon: 'ti-angle', title: 'Lens and field of view', note: 'Scene width and pixel density at the target, checked against the DORI levels of EN 62676-4.',
+      fields: [['s', 'Sensor', '5.4', SENS], ['f', 'Focal length (mm)', 4], ['h', 'Horizontal pixels', 2560], ['d', 'Distance to target (m)', 10], ['w', 'Needed level', '125', DORI.map(function (x) { return [x[1], x[0] + ' (' + x[1] + ' px/m)']; })]],
+      run: function (o) {
+        var s = n(o.s), f = n(o.f), d = n(o.d), h = n(o.h); if (!f || !d) return { bad: ['Enter a focal length and a distance.'] };
+        var a = 2 * Math.atan(s / (2 * f)) * 180 / Math.PI, w = d * s / f, ppm = h / w, lv = DORI.filter(function (x) { return ppm >= x[1]; })[0], mx = h * f / (s * n(o.w)), fn = d * n(o.w) * s / h;
+        return { k: [['View angle', fm(a, 0) + '°'], ['Scene width', fm(w, 1) + ' m'], ['Pixel density', fm(ppm, 0) + ' px/m', ppm >= n(o.w) ? 'ok' : 'bad'], ['Level reached', lv ? lv[0] : 'Below detect', lv ? '' : 'bad'], ['Max distance for level', fm(mx, 1) + ' m']],
+          bad: ppm < n(o.w) ? ['Not enough detail at ' + fm(d, 1) + ' m. Use a lens of at least ' + fm(fn, 1) + ' mm, more pixels, or move the camera closer.'] : [], ok: 'The camera gives the detail you need at this distance.',
+          fx: DORI.map(function (x) { return x[0] + ' up to ' + fm(h * f / (s * x[1]), 1) + ' m'; }).join('\n') };
+      } });
+    E.form(g, { key: 'poe', icon: 'ti-plug-connected', title: 'PoE budget per switch', note: 'Use the maximum power from the data sheet, with IR and heater on.',
+      cols: [['g', 'Camera type'], ['q', 'Qty', 'n'], ['w', 'Max W each', 'n']], def: [['Fixed dome', 16, 9], ['PTZ', 2, 25]],
+      fields: [['b', 'Switch PoE budget (W)', 370], ['p', 'PoE ports on switch', 24], ['l', 'Cable loss allowance (%)', 15], ['sp', 'Spare wanted (%)', 20]],
+      run: function (o, rows) {
+        var w = 0, q = 0, big = 0; rows.forEach(function (r) { w += n(r.q) * n(r.w); q += n(r.q); big = Math.max(big, n(r.w)); });
+        var t = w * (1 + n(o.l) / 100), u = n(o.b) ? t / n(o.b) : 0, sp = n(o.sp) / 100, bad = [];
+        if (u > 1) bad.push('Over the switch PoE budget. Split the cameras or use a bigger PoE switch.'); else if (u > 1 - sp) bad.push('Less than ' + fm(sp * 100) + ' % spare PoE power.');
+        if (q > n(o.p)) bad.push(fm(q) + ' cameras but only ' + fm(n(o.p)) + ' PoE ports.');
+        if (big > 71.3) bad.push('A device needs more than 71.3 W: above PoE Type 4, use a local power supply.');
+        return { k: [['Power needed', fm(t, 0) + ' W'], ['Budget used', fm(u * 100, 0) + ' %', u > 1 ? 'bad' : u > 1 - sp ? 'warn' : 'ok'], ['Ports used', fm(q) + ' of ' + fm(n(o.p)), q > n(o.p) ? 'bad' : 'ok'], ['PoE type for largest', big <= 12.95 ? '802.3af' : big <= 25.5 ? '802.3at' : big <= 71.3 ? '802.3bt' : 'None']], bad: bad, ok: 'Switch has enough PoE power and ports.' };
+      } });
+  }
+  function design(m) {
+    E.listCheck(m, { title: 'CCTV camera schedule check', note: 'Finds duplicate camera names and IP addresses, cable runs over the limit, switches over their ports and pixel density that is too low for the purpose. Pixel density is checked when H pixels, Focal, Sensor and Distance are filled.',
+      fields: [['p', 'PoE ports per switch', 24], ['l', 'Max copper run (m)', 90], ['sp', 'Spare ports wanted (%)', 20]],
+      tpl: [['Camera', 'Type', 'IP', 'Switch', 'Cable m', 'Purpose', 'H pixels', 'Focal', 'Sensor', 'Distance'], ['CAM-001', 'Fixed dome', '10.10.1.11', 'SW-01', 45, 'Recognise', 2560, 4, 5.4, 12], ['CAM-002', 'Bullet', '10.10.1.12', 'SW-01', 104, 'Identify', 2560, 4, 5.4, 15], ['CAM-003', 'Fixed dome', '10.10.1.12', 'SW-01', 60, 'Detect', 2560, 2.8, 5.4, 20], ['CAM-004', 'PTZ', '10.10.1.14', 'SW-02', 70, 'Observe', 1920, 12, 5.4, 40]],
+      check: function (rows, o) {
+        var is = [], nm = {}, ip = {}, sw = {}, ty = {}, c = 0;
+        rows.forEach(function (r, i) {
+          var id = String(E.col(r, ['camera', 'cameraid', 'tag', 'name', 'id'])).trim(); if (!id) return; c++;
+          var a = String(E.col(r, ['ip', 'ipaddress'])).trim(), s = String(E.col(r, ['switch'])).trim() || 'No switch', L = n(E.col(r, ['cablem', 'cable', 'length'])), t = String(E.col(r, ['type'])).trim() || 'Unknown';
+          if (nm[id]) is.push(['Duplicate camera', id + ' (rows ' + nm[id] + ' and ' + (i + 2) + ')']); else nm[id] = i + 2;
+          if (a) { if (ip[a]) is.push(['Duplicate IP', a + ': ' + ip[a] + ' and ' + id]); else ip[a] = id; } else is.push(['No IP address', id]);
+          if (L > n(o.l)) is.push(['Cable too long', id + ': ' + fm(L) + ' m. Use fibre, an extender or a closer switch']);
+          sw[s] = (sw[s] || 0) + 1; ty[t] = (ty[t] || 0) + 1;
+          var h = n(E.col(r, ['hpixels', 'pixels'])), f = n(E.col(r, ['focal'])), se = n(E.col(r, ['sensor'])), d = n(E.col(r, ['distance'])), pu = String(E.col(r, ['purpose'])).toLowerCase().slice(0, 4), nd = DORI.filter(function (x) { return pu && x[0].toLowerCase().slice(0, 4) == pu; })[0];
+          if (h && f && se && d && nd) { var p = h * f / (d * se); if (p < nd[1]) is.push(['Not enough detail', id + ': ' + fm(p, 0) + ' px/m, ' + nd[0].toLowerCase() + ' needs ' + nd[1]]); }
+        });
+        var st = Object.keys(sw).sort().map(function (k) { var u = sw[k] / n(o.p); if (k != 'No switch' && u > 1) is.push(['Switch over ports', k + ': ' + sw[k] + ' cameras']); else if (k != 'No switch' && u > 1 - n(o.sp) / 100) is.push(['Low spare ports', k + ': ' + fm((1 - u) * 100) + ' % spare']); return [k, sw[k], k == 'No switch' ? '-' : fm(u * 100) + ' %']; });
+        return { k: [['Cameras', c], ['Switches', st.filter(function (x) { return x[0] != 'No switch'; }).length]], issues: is, tables: [['Switches', ['Switch', 'Cameras', 'Ports used'], st], ['BOQ by type', ['Type', 'Qty'], Object.keys(ty).sort().map(function (k) { return [k, ty[k]]; })]] };
+      } });
+  }
+  var COM = { refLabel: 'NVR / VMS ref', devWord: 'camera', tagLabel: 'Camera ID', importCols: 'Camera, Type, Location', tagCols: ['camera', 'cameraid', 'tag', 'name', 'id'], sysTitle: 'Recorder and system tests', devTitle: 'Camera tests',
+    sys: ['All cameras online in the VMS', 'Recording runs on every camera', 'Oldest recording matches the required retention (days)', 'Playback and search by date and time', 'Export clip plays on another PC', 'Time sync (NTP) on NVR, cameras and clients', 'Disk / RAID health, and failed-disk alarm', 'Camera loss alarm shows', 'Motion / analytics alarms work', 'User levels tested, default passwords changed', 'Recovery after a power failure', 'UPS run time (min)', 'Alarm link to access control / BMS'],
+    types: ['Fixed dome', 'Bullet', 'PTZ', 'Fisheye / 360', 'Multi-sensor', 'ANPR / LPR', 'Thermal', 'Lift camera'], devTests: ['Day view and focus', 'Night view / IR', 'Name and time on image', 'Recording', 'Matches approved view'] };
+  var CARDS = [
+    { s: '*', q: 'Pixel density to identify a person (DORI)', a: '250 px/m', w: ['125 px/m', '62.5 px/m', '500 px/m'], n: 'DORI levels come from EN / IEC 62676-4.' },
+    { s: '*', q: 'Pixel density to recognise a known person (DORI)', a: '125 px/m', w: ['250 px/m', '62.5 px/m', '25 px/m'] },
+    { s: '*', q: 'Pixel density to observe (DORI)', a: '62.5 px/m', w: ['25 px/m', '125 px/m', '100 px/m'] },
+    { s: '*', q: 'Pixel density to detect that a person is there (DORI)', a: '25 px/m', w: ['10 px/m', '62.5 px/m', '50 px/m'] },
+    { s: '*', q: 'Storage for 1 Mbps recorded for 24 hours', a: 'About 10.8 GB', w: ['About 1.1 GB', 'About 86 GB', 'About 24 GB'], n: '1 Mbps × 86,400 s ÷ 8 = 10,800 MB.' },
+    { s: '*', q: 'H.265 bitrate compared with H.264 at the same quality', a: 'About half', w: ['About the same', 'About double', 'About one tenth'], n: 'Real savings depend on the scene and the camera.' },
+    { s: '*', q: 'Power available at the camera with PoE 802.3af', a: '12.95 W', w: ['15.4 W', '25.5 W', '30 W'], n: 'The switch port supplies 15.4 W; the rest is allowed for cable loss.' },
+    { s: '*', q: 'Power available at the device with PoE+ 802.3at', a: '25.5 W', w: ['30 W', '12.95 W', '51 W'], n: 'The switch port supplies 30 W.' },
+    { s: '*', q: 'Maximum copper Ethernet channel for an IP camera', a: '100 m', w: ['50 m', '150 m', '305 m'], n: '90 m fixed cable plus 10 m of patch cords.' },
+    { s: '*', q: 'What happens to scene width when focal length doubles?', a: 'It halves', w: ['It doubles', 'It stays the same', 'It is four times smaller'], n: 'Pixel density doubles, so you see detail at twice the distance.' },
+    { s: '*', q: 'How many disks can fail in RAID 6 without losing data?', a: '2', w: ['1', '0', '3'], n: 'RAID 5 survives one failed disk.' },
+    { s: '*', q: 'Protocol that keeps camera and recorder clocks the same', a: 'NTP', w: ['SNMP', 'RTSP', 'DHCP'], n: 'Wrong time can make footage useless as evidence.' },
+    { s: '*', q: 'Main ONVIF profiles for video streaming', a: 'Profile S and Profile T', w: ['Profile A and Profile C', 'Profile G and Profile M', 'Profile D and Profile Q'], n: 'T adds H.265. G is for recording; A, C and D are for access control.' },
+    { s: '*', q: 'Which camera feature handles bright doors behind people?', a: 'WDR (wide dynamic range)', w: ['IR cut filter', 'Digital zoom', 'Privacy mask'] },
+    { s: 'b', q: 'Which part of EN 62676 covers CCTV design and application guidance?', a: 'EN 62676-4', w: ['EN 62676-1-1', 'EN 62676-2-1', 'EN 62676-3'] },
+    { s: 'n', q: 'Which NFPA standard covers installing premises security systems, including CCTV?', a: 'NFPA 731', w: ['NFPA 72', 'NFPA 70E', 'NFPA 90A'] },
+    { s: 'n', q: 'Where do you confirm the CCTV retention period in Saudi Arabia?', a: 'Ministry of Interior rules and the project specification', w: ['NFPA 72', 'The camera data sheet', 'SBC 801'], n: 'Confirm the current rule for the building type before you size the storage.' }
+  ];
+  E.init({ key: 'cctv', name: 'CCTV', std: { nfpa: 'Saudi / NFPA 731', bs: 'BS EN 62676' }, calc: calc, design: design, com: COM, cards: CARDS });
+})();
+</script>
+<script>window.MZ_TOOL="CCTV";</script><!-- Mohamed Zakaria tools: shared login screen (email code) and activity logger.
+     Set window.MZ_TOOL = 'Tool name' before including this. Events go to the hub's log (Google Sheet). -->
+<style>
+#mzlg{position:fixed;inset:0;z-index:99999;background:rgba(8,20,38,.92);display:flex;align-items:center;justify-content:center;padding:16px;font-family:'DM Sans',system-ui,sans-serif}
+#mzlg .bx{background:#fff;color:#14202f;border-radius:16px;max-width:380px;width:100%;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+#mzlg h2{margin:0 0 4px;font-size:20px}
+#mzlg p{margin:0 0 16px;color:#5d6b7d;font-size:13px;line-height:1.5}
+#mzlg label{display:block;font-size:12px;color:#5d6b7d;margin:10px 0 4px}
+#mzlg input{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid #d6dde8;border-radius:9px}
+#mzlg button{width:100%;margin-top:16px;font:inherit;font-weight:600;font-size:15px;padding:12px;border:none;border-radius:10px;background:#0b1f3a;color:#fff;cursor:pointer}
+#mzlg .er{color:#b42323;font-size:13px;min-height:18px;margin-top:8px}
+#mzlg .nt{font-size:11px;color:#7b8798;margin-top:12px;line-height:1.4}
+#mzme{position:fixed;right:10px;bottom:10px;z-index:9999;background:#0b1f3a;color:#fff;font:12px 'DM Sans',system-ui,sans-serif;padding:6px 10px;border-radius:20px;display:none;align-items:center;gap:8px;opacity:.9}
+#mzme a{color:#f2a516;cursor:pointer;text-decoration:none}
+</style>
+<div id="mzlg" style="display:none"><form class="bx" id="mzlf" autocomplete="on">
+  <h2>Welcome</h2>
+  <div id="mzs1">
+  <p>Mohamed Zakaria tools are for the project team. Tell us who you are and we'll email you a 6-digit code.</p>
+  <label for="mzn">Full name *</label><input id="mzn" name="name" autocomplete="name" required maxlength="80">
+  <label for="mzc">Company *</label><input id="mzc" name="organization" autocomplete="organization" required maxlength="80">
+  <label for="mze">Work email *</label><input id="mze" name="email" type="email" autocomplete="email" required maxlength="120">
+  </div>
+  <div id="mzs2" style="display:none">
+  <p>We sent a code to <b id="mzto"></b>. It expires in 10 minutes. Check your spam folder if you don't see it.</p>
+  <label for="mzk">6-digit code *</label><input id="mzk" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}">
+  <div style="font-size:12px;margin-top:8px"><a id="mzre" style="color:#1f5fae;cursor:pointer">Send a new code</a> · <a id="mzbk" style="color:#1f5fae;cursor:pointer">Change email</a></div>
+  </div>
+  <div class="er" id="mzer"></div>
+  <button type="submit" id="mzgo">Email me a code</button>
+  <div class="nt">Your name, company and what you do in the tools (pages opened, file names, buttons used) are logged for access control. File contents are never sent.</div>
+</form></div>
+<div id="mzme"><span id="mzwho"></span><a id="mzout">Log out</a></div>
+<script>
+(function(){
+  var LOG_URL = 'https://script.google.com/macros/s/AKfycby-eXTtRmtSANs6RhXNKge28mqydNLKMsjGfY71a9M1Enlt8Ok8imIAqnb-yZguAWbytw/exec';
+  var KEY = 'mz_user_v2', TOOL = window.MZ_TOOL || document.title || 'Tool', DAYS = 14;
+  var sid = Math.random().toString(36).slice(2, 10), t0 = Date.now(), act = Date.now(), user = null, last = {}, pend = null, busy = false;
+  function $(id){ return document.getElementById(id); }
+  function load(){ try { var u = JSON.parse(localStorage.getItem(KEY)); if (u && u.email && u.tok && Date.now() - u.ts < DAYS * 864e5) return u; } catch (e) {} return null; }
+  function save(u){ try { localStorage.setItem(KEY, JSON.stringify(u)); localStorage.removeItem('mz_user_v1'); } catch (e) {} }
+  function enc(u){ try { return btoa(unescape(encodeURIComponent(JSON.stringify({ n: u.name, c: u.company, e: u.email, t: u.tok })))); } catch (e) { return ''; } }
+  function dec(s){ try { var o = JSON.parse(decodeURIComponent(escape(atob(s)))); if (o.e && o.t) return { name: o.n, company: o.c, email: o.e, tok: o.t, ts: Date.now() }; } catch (e) {} return null; }
+  /* Calls the hub (JSONP), used for the email code */
+  function call(q, cb){
+    var name = 'mzcb' + Math.random().toString(36).slice(2, 9), sc = document.createElement('script'), done = false;
+    var tm = setTimeout(function(){ if (!done) { done = true; cb({ ok: false, msg: 'No answer from the server. Check your connection and try again.' }); } }, 25000);
+    window[name] = function(r){ if (done) return; done = true; clearTimeout(tm); try { delete window[name]; } catch (e) {} sc.remove(); cb(r || {}); };
+    sc.onerror = function(){ window[name]({ ok: false, msg: 'Could not reach the server. Try again.' }); };
+    sc.src = LOG_URL + '?' + q + '&cb=' + name + '&_=' + Date.now(); document.head.appendChild(sc);
+  }
+  function mins(){ return Math.max(0, Math.round((Math.min(Date.now(), act + 60000) - t0) / 60000)); }
+  function send(action, detail, beacon){
+    if (!user) return;
+    var ev = { tool: TOOL, action: action, detail: String(detail || '').slice(0, 500), name: user.name, company: user.company, email: user.email, tok: user.tok, sid: sid, ua: navigator.userAgent.slice(0, 160) };
+    var body = JSON.stringify(ev);
+    try {
+      if (beacon && navigator.sendBeacon) { navigator.sendBeacon(LOG_URL, new Blob([body], { type: 'text/plain' })); return; }
+      fetch(LOG_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: body, keepalive: true });
+    } catch (e) {}
+  }
+  window.mzLog = function(action, detail){ var k = action + '|' + detail, n = Date.now(); if (last[k] && n - last[k] < 2500) return; last[k] = n; send(action, detail); };
+  ['click', 'keydown', 'scroll', 'touchstart', 'change'].forEach(function(ev){ document.addEventListener(ev, function(){ act = Date.now(); }, { passive: true, capture: true }); });
+  function start(how){
+    $('mzlg').style.display = 'none';
+    $('mzwho').textContent = user.name + ' · ' + user.company;
+    $('mzme').style.display = 'flex';
+    if (how) send('login', how);
+    send('open', TOOL);
+    document.querySelectorAll('a[href*="script.google.com/macros/s/"]').forEach(function(a){
+      a.addEventListener('click', function(){ try { var u = new URL(a.href); u.searchParams.set('u', enc(user)); a.href = u.toString(); } catch (e) {} });
+    });
+  }
+  function step(n){ $('mzs1').style.display = n == 1 ? '' : 'none'; $('mzs2').style.display = n == 2 ? '' : 'none'; $('mzgo').textContent = n == 1 ? 'Email me a code' : 'Verify and continue'; $('mzer').textContent = ''; setTimeout(function(){ (n == 1 ? $('mzn') : $('mzk')).focus(); }, 50); }
+  function sendCode(){
+    if (busy) return; busy = true; $('mzer').textContent = 'Sending the code...';
+    call('otp=send&email=' + encodeURIComponent(pend.email) + '&name=' + encodeURIComponent(pend.name), function(r){
+      busy = false;
+      if (r.ok) { $('mzto').textContent = pend.email; step(2); } else $('mzer').textContent = r.msg || 'Could not send the code.';
+    });
+  }
+  $('mzlf').addEventListener('submit', function(e){
+    e.preventDefault(); if (busy) return;
+    if ($('mzs2').style.display == 'none') {
+      var n = $('mzn').value.trim(), c = $('mzc').value.trim(), m = $('mze').value.trim().toLowerCase();
+      if (!n || !c || !m) { $('mzer').textContent = 'Fill in your name, company and email.'; return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)) { $('mzer').textContent = 'Check your email address.'; $('mze').focus(); return; }
+      pend = { name: n, company: c, email: m }; sendCode(); return;
+    }
+    var k = $('mzk').value.replace(/\D/g, '');
+    if (k.length != 6) { $('mzer').textContent = 'Enter the 6 digits from the email.'; return; }
+    busy = true; $('mzer').textContent = 'Checking...';
+    call('otp=check&email=' + encodeURIComponent(pend.email) + '&code=' + k, function(r){
+      busy = false;
+      if (!r.ok) { $('mzer').textContent = r.msg || 'Wrong code.'; return; }
+      user = { name: pend.name, company: pend.company, email: pend.email, tok: r.tok, ts: Date.now() }; save(user); start('email code');
+    });
+  });
+  $('mzre').addEventListener('click', function(){ if (pend) sendCode(); });
+  $('mzbk').addEventListener('click', function(){ step(1); });
+  $('mzout').addEventListener('click', function(){ send('logout', mins() + ' min'); try { localStorage.removeItem(KEY); } catch (e) {} user = null; $('mzme').style.display = 'none'; ask(); });
+  function ask(){ $('mzlg').style.display = 'flex'; try { var o = JSON.parse(localStorage.getItem('mz_user_v1') || '{}'); if (o.name && !$('mzn').value) { $('mzn').value = o.name; $('mzc').value = o.company || ''; $('mze').value = o.email || ''; } } catch (e) {} step(1); }
+  user = load();
+  function viaUrl(cb){ try { google.script.url.getLocation(function(l){ cb(l && l.parameter && l.parameter.u); }); } catch (e) { cb(null); } }
+  if (user) start(''); else viaUrl(function(u){ var p = u && dec(u); if (p) { user = p; save(user); start('link from hub'); } else ask(); });
+  /* Generic activity: files chosen and buttons used (inside [data-mz-ignore] is skipped) */
+  document.addEventListener('change', function(e){
+    var t = e.target; if (!t || t.type !== 'file' || !t.files || !t.files.length) return;
+    window.mzLog('file', t.files.length + ' file(s): ' + [].map.call(t.files, function(f){ return f.name; }).join(', '));
+  }, true);
+  document.addEventListener('drop', function(e){
+    var f = e.dataTransfer && e.dataTransfer.files; if (!f || !f.length) return;
+    window.mzLog('file', f.length + ' file(s) dropped: ' + [].map.call(f, function(x){ return x.name; }).join(', '));
+  }, true);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('button, a.btn, a.go, [role=button]');
+    if (!b || b.closest('#mzlg, #mzme, [data-mz-ignore]')) return;
+    var txt = (b.innerText || b.getAttribute('aria-label') || b.value || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+    var card = b.closest('.card, article, .panel'), ttl = card && card.querySelector('b, h2, h3');
+    if (txt) window.mzLog('click', txt + (ttl ? ' → ' + ttl.innerText.replace(/\s+/g, ' ').trim().slice(0, 60) : ''));
+  }, true);
+  window.addEventListener('pagehide', function(){ if (user) send('close', mins() + ' min active', true); });
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Fire alarm | Mohamed Zakaria Tools</title><meta name="viewport" content="width=device-width, initial-scale=1"><!-- GitHub copy of a Mohamed Zakaria Tools page; built by build.py --><script>window.MZ_API="https://script.google.com/macros/s/AKfycby-eXTtRmtSANs6RhXNKge28mqydNLKMsjGfY71a9M1Enlt8Ok8imIAqnb-yZguAWbytw/exec";window.MZ_HOME="../";</script><script src="../gas.js"></script><link rel="icon" href="../photo.jpg"><base target="_top">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--navy:#0b1f3a;--navy2:#132d52;--bg:#f3f5f9;--card:#fff;--tx:#14202f;--mu:#5d6b7d;--bd:#e1e6ee;--ac:#1d6fd6;--acbg:#e7f0fc;--gold:#f2a516;--ok:#13804b;--okbg:#e3f5ea;--warn:#a05a00;--warnbg:#fff2dc;--bad:#b42323;--badbg:#fde8e8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'DM Sans',system-ui,sans-serif;font-size:15px}
+a{color:var(--ac)}
+.topbar{background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px}
+.topbar a{color:#cfe0f7;text-decoration:none;font-size:14px;display:flex;align-items:center;gap:4px}
+.topbar h1{margin:0;font-size:18px;font-weight:500}
+.topbar .sp{flex:1}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 48px}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;margin-bottom:16px}
+.panel h2{margin:0 0 10px;font-size:16px;font-weight:500;display:flex;align-items:center;gap:8px}
+.panel h2 i{color:var(--ac);font-size:20px}
+.muted{color:var(--mu);font-size:13px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.row>label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mu)}
+input,select,textarea{font:inherit;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:#fff;color:var(--tx)}
+input[type=checkbox]{width:auto;padding:0}
+button,.btn{font:inherit;font-weight:500;padding:9px 16px;border-radius:9px;border:1px solid var(--ac);background:var(--ac);color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+button.ghost,.btn.ghost{background:#fff;color:var(--ac)}
+button:disabled{opacity:.5;cursor:default}
+.drop{border:2px dashed #b9c7da;border-radius:12px;padding:22px;text-align:center;color:var(--mu);cursor:pointer;background:#fafcff}
+.drop.over{border-color:var(--ac);background:var(--acbg)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.kpi .l{font-size:12px;color:var(--mu)}
+.kpi .v{font-size:24px;font-weight:700;margin-top:4px}
+.kpi.bad .v{color:var(--bad)}.kpi.warn .v{color:var(--warn)}.kpi.ok .v{color:var(--ok)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{background:#f7f9fc;font-weight:500;color:var(--mu);position:sticky;top:0}
+.tbl{max-height:460px;overflow:auto;border:1px solid var(--bd);border-radius:10px}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:6px;font-weight:500}
+.pill.bad{background:var(--badbg);color:var(--bad)}.pill.warn{background:var(--warnbg);color:var(--warn)}.pill.ok{background:var(--okbg);color:var(--ok)}.pill.info{background:var(--acbg);color:var(--ac)}
+.err{color:var(--bad);font-size:13px;margin-top:6px}
+.hide{display:none!important}
+pre.code{background:#0f1b2d;color:#d8e4f5;font-family:'JetBrains Mono',monospace;font-size:12.5px;padding:14px;border-radius:10px;overflow:auto;white-space:pre}
+.foot{text-align:center;font-size:12px;color:var(--mu);margin-top:28px}
+@media(max-width:600px){.topbar h1{font-size:16px}.wrap{padding:14px 10px 40px}}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{background:#fff;color:var(--navy);border-color:var(--bd);font-size:13.5px;padding:8px 12px}
+.tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.tabs button i{color:var(--ac)}.tabs button.on i{color:var(--gold)}
+.stdsw{display:flex;gap:0;border:1px solid #2d4a74;border-radius:9px;overflow:hidden}
+.stdsw button{background:transparent;border:0;border-radius:0;color:#cfe0f7;font-size:12.5px;padding:6px 10px}
+.stdsw button.on{background:var(--gold);color:var(--navy)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.g2>.panel{margin-bottom:0}
+.note{font-size:13px;color:var(--mu);line-height:1.55}
+.fx{font-family:'JetBrains Mono',monospace;font-size:12.5px;background:#f4f7fb;border:1px solid var(--bd);border-radius:8px;padding:8px 10px;margin-top:10px;color:#24364d;white-space:pre-wrap}
+.row>label input,.row>label select{min-width:0;width:100%}
+.row>label{flex:1 1 130px}
+.res{margin-top:12px}
+.big{font-size:22px;font-weight:700}
+.et td input,.et td select{width:100%;min-width:64px;padding:5px 6px;font-size:13px}
+.et td.n input{width:74px;min-width:60px}
+.et td.x{width:34px}.et td.x button{padding:4px 8px;background:#fff;color:var(--bad);border-color:var(--bd)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:12px 14px}
+.card .q{font-size:13px;color:var(--mu)}.card .a{font-size:16px;font-weight:700;margin:4px 0;color:var(--navy)}
+.card .s{font-size:11px}
+.qz .opt{display:block;width:100%;text-align:left;background:#fff;color:var(--tx);border-color:var(--bd);margin:6px 0;font-weight:400}
+.qz .opt.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:500}
+.qz .opt.no{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.res-sel{min-width:86px}
+.res-sel.Pass{background:var(--okbg);color:var(--ok)}.res-sel.Fail{background:var(--badbg);color:var(--bad)}.res-sel.NA{background:#eef1f5}
+.sig{border:1px dashed #b9c7da;border-radius:10px;background:#fff;width:100%;height:120px;touch-action:none;display:block}
+.prt{display:none}
+.sv{font-size:12px;color:#cfe0f7}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi .v{font-size:19px}.topbar{flex-wrap:wrap}.topbar .stdsw{order:5;width:100%}.topbar .stdsw button{flex:1}}
+@media print{.topbar,.noprint,.tabs{display:none!important}.panel{break-inside:avoid;border:none;padding:0}body{background:#fff}.prt{display:block}
+ .et td input,.et td select{border:none;padding:0;background:none!important;-webkit-appearance:none;appearance:none}}
+</style>
+<script>
+/* Shared engine for the ELV tools (Fire alarm, CCTV, Access control, PA/VA, Network, Intercom).
+   Each tool page calls ELV.init(cfg). Mohamed Hatem Zakaria, 2026. */
+var ELV = (function () {
+  var C, std, tab, D = {};
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function fm(x, d) { return (isFinite(x) ? +x : 0).toLocaleString('en-US', { maximumFractionDigits: d == null ? 0 : d, minimumFractionDigits: 0 }); }
+  function num(v) { var n = parseFloat(String(v == null ? '' : v).replace(',', '.')); return isFinite(n) ? n : 0; }
+  function user() { try { return JSON.parse(localStorage.getItem('mz_user_v2')) || {}; } catch (e) { return {}; } }
+  function get(k, d) { try { var v = localStorage.getItem('mz_elv_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
+  function put(k, v) { try { localStorage.setItem('mz_elv_' + k, JSON.stringify(v)); } catch (e) {} }
+  function pick(o) { return typeof o === 'function' ? o(std) : (o && (o[std] || o.both)) || o; }
+  function xlsx(name, sheets) {
+    if (typeof XLSX == 'undefined') { alert('Excel library is still loading, try again in a moment.'); return; }
+    var wb = XLSX.utils.book_new();
+    sheets.forEach(function (s) { XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(s[1]), s[0].slice(0, 30)); });
+    XLSX.writeFile(wb, name + '.xlsx');
+  }
+  function readSheet(file, cb) {
+    var r = new FileReader();
+    r.onload = function (e) {
+      try {
+        var wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
+        cb(null, XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: '' }));
+      } catch (x) { cb(x); }
+    };
+    r.readAsArrayBuffer(file);
+  }
+  function col(row, names) {
+    var ks = Object.keys(row);
+    for (var i = 0; i < names.length; i++) for (var j = 0; j < ks.length; j++)
+      if (ks[j].toLowerCase().replace(/[^a-z0-9]/g, '') === names[i]) return row[ks[j]];
+    for (i = 0; i < names.length; i++) for (j = 0; j < ks.length; j++)
+      if (ks[j].toLowerCase().replace(/[^a-z0-9]/g, '').indexOf(names[i]) >= 0) return row[ks[j]];
+    return '';
+  }
+  /* wire inputs inside el: any change re-runs fn and saves values under key */
+  function bind(el, key, fn) {
+    var saved = get('f_' + C.key + '_' + key, {});
+    el.querySelectorAll('[data-k]').forEach(function (i) {
+      if (saved[i.dataset.k] != null) i.value = saved[i.dataset.k];
+      i.addEventListener('input', go); i.addEventListener('change', go);
+    });
+    function go() {
+      var o = {}; el.querySelectorAll('[data-k]').forEach(function (i) { o[i.dataset.k] = i.value; });
+      put('f_' + C.key + '_' + key, o); fn(o);
+    }
+    go();
+  }
+  function v(el, k) { var i = el.querySelector('[data-k="' + k + '"]'); return i ? i.value : ''; }
+  function setv(el, k, val) { var i = el.querySelector('[data-k="' + k + '"]'); if (i) i.value = val; }
+
+  /* ---------- commissioning sheet (shared by all ELV tools) ---------- */
+  function comm(el) {
+    var cf = C.com, key = 'com_' + C.key + '_' + std, s = get(key, null);
+    var types = pick(cf.types), dtests = pick(cf.devTests), sys = pick(cf.sys);
+    if (!s) s = { h: {}, sys: {}, dev: [], sig: {} };
+    var u = user();
+    if (!s.h.tester && u.name) s.h.tester = u.name;
+    if (!s.h.company && u.company) s.h.company = u.company;
+    if (!s.h.date) s.h.date = new Date().toISOString().slice(0, 10);
+    function save() { put(key, s); }
+    var H = [['project', 'Project'], ['area', 'Building / area'], ['ref', cf.refLabel || 'System / panel ref'], ['tester', 'Tested by'], ['company', 'Company'], ['witness', 'Witnessed by'], ['date', 'Date']];
+    var sel = function (val, attr) {
+      return '<select class="res-sel ' + (val === 'N/A' ? 'NA' : val || '') + '" ' + attr + '><option value="">-</option><option' + (val == 'Pass' ? ' selected' : '') + '>Pass</option><option' + (val == 'Fail' ? ' selected' : '') + '>Fail</option><option' + (val == 'N/A' ? ' selected' : '') + '>N/A</option></select>';
+    };
+    var h = '<div class="prt"><h2 style="margin:0">' + esc(C.name) + ' commissioning report</h2><div class="muted">' + esc(C.std[std]) + '</div></div>' +
+      '<div class="panel"><h2><i class="ti ti-file-description"></i> Test details</h2><div class="row">' +
+      H.map(function (f) { return '<label>' + f[1] + '<input data-h="' + f[0] + '" ' + (f[0] == 'date' ? 'type="date" ' : '') + 'value="' + esc(s.h[f[0]] || '') + '"></label>'; }).join('') +
+      '</div></div>' +
+      '<div class="panel"><h2><i class="ti ti-list-check"></i> ' + esc(cf.sysTitle || 'System tests') + '</h2><div class="tbl" style="max-height:none"><table class="et"><tr><th>Test</th><th>Result</th><th>Reading</th><th>Comment</th></tr>' +
+      sys.map(function (t, i) {
+        var r = s.sys[t] || {};
+        return '<tr><td>' + esc(t) + '</td><td>' + sel(r.r, 'data-s="' + i + '" data-f="r"') + '</td><td class="n"><input data-s="' + i + '" data-f="v" value="' + esc(r.v || '') + '"></td><td><input data-s="' + i + '" data-f="c" value="' + esc(r.c || '') + '"></td></tr>';
+      }).join('') + '</table></div><div class="row noprint" style="margin-top:8px"><button class="ghost" id="cAllS"><i class="ti ti-checks"></i> Mark empty as Pass</button></div></div>' +
+      '<div class="panel"><h2><i class="ti ti-cpu"></i> ' + esc(cf.devTitle || 'Devices') + ' <span class="muted" id="cDn"></span></h2>' +
+      '<p class="note noprint">Add one row per ' + esc(cf.devWord || 'device') + ', or import your list from Excel (columns: ' + esc(cf.importCols || 'Tag, Type, Location') + ').</p>' +
+      '<div class="tbl"><table class="et" id="cDt"></table></div>' +
+      '<div class="row noprint" style="margin-top:8px"><button class="ghost" id="cAdd"><i class="ti ti-plus"></i> Add row</button><button class="ghost" id="cImp"><i class="ti ti-upload"></i> Import Excel</button><input type="file" id="cFile" accept=".xlsx,.xls,.csv" class="hide"><button class="ghost" id="cAllD"><i class="ti ti-checks"></i> Mark empty as Pass</button><button class="ghost" id="cClr" style="color:var(--bad)"><i class="ti ti-trash"></i> Clear sheet</button></div></div>' +
+      '<div class="panel"><h2><i class="ti ti-signature"></i> Signatures</h2><div class="g2"><div><div class="muted">Tested by</div><canvas class="sig" id="sg1"></canvas><button class="ghost noprint" data-clr="sg1" style="margin-top:6px">Clear</button></div><div><div class="muted">Witnessed by</div><canvas class="sig" id="sg2"></canvas><button class="ghost noprint" data-clr="sg2" style="margin-top:6px">Clear</button></div></div></div>' +
+      '<div class="kpis" id="cK"></div>' +
+      '<div class="panel noprint"><div class="row"><button id="cSave"><i class="ti ti-cloud-upload"></i> Save to team sheet</button><button class="ghost" id="cPdf"><i class="ti ti-file-type-pdf"></i> PDF report</button><button class="ghost" id="cXl"><i class="ti ti-file-spreadsheet"></i> Excel</button></div><div class="note" id="cMsg" style="margin-top:8px">Your sheet is kept on this device until you clear it. Saving to the team sheet needs you to be signed in.</div></div>';
+    el.innerHTML = h;
+    el.querySelectorAll('[data-h]').forEach(function (i) { i.oninput = function () { s.h[i.dataset.h] = i.value; save(); }; });
+    el.querySelectorAll('[data-s]').forEach(function (i) {
+      i.onchange = i.oninput = function () {
+        var t = sys[+i.dataset.s]; s.sys[t] = s.sys[t] || {}; s.sys[t][i.dataset.f] = i.value;
+        if (i.tagName == 'SELECT') i.className = 'res-sel ' + (i.value == 'N/A' ? 'NA' : i.value);
+        save(); kpi();
+      };
+    });
+    function devTable() {
+      var t = $('cDt');
+      t.innerHTML = '<tr><th>' + esc(cf.tagLabel || 'Tag / address') + '</th><th>Type</th><th>Location</th>' + dtests.map(function (x) { return '<th>' + esc(x) + '</th>'; }).join('') + '<th>Comment</th><th class="noprint"></th></tr>' +
+        s.dev.map(function (d, i) {
+          return '<tr><td><input data-d="' + i + '" data-f="tag" value="' + esc(d.tag || '') + '"></td><td><select data-d="' + i + '" data-f="type">' + types.map(function (ty) { return '<option' + (d.type == ty ? ' selected' : '') + '>' + esc(ty) + '</option>'; }).join('') + '</select></td><td><input data-d="' + i + '" data-f="loc" value="' + esc(d.loc || '') + '"></td>' +
+            dtests.map(function (x, j) { return '<td>' + sel((d.r || [])[j], 'data-d="' + i + '" data-j="' + j + '"') + '</td>'; }).join('') +
+            '<td><input data-d="' + i + '" data-f="c" value="' + esc(d.c || '') + '"></td><td class="x noprint"><button data-del="' + i + '" aria-label="Delete row"><i class="ti ti-x"></i></button></td></tr>';
+        }).join('');
+      t.querySelectorAll('[data-d]').forEach(function (i) {
+        i.onchange = i.oninput = function () {
+          var d = s.dev[+i.dataset.d];
+          if (i.dataset.j != null) { d.r = d.r || []; d.r[+i.dataset.j] = i.value; i.className = 'res-sel ' + (i.value == 'N/A' ? 'NA' : i.value); }
+          else d[i.dataset.f] = i.value;
+          save(); kpi();
+        };
+      });
+      t.querySelectorAll('[data-del]').forEach(function (b) { b.onclick = function () { s.dev.splice(+b.dataset.del, 1); save(); devTable(); kpi(); }; });
+      $('cDn').textContent = s.dev.length ? '(' + s.dev.length + ')' : '';
+    }
+    function stats() {
+      var c = { Pass: 0, Fail: 0, 'N/A': 0, '': 0 };
+      sys.forEach(function (t) { var r = (s.sys[t] || {}).r || ''; c[r] = (c[r] || 0) + 1; });
+      s.dev.forEach(function (d) { dtests.forEach(function (x, j) { var r = (d.r || [])[j] || ''; c[r] = (c[r] || 0) + 1; }); });
+      c.overall = c.Fail ? 'FAILED' : c[''] ? 'INCOMPLETE' : 'PASSED';
+      return c;
+    }
+    function kpi() {
+      var c = stats();
+      $('cK').innerHTML = '<div class="kpi ' + (c.overall == 'PASSED' ? 'ok' : c.overall == 'FAILED' ? 'bad' : 'warn') + '"><div class="l">Overall</div><div class="v">' + c.overall + '</div></div>' +
+        '<div class="kpi ok"><div class="l">Pass</div><div class="v">' + c.Pass + '</div></div><div class="kpi bad"><div class="l">Fail</div><div class="v">' + c.Fail + '</div></div>' +
+        '<div class="kpi"><div class="l">N/A</div><div class="v">' + c['N/A'] + '</div></div><div class="kpi warn"><div class="l">Not tested</div><div class="v">' + c[''] + '</div></div>';
+    }
+    devTable(); kpi();
+    $('cAdd').onclick = function () { var last = s.dev[s.dev.length - 1] || {}; s.dev.push({ type: last.type || types[0], loc: last.loc || '' }); save(); devTable(); kpi(); };
+    $('cAllS').onclick = function () { sys.forEach(function (t) { s.sys[t] = s.sys[t] || {}; if (!s.sys[t].r) s.sys[t].r = 'Pass'; }); save(); comm(el); };
+    $('cAllD').onclick = function () { s.dev.forEach(function (d) { d.r = d.r || []; dtests.forEach(function (x, j) { if (!d.r[j]) d.r[j] = 'Pass'; }); }); save(); devTable(); kpi(); };
+    $('cClr').onclick = function () { if (confirmClear()) { put(key, null); comm(el); } };
+    function confirmClear() { var b = $('cClr'); if (b.dataset.sure) return true; b.dataset.sure = 1; b.innerHTML = '<i class="ti ti-alert-triangle"></i> Tap again to clear'; setTimeout(function () { if (b) { delete b.dataset.sure; b.innerHTML = '<i class="ti ti-trash"></i> Clear sheet'; } }, 3000); return false; }
+    $('cImp').onclick = function () { $('cFile').click(); };
+    $('cFile').onchange = function () {
+      var f = this.files[0]; if (!f) return;
+      readSheet(f, function (err, rows) {
+        if (err) { $('cMsg').textContent = 'Could not read that file.'; return; }
+        var n = 0;
+        rows.forEach(function (r) {
+          var tag = col(r, cf.tagCols || ['tag', 'address', 'addr', 'device', 'id', 'name']);
+          if (!String(tag).trim()) return;
+          var ty = String(col(r, ['type', 'devicetype', 'kind']) || ''), m = types.filter(function (x) { return x.toLowerCase() == ty.toLowerCase(); })[0] ||
+            types.filter(function (x) { return ty && x.toLowerCase().indexOf(ty.toLowerCase().split(' ')[0]) >= 0; })[0] || types[0];
+          s.dev.push({ tag: String(tag), type: m, loc: String(col(r, ['location', 'loc', 'room', 'area', 'text', 'description']) || '') }); n++;
+        });
+        save(); devTable(); kpi(); $('cMsg').textContent = n + ' rows imported.';
+      });
+      this.value = '';
+    };
+    /* signatures */
+    ['sg1', 'sg2'].forEach(function (id) {
+      var c = $(id), x = c.getContext('2d'), down = false;
+      function size() { var r = c.getBoundingClientRect(); c.width = r.width * 2; c.height = r.height * 2; x.scale(2, 2); x.lineWidth = 2; x.lineCap = 'round'; x.strokeStyle = '#0b1f3a';
+        if (s.sig[id]) { var im = new Image(); im.onload = function () { x.drawImage(im, 0, 0, r.width, r.height); }; im.src = s.sig[id]; } }
+      size();
+      function p(e) { var r = c.getBoundingClientRect(), t = e.touches ? e.touches[0] : e; return [t.clientX - r.left, t.clientY - r.top]; }
+      function st(e) { down = true; var q = p(e); x.beginPath(); x.moveTo(q[0], q[1]); e.preventDefault(); }
+      function mv(e) { if (!down) return; var q = p(e); x.lineTo(q[0], q[1]); x.stroke(); e.preventDefault(); }
+      function en() { if (!down) return; down = false; s.sig[id] = c.toDataURL('image/png'); save(); }
+      c.addEventListener('pointerdown', st); c.addEventListener('pointermove', mv); window.addEventListener('pointerup', en);
+    });
+    el.querySelectorAll('[data-clr]').forEach(function (b) { b.onclick = function () { var c = $(b.dataset.clr); c.getContext('2d').clearRect(0, 0, c.width, c.height); delete s.sig[b.dataset.clr]; save(); }; });
+    function rows() {
+      var out = [];
+      sys.forEach(function (t) { var r = s.sys[t] || {}; out.push([cf.sysTitle || 'System tests', t, '', r.r || '', r.v || '', r.c || '']); });
+      s.dev.forEach(function (d) { dtests.forEach(function (x, j) { out.push([d.type || '', (d.tag || '') + (d.loc ? ' - ' + d.loc : ''), x, (d.r || [])[j] || '', '', d.c || '']); }); });
+      return out;
+    }
+    $('cXl').onclick = function () {
+      var c = stats();
+      xlsx(C.name + ' commissioning - ' + (s.h.ref || s.h.project || 'sheet'), [['Commissioning', [[C.name + ' commissioning', C.std[std]]].concat(H.map(function (f) { return [f[1], s.h[f[0]] || '']; })).concat([['Overall', c.overall], [], ['Group', 'Item', 'Test', 'Result', 'Reading', 'Comment']]).concat(rows())]]);
+    };
+    $('cPdf').onclick = function () { $('cMsg').textContent = 'In the print window choose "Save as PDF".'; setTimeout(function () { window.print(); }, 200); };
+    $('cSave').onclick = function () {
+      var u = user(), m = $('cMsg');
+      if (!u.email || !u.tok) { m.innerHTML = '<span class="err">Sign in first (refresh the page and enter your email code), then save.</span>'; return; }
+      if (!s.h.tester || !(s.h.ref || s.h.project)) { m.innerHTML = '<span class="err">Fill in the project or system ref, and the tester name.</span>'; return; }
+      var c = stats();
+      if (typeof google == 'undefined' || !google.script) { m.textContent = 'Saving is not available here.'; return; }
+      m.textContent = 'Saving...'; $('cSave').disabled = true;
+      google.script.run.withSuccessHandler(function (r) {
+        $('cSave').disabled = false;
+        m.innerHTML = r && r.ok ? '<span style="color:var(--ok)"><i class="ti ti-check"></i> Saved ' + r.rows + ' rows to the team sheet. Overall: ' + esc(c.overall) + '</span>' : '<span class="err">' + esc((r && r.msg) || 'Could not save.') + '</span>';
+      }).withFailureHandler(function (e) { $('cSave').disabled = false; var t = String(e.message || e); m.innerHTML = '<span class="err">' + esc(/Not allowed|not a function|not found/i.test(t) ? 'Saving to the team sheet is not switched on yet. Use PDF or Excel for now; your sheet stays on this device.' : t) + '</span>'; })
+        .elvLog(C.name, { std: C.std[std], head: s.h, overall: c.overall, rows: rows() }, u.email, u.tok);
+    };
+  }
+
+  /* ---------- training: key number cards + quiz ---------- */
+  function train(el) {
+    var all = C.cards.filter(function (c) { return c.s == '*' || c.s == (std == 'nfpa' ? 'n' : 'b'); });
+    var best = get('quiz_' + C.key + '_' + std, null);
+    el.innerHTML = '<div class="panel"><h2><i class="ti ti-help-hexagon"></i> Quiz</h2><p class="note">10 questions from the cards below (' + esc(C.std[std]) + '). ' + (best != null ? 'Your best: <b>' + best + ' / 10</b>.' : '') + '</p><div id="qz" class="qz"><button id="qGo"><i class="ti ti-player-play"></i> Start quiz</button></div></div>' +
+      '<div class="panel"><h2><i class="ti ti-cards"></i> Key numbers and rules <span class="muted">(' + all.length + ')</span></h2><input id="cq" placeholder="Search the cards" style="width:100%;margin-bottom:10px"><div class="cards" id="cds"></div><p class="note" style="margin-top:10px">Quick reference for site work. Always confirm against the current edition of the standard, the project specification and the manufacturer listing.</p></div>';
+    function draw(f) {
+      $('cds').innerHTML = all.filter(function (c) { return !f || (c.q + ' ' + c.a + ' ' + (c.n || '')).toLowerCase().indexOf(f) >= 0; }).map(function (c) {
+        return '<div class="card"><div class="q">' + esc(c.q) + '</div><div class="a">' + esc(c.a) + '</div>' + (c.n ? '<div class="note">' + esc(c.n) + '</div>' : '') + '<span class="pill ' + (c.s == '*' ? 'info' : c.s == 'n' ? 'warn' : 'ok') + ' s">' + (c.s == '*' ? 'Both' : c.s == 'n' ? 'NFPA / SBC' : 'BS / EN') + '</span></div>';
+      }).join('');
+    }
+    draw(''); $('cq').oninput = function () { draw(this.value.toLowerCase().trim()); };
+    $('qGo').onclick = start;
+    function start() {
+      var qs = all.filter(function (c) { return c.w && c.w.length >= 2; }).sort(function () { return Math.random() - 0.5; }).slice(0, 10), i = 0, sc = 0;
+      function show() {
+        if (i >= qs.length) {
+          if (best == null || sc > best) { best = sc; put('quiz_' + C.key + '_' + std, sc); }
+          $('qz').innerHTML = '<div class="big">' + sc + ' / ' + qs.length + '</div><p class="note">' + (sc >= 8 ? 'Strong. You know the numbers.' : sc >= 5 ? 'Good. Review the cards you missed.' : 'Keep going. Read the cards and try again.') + '</p><button id="qGo"><i class="ti ti-refresh"></i> Try again</button>';
+          $('qGo').onclick = start; return;
+        }
+        var q = qs[i], opts = [q.a].concat(q.w.slice(0, 3)).sort(function () { return Math.random() - 0.5; });
+        $('qz').innerHTML = '<div class="muted">Question ' + (i + 1) + ' of ' + qs.length + ' · score ' + sc + '</div><p style="font-weight:500;margin:8px 0">' + esc(q.q) + '</p>' +
+          opts.map(function (o, k) { return '<button class="opt" data-o="' + k + '">' + esc(o) + '</button>'; }).join('') + '<div id="qf" class="note" aria-live="polite"></div>';
+        $('qz').querySelectorAll('.opt').forEach(function (b) {
+          b.onclick = function () {
+            if ($('qz').dataset.done == i) return; $('qz').dataset.done = i;
+            var ok = opts[+b.dataset.o] === q.a; if (ok) sc++;
+            $('qz').querySelectorAll('.opt').forEach(function (x) { if (opts[+x.dataset.o] === q.a) x.classList.add('ok'); });
+            if (!ok) b.classList.add('no');
+            $('qf').innerHTML = (ok ? '<b style="color:var(--ok)">Correct.</b> ' : '<b style="color:var(--bad)">Not quite.</b> ') + esc(q.n || ('Answer: ' + q.a)) + '<br><button style="margin-top:8px" id="qN">Next <i class="ti ti-arrow-right"></i></button>';
+            $('qN').onclick = function () { i++; show(); };
+          };
+        });
+      }
+      show();
+    }
+  }
+
+
+  /* ---------- building blocks: calculator form (+ optional editable table) and Excel list check ---------- */
+  function kp(list) { return (list || []).map(function (k) { return '<div class="kpi ' + (k[2] || '') + '"><div class="l">' + esc(k[0]) + '</div><div class="v">' + esc(k[1]) + '</div></div>'; }).join(''); }
+  function msgs(r) { return (r.bad || []).map(function (x) { return '<div class="err"><i class="ti ti-alert-triangle"></i> ' + esc(x) + '</div>'; }).join('') + (r.ok && !(r.bad || []).length ? '<div style="color:var(--ok);font-size:13px"><i class="ti ti-check"></i> ' + esc(r.ok) + '</div>' : ''); }
+  function field(f) {
+    if (f[3]) return '<label>' + esc(f[1]) + '<select data-k="' + f[0] + '">' + f[3].map(function (o) { return '<option value="' + esc(o[0]) + '"' + (String(o[0]) == String(f[2]) ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select></label>';
+    return '<label>' + esc(f[1]) + '<input data-k="' + f[0] + '" ' + (typeof f[2] == 'number' ? 'type="number" step="any" min="0" ' : '') + 'value="' + esc(f[2]) + '"></label>';
+  }
+  function form(par, c) {
+    var d = document.createElement('div'); d.className = 'panel'; par.appendChild(d);
+    d.innerHTML = '<h2><i class="ti ' + c.icon + '"></i> ' + esc(c.title) + '</h2>' + (c.note ? '<p class="note">' + esc(c.note) + '</p>' : '') +
+      (c.cols ? '<div class="tbl" style="max-height:420px"><table class="et"></table></div><div class="row noprint" style="margin:8px 0 12px"><button class="ghost" data-add><i class="ti ti-plus"></i> Add row</button><button class="ghost" data-ex><i class="ti ti-restore"></i> Example values</button><button class="ghost" data-xl><i class="ti ti-file-spreadsheet"></i> Excel</button></div>' : '') +
+      '<div class="row" data-f>' + (c.fields || []).map(field).join('') + '</div><div class="kpis res" data-kp></div><div data-ms aria-live="polite"></div><div class="fx" data-fx></div>';
+    var q = function (x) { return d.querySelector(x); }, o = {}, rows = null, rk = 'rows_' + C.key + '_' + c.key, last = {};
+    function fresh() { return c.def.map(function (r) { var x = {}; c.cols.forEach(function (k, i) { x[k[0]] = r[i]; }); return x; }); }
+    function run() {
+      var r = last = c.run(o, rows) || {};
+      q('[data-kp]').innerHTML = kp(r.k); q('[data-ms]').innerHTML = msgs(r);
+      q('[data-fx]').textContent = r.fx || ''; q('[data-fx]').style.display = r.fx ? '' : 'none';
+    }
+    function draw() {
+      var t = q('table');
+      t.innerHTML = '<tr>' + c.cols.map(function (k) { return '<th>' + esc(k[1]) + '</th>'; }).join('') + '<th class="noprint"></th></tr>' + rows.map(function (r, i) {
+        return '<tr>' + c.cols.map(function (k) {
+          var val = r[k[0]];
+          return '<td' + (k[2] == 'n' ? ' class="n"' : '') + '>' + (k[3] ? '<select data-r="' + i + '" data-c="' + k[0] + '">' + k[3].map(function (op) { return '<option' + (op == val ? ' selected' : '') + '>' + esc(op) + '</option>'; }).join('') + '</select>'
+            : '<input data-r="' + i + '" data-c="' + k[0] + '" ' + (k[2] == 'n' ? 'type="number" step="any" min="0" ' : '') + 'value="' + esc(val) + '">') + '</td>';
+        }).join('') + '<td class="x noprint"><button data-x="' + i + '" aria-label="Delete row"><i class="ti ti-x"></i></button></td></tr>';
+      }).join('');
+      t.querySelectorAll('[data-r]').forEach(function (e) { e.oninput = e.onchange = function () { rows[+e.dataset.r][e.dataset.c] = e.value; put(rk, rows); run(); }; });
+      t.querySelectorAll('[data-x]').forEach(function (b) { b.onclick = function () { rows.splice(+b.dataset.x, 1); put(rk, rows); draw(); run(); }; });
+    }
+    if (c.cols) {
+      rows = get(rk, null) || fresh(); draw();
+      q('[data-add]').onclick = function () { var l = rows[rows.length - 1], x = {}; if (l) for (var k in l) x[k] = l[k]; else x = fresh()[0]; rows.push(x); put(rk, rows); draw(); run(); };
+      q('[data-ex]').onclick = function () { rows = fresh(); put(rk, rows); draw(); run(); };
+      q('[data-xl]').onclick = function () { xlsx(c.title, [[c.title, [c.cols.map(function (k) { return k[1]; })].concat(rows.map(function (r) { return c.cols.map(function (k) { return k[2] == 'n' ? num(r[k[0]]) : r[k[0]]; }); }))], ['Result', (last.k || []).map(function (k) { return [k[0], k[1]]; }).concat((last.bad || []).map(function (b) { return ['Check', b]; }))]]); };
+    }
+    bind(q('[data-f]'), c.key + (c.byStd ? '_' + std : ''), function (v) { o = v; run(); });
+    return d;
+  }
+  function tableHtml(t) { return '<h3 style="font-size:14px">' + esc(t[0]) + '</h3><div class="tbl" style="max-height:280px"><table><tr>' + t[1].map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr>' + t[2].map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div>'; }
+  /* c: {title, note, fields, tpl: [header, rows...], check(rows, o) -> {k, issues:[[issue, where]], tables:[[title, head, rows]]}} */
+  function listCheck(par, c) {
+    var d = document.createElement('div'); d.className = 'panel'; par.appendChild(d);
+    d.innerHTML = '<h2><i class="ti ti-file-search"></i> ' + esc(c.title) + '</h2><p class="note">' + esc(c.note) + ' Columns: ' + esc(c.tpl[0].join(', ')) + '.</p><div class="row" data-f>' + (c.fields || []).map(field).join('') + '</div>' +
+      '<div class="drop" style="margin-top:10px" role="button" tabindex="0"><i class="ti ti-upload" style="font-size:26px"></i><br>Drop the Excel file here or tap to choose</div><input type="file" accept=".xlsx,.xls,.csv" class="hide">' +
+      '<div class="row" style="margin-top:8px"><button class="ghost" data-tp><i class="ti ti-download"></i> Template</button><button class="ghost" data-dm><i class="ti ti-player-play"></i> Try the example</button></div><div class="res" data-out aria-live="polite"></div>';
+    var q = function (x) { return d.querySelector(x); }, o = {}, data = null, drop = q('.drop'), file = q('input[type=file]');
+    function show() {
+      if (!data) return;
+      var r = c.check(data, o), n = r.issues.length;
+      q('[data-out]').innerHTML = '<div class="kpis">' + kp((r.k || []).concat([['Issues', n, n ? 'bad' : 'ok']])) + '</div>' + (n ? tableHtml(['Issues', ['Issue', 'Where'], r.issues]) : '<p style="color:var(--ok)"><i class="ti ti-check"></i> No issues found.</p>') + (r.tables || []).map(tableHtml).join('') +
+        '<div class="row" style="margin-top:8px"><button class="ghost" data-rx><i class="ti ti-file-spreadsheet"></i> Excel report</button></div>';
+      q('[data-rx]').onclick = function () { xlsx(c.title, [['Issues', [['Issue', 'Where']].concat(r.issues)]].concat((r.tables || []).map(function (t) { return [t[0], [t[1]].concat(t[2])]; }))); };
+    }
+    function load(f) { readSheet(f, function (err, rows) { if (err || !rows.length) { data = null; q('[data-out]').innerHTML = '<div class="err">Could not read that file. Use the template columns.</div>'; return; } data = rows; show(); }); }
+    drop.onclick = function () { file.click(); };
+    drop.onkeydown = function (e) { if (e.key == 'Enter' || e.key == ' ') { e.preventDefault(); file.click(); } };
+    drop.ondragover = function (e) { e.preventDefault(); drop.classList.add('over'); };
+    drop.ondragleave = function () { drop.classList.remove('over'); };
+    drop.ondrop = function (e) { e.preventDefault(); drop.classList.remove('over'); if (e.dataTransfer.files[0]) load(e.dataTransfer.files[0]); };
+    file.onchange = function () { if (this.files[0]) load(this.files[0]); this.value = ''; };
+    q('[data-tp]').onclick = function () { xlsx(c.title + ' template', [['List', c.tpl]]); };
+    q('[data-dm]').onclick = function () { data = c.tpl.slice(1).map(function (r) { var x = {}; c.tpl[0].forEach(function (h, i) { x[h] = r[i]; }); return x; }); show(); };
+    bind(q('[data-f]'), 'lc', function (v) { o = v; show(); });
+  }
+  function group(par) { var g = document.createElement('div'); g.className = 'g2'; g.style.marginBottom = '16px'; par.appendChild(g); return g; }
+  function yes(x) { return /^(y|yes|1|true|x)$/i.test(String(x).trim()); }
+
+  var TABS = [['calc', 'Calculators', 'ti-calculator'], ['design', 'Design check', 'ti-ruler-measure'], ['com', 'Commissioning', 'ti-clipboard-check'], ['train', 'Training + quiz', 'ti-school']];
+  function render() {
+    $('tabs').innerHTML = TABS.map(function (t) { return '<button data-t="' + t[0] + '" class="' + (t[0] == tab ? 'on' : '') + '"><i class="ti ' + t[2] + '"></i> ' + t[1] + '</button>'; }).join('');
+    $('tabs').querySelectorAll('button').forEach(function (b) { b.onclick = function () { tab = b.dataset.t; put('tab_' + C.key, tab); render(); }; });
+    var m = $('main'); m.innerHTML = '';
+    if (tab == 'calc') C.calc(m, std); else if (tab == 'design') C.design(m, std); else if (tab == 'com') comm(m); else train(m);
+    document.querySelectorAll('.stdsw button').forEach(function (b) { b.classList.toggle('on', b.dataset.s == std); });
+  }
+  function init(cfg) {
+    C = cfg; std = get('std', 'nfpa'); tab = get('tab_' + C.key, 'calc');
+    var sw = document.createElement('div'); sw.className = 'stdsw';
+    sw.innerHTML = '<button data-s="nfpa">' + esc(C.std.nfpa) + '</button><button data-s="bs">' + esc(C.std.bs) + '</button>';
+    sw.querySelectorAll('button').forEach(function (b) { b.onclick = function () { std = b.dataset.s; put('std', std); render(); }; });
+    $('sv').replaceWith(sw);
+    render();
+  }
+  return { init: init, esc: esc, fm: fm, num: num, bind: bind, v: v, setv: setv, xlsx: xlsx, readSheet: readSheet, col: col, form: form, listCheck: listCheck, group: group, yes: yes, get: get, put: put, std: function () { return std; } };
+})();
+</script>
+
+</head><body>
+<div class="topbar"><a href="../"><i class="ti ti-arrow-left"></i> All tools</a><span class="sp"></span><h1><i class="ti ti-flame"></i> Fire alarm</h1><span class="sp"></span><span class="sv" id="sv"></span></div>
+<div class="wrap">
+  <div class="tabs" id="tabs"></div>
+  <div id="main"></div>
+  <p class="foot">Developed by Mohamed Hatem Zakaria · Smart Buildings PM · © 2026<br>Quick design aid. Final design must follow the current standard edition, the authority (Civil Defense) and the manufacturer listing.</p>
+</div>
+<script>
+(function () {
+  var E = ELV, esc = E.esc, fm = E.fm, n = E.num;
+  var BATT = [7, 12, 17, 18, 24, 26, 33, 38, 40, 45, 55, 65, 75, 100, 120, 150, 200];
+  /* copper resistance per conductor, ohm per metre */
+  var CAB = [['1.0 mm²', 0.0181], ['1.5 mm²', 0.0121], ['2.5 mm²', 0.00741], ['4.0 mm²', 0.00461], ['AWG 18', 0.0210], ['AWG 16', 0.0132], ['AWG 14', 0.00828], ['AWG 12', 0.00521]];
+  /* NFPA 72 heat detector spacing reduction by ceiling height (ft -> factor) */
+  var NH = [[10, 1], [12, 0.91], [14, 0.84], [16, 0.77], [18, 0.71], [20, 0.64], [22, 0.58], [24, 0.52], [26, 0.46], [28, 0.40], [30, 0.34]];
+
+  /* ================= Calculators ================= */
+  function calc(m, std) {
+    var nf = std == 'nfpa';
+    var DEF = [['Fire alarm panel', 1, 180, 350], ['Smoke detectors', 120, 0.3, 0.3], ['Heat detectors', 20, 0.3, 0.3], ['Manual call points', 15, 0.3, 0.3], ['Input / output modules', 20, 0.5, 4], ['Sounders / strobes', 40, 0, 25]];
+    var rows = E.get('fire_batt_rows', null) || DEF.map(function (r) { return { n: r[0], q: r[1], s: r[2], a: r[3] }; });
+    m.innerHTML =
+      '<div class="panel"><h2><i class="ti ti-battery-charging-2"></i> Battery standby</h2>' +
+      '<p class="note">Enter each device group with its standby and alarm current (mA) from the data sheets. ' + (nf ? 'NFPA 72: 24 h standby, then 5 min in alarm (15 min for voice evacuation).' : 'BS 5839-1: 24 h standby (72 h where a fault may not be found quickly), then 30 min in alarm.') + '</p>' +
+      '<div class="tbl" style="max-height:none"><table class="et" id="bT"></table></div>' +
+      '<div class="row" style="margin-top:8px"><button class="ghost" id="bAdd"><i class="ti ti-plus"></i> Add group</button><button class="ghost" id="bDef"><i class="ti ti-restore"></i> Example values</button></div>' +
+      '<div class="row" style="margin-top:12px" id="bF">' +
+      '<label>Standby time (h)<input data-k="ts" type="number" min="0" step="1" value="' + (nf ? 24 : 24) + '"></label>' +
+      '<label>Alarm time (min)<input data-k="ta" type="number" min="0" step="1" value="' + (nf ? 5 : 30) + '"></label>' +
+      (nf ? '<label>Safety margin (%)<input data-k="mg" type="number" min="0" step="5" value="20"></label>' : '<label>Ageing factor<input data-k="af" type="number" min="1" step="0.05" value="1.25"></label><label>Alarm de-rating (D)<input data-k="dr" type="number" min="1" step="0.05" value="1.75"></label>') +
+      '<label>System voltage<select data-k="sv"><option value="24">24 V (2 × 12 V)</option><option value="12">12 V (1 × 12 V)</option></select></label></div>' +
+      '<div class="kpis res" id="bK"></div><div class="fx" id="bX"></div></div>' +
+
+      '<div class="g2">' +
+      '<div class="panel"><h2><i class="ti ti-bolt"></i> Circuit voltage drop</h2><p class="note">For a sounder / NAC circuit or a detector loop. Start from the end-of-discharge battery voltage (20.4 V for 24 V).</p><div class="row" id="vF">' +
+      '<label>Circuit<select data-k="ct"><option value="nac">Sounder / NAC circuit</option><option value="loop">Detector loop</option></select></label>' +
+      '<label>Cable<select data-k="cb">' + CAB.map(function (c, i) { return '<option value="' + i + '"' + (i == 1 ? ' selected' : '') + '>' + c[0] + '</option>'; }).join('') + '</select></label>' +
+      '<label>Length, one way (m)<input data-k="l" type="number" min="0" value="250"></label>' +
+      '<label>Load current (mA)<input data-k="i" type="number" min="0" value="600"></label>' +
+      '<label>Load spread<select data-k="sp"><option value="1">All at the end (worst case)</option><option value="0.5">Evenly along the cable</option></select></label>' +
+      '<label>Start voltage (V)<input data-k="vs" type="number" step="0.1" value="20.4"></label>' +
+      '<label>Min device voltage (V)<input data-k="vm" type="number" step="0.1" value="16"></label></div><div class="kpis res" id="vK"></div><div class="fx" id="vX"></div></div>' +
+
+      '<div class="panel"><h2><i class="ti ti-route"></i> Loop capacity and isolators</h2><p class="note">Check one addressable loop against the panel limits. ' + (nf ? 'NFPA 72: one fault must not lose more than 50 addressable devices.' : 'EN 54-13 / CEN/TS 54-14 practice: no more than 32 devices between short-circuit isolators.') + '</p><div class="row" id="lF">' +
+      '<label>Devices on loop<input data-k="d" type="number" min="0" value="180"></label>' +
+      '<label>Panel max per loop<input data-k="mx" type="number" min="1" value="250"></label>' +
+      '<label>Isolators on loop<input data-k="is" type="number" min="0" value="6"></label>' +
+      '<label>Loop current, quiescent (mA)<input data-k="lq" type="number" min="0" value="90"></label>' +
+      '<label>Loop current, alarm (mA)<input data-k="la" type="number" min="0" value="320"></label>' +
+      '<label>Panel loop limit (mA)<input data-k="lm" type="number" min="1" value="500"></label>' +
+      '<label>Spare wanted (%)<input data-k="spr" type="number" min="0" value="20"></label></div><div class="kpis res" id="lK"></div><div class="note" id="lX"></div></div>' +
+      '</div>';
+
+    function bTable() {
+      var t = document.getElementById('bT');
+      t.innerHTML = '<tr><th>Device group</th><th>Qty</th><th>Standby mA each</th><th>Alarm mA each</th><th>Standby mA</th><th>Alarm mA</th><th></th></tr>' +
+        rows.map(function (r, i) {
+          return '<tr><td><input data-r="' + i + '" data-f="n" value="' + esc(r.n) + '"></td><td class="n"><input type="number" min="0" data-r="' + i + '" data-f="q" value="' + r.q + '"></td><td class="n"><input type="number" min="0" step="0.01" data-r="' + i + '" data-f="s" value="' + r.s + '"></td><td class="n"><input type="number" min="0" step="0.01" data-r="' + i + '" data-f="a" value="' + r.a + '"></td><td>' + fm(n(r.q) * n(r.s), 1) + '</td><td>' + fm(n(r.q) * n(r.a), 1) + '</td><td class="x"><button data-x="' + i + '" aria-label="Delete row"><i class="ti ti-x"></i></button></td></tr>';
+        }).join('');
+      t.querySelectorAll('[data-r]').forEach(function (i) { i.onchange = function () { rows[+i.dataset.r][i.dataset.f] = i.dataset.f == 'n' ? i.value : n(i.value); E.put('fire_batt_rows', rows); bTable(); batt(); }; });
+      t.querySelectorAll('[data-x]').forEach(function (b) { b.onclick = function () { rows.splice(+b.dataset.x, 1); E.put('fire_batt_rows', rows); bTable(); batt(); }; });
+    }
+    var bf = document.getElementById('bF'), bo = {};
+    function batt() {
+      var Is = 0, Ia = 0; rows.forEach(function (r) { Is += n(r.q) * n(r.s); Ia += n(r.q) * n(r.a); });
+      Is /= 1000; Ia /= 1000;
+      var ts = n(bo.ts), ta = n(bo.ta) / 60, need, fx;
+      if (nf) { var mg = n(bo.mg) / 100; need = (Is * ts + Ia * ta) * (1 + mg);
+        fx = 'C = (Is × Ts + Ia × Ta) × (1 + margin)\n  = (' + fm(Is, 3) + ' A × ' + fm(ts, 1) + ' h + ' + fm(Ia, 3) + ' A × ' + fm(ta, 3) + ' h) × ' + fm(1 + mg, 2) + ' = ' + fm(need, 2) + ' Ah';
+      } else { var af = n(bo.af), dr = n(bo.dr); need = af * (ts * Is + dr * ta * Ia);
+        fx = 'BS 5839-1: C = 1.25 × (T1 × I1 + D × T2 × I2)\n  = ' + fm(af, 2) + ' × (' + fm(ts, 1) + ' h × ' + fm(Is, 3) + ' A + ' + fm(dr, 2) + ' × ' + fm(ta, 3) + ' h × ' + fm(Ia, 3) + ' A) = ' + fm(need, 2) + ' Ah';
+      }
+      var pickA = BATT.filter(function (b) { return b >= need; })[0], cnt = bo.sv == '12' ? 1 : 2;
+      document.getElementById('bK').innerHTML =
+        '<div class="kpi"><div class="l">Standby current</div><div class="v">' + fm(Is * 1000, 0) + ' mA</div></div>' +
+        '<div class="kpi"><div class="l">Alarm current</div><div class="v">' + fm(Ia, 2) + ' A</div></div>' +
+        '<div class="kpi"><div class="l">Capacity needed</div><div class="v">' + fm(need, 1) + ' Ah</div></div>' +
+        '<div class="kpi ' + (pickA ? 'ok' : 'bad') + '"><div class="l">Battery to fit</div><div class="v">' + (pickA ? cnt + ' × 12 V ' + pickA + ' Ah' : 'Over 200 Ah: split the load') + '</div></div>';
+      document.getElementById('bX').textContent = fx + '\nCheck that the panel charger can recharge this battery size (most panels list a maximum Ah).';
+    }
+    E.bind(bf, 'batt_' + std, function (o) { bo = o; batt(); });
+    bTable(); batt();
+    document.getElementById('bAdd').onclick = function () { rows.push({ n: 'New group', q: 1, s: 0, a: 0 }); E.put('fire_batt_rows', rows); bTable(); batt(); };
+    document.getElementById('bDef').onclick = function () { rows = DEF.map(function (r) { return { n: r[0], q: r[1], s: r[2], a: r[3] }; }); E.put('fire_batt_rows', rows); bTable(); batt(); };
+
+    E.bind(document.getElementById('vF'), 'vd', function (o) {
+      var r = CAB[+o.cb || 0][1], L = n(o.l), I = n(o.i) / 1000, f = n(o.sp) || 1, vs = n(o.vs), vm = n(o.vm);
+      var dv = I * 2 * L * r * f, ve = vs - dv, ok = ve >= vm, Lmax = I > 0 ? (vs - vm) / (I * 2 * r * f) : 0;
+      document.getElementById('vK').innerHTML =
+        '<div class="kpi"><div class="l">Voltage drop</div><div class="v">' + fm(dv, 2) + ' V</div></div>' +
+        '<div class="kpi ' + (ok ? 'ok' : 'bad') + '"><div class="l">At last device</div><div class="v">' + fm(ve, 2) + ' V</div></div>' +
+        '<div class="kpi"><div class="l">Max length for this load</div><div class="v">' + fm(Lmax, 0) + ' m</div></div>';
+      document.getElementById('vX').textContent = 'ΔV = I × 2 × L × R × spread = ' + fm(I, 3) + ' A × 2 × ' + fm(L, 0) + ' m × ' + r + ' Ω/m × ' + f + ' = ' + fm(dv, 2) + ' V\n' +
+        (ok ? 'OK: the last device gets at least ' + fm(vm, 1) + ' V.' : 'Too low: use a bigger cable, a shorter run, split the circuit or add a booster power supply.') +
+        (o.ct == 'loop' ? '\nLoops are fed from both ends (Class A / B type loop), but check the worst case with one end open.' : '');
+    });
+
+    E.bind(document.getElementById('lF'), 'loop_' + std, function (o) {
+      var d = n(o.d), mx = n(o.mx), is = n(o.is), lim = nf ? 50 : 32, spr = n(o.spr) / 100;
+      var per = d / Math.max(1, is + (is ? 0 : 1)), sec = is ? Math.ceil(d / is) : d, used = mx ? d / mx : 0, cur = n(o.lm) ? n(o.la) / n(o.lm) : 0;
+      var needIso = Math.ceil(d / lim);
+      document.getElementById('lK').innerHTML =
+        '<div class="kpi ' + (used > 1 - spr ? 'warn' : 'ok') + '"><div class="l">Addresses used</div><div class="v">' + fm(used * 100, 0) + ' %</div></div>' +
+        '<div class="kpi ' + (sec > lim ? 'bad' : 'ok') + '"><div class="l">Devices per isolator section</div><div class="v">' + fm(sec, 0) + '</div></div>' +
+        '<div class="kpi ' + (cur > 1 ? 'bad' : cur > 1 - spr ? 'warn' : 'ok') + '"><div class="l">Loop current (alarm)</div><div class="v">' + fm(cur * 100, 0) + ' %</div></div>';
+      var t = [];
+      if (d > mx) t.push('Over the panel limit: move ' + fm(d - mx) + ' devices to another loop.');
+      else if (used > 1 - spr) t.push('Less than ' + fm(spr * 100) + ' % spare addresses: plan for future devices.');
+      if (sec > lim) t.push('Add isolators: at least ' + needIso + ' are needed so no section has more than ' + lim + ' devices.');
+      if (cur > 1) t.push('Alarm current is over the loop limit: move sounders off the loop or split it.');
+      document.getElementById('lX').innerHTML = t.length ? t.map(function (x) { return '<div class="err">' + esc(x) + '</div>'; }).join('') : '<span style="color:var(--ok)"><i class="ti ti-check"></i> Loop is within limits with ' + fm((1 - used) * 100) + ' % spare addresses.</span>';
+    });
+  }
+
+  /* ================= Design check ================= */
+  function design(m, std) {
+    var nf = std == 'nfpa';
+    var rooms = E.get('fire_rooms', []);
+    m.innerHTML =
+      '<div class="panel"><h2><i class="ti ti-layout-grid"></i> Detectors per room</h2><p class="note">' +
+      (nf ? 'NFPA 72 smooth ceiling: smoke detectors at 9.1 m (30 ft) nominal spacing; heat detectors at their listed spacing, reduced for ceiling height.' : 'BS 5839-1: every point within 7.5 m of a smoke detector or 5.3 m of a heat detector (horizontal). Square grid: 10.6 m smoke, 7.5 m heat.') +
+      '</p><div class="row" id="rF"><label>Room / area name<input data-k="nm" value="Office 101"></label><label>Length (m)<input data-k="L" type="number" min="0" step="0.1" value="24"></label><label>Width (m)<input data-k="W" type="number" min="0" step="0.1" value="16"></label><label>Ceiling height (m)<input data-k="H" type="number" min="0" step="0.1" value="3"></label>' +
+      '<label>Detector<select data-k="t"><option value="smoke">Smoke (point)</option><option value="heat">Heat (point)</option></select></label>' +
+      (nf ? '<label>Heat listed spacing (m)<input data-k="hs" type="number" step="0.1" value="15.2"></label>' : '') + '</div>' +
+      '<div class="kpis res" id="rK"></div><div class="note" id="rX"></div><div class="row" style="margin-top:10px"><button id="rAdd"><i class="ti ti-plus"></i> Add to room list</button></div></div>' +
+      '<div class="panel"><h2><i class="ti ti-list-details"></i> Room list <span class="muted" id="rN"></span></h2><div class="tbl" style="max-height:360px"><table id="rT"></table></div><div class="row" style="margin-top:8px"><button class="ghost" id="rXl"><i class="ti ti-file-spreadsheet"></i> Excel</button><button class="ghost" id="rClr" style="color:var(--bad)"><i class="ti ti-trash"></i> Clear list</button></div></div>' +
+      '<div class="panel"><h2><i class="ti ti-file-search"></i> Check a device list</h2><p class="note">Upload the addressable device list from the design or the panel export (Excel or CSV). Columns: <b>Loop</b>, <b>Address</b>, <b>Type</b>, and optional <b>Location</b> and <b>Zone</b>. The check finds duplicate addresses, loops over the limit, missing isolators and gives a BOQ.</p>' +
+      '<div class="row"><label>Max addresses per loop<input id="dMx" type="number" value="250"></label><label>Max devices between isolators<input id="dIs" type="number" value="' + (nf ? 50 : 32) + '"></label><label>Spare wanted (%)<input id="dSp" type="number" value="20"></label></div>' +
+      '<div class="drop" id="dDrop" style="margin-top:10px"><i class="ti ti-upload" style="font-size:26px"></i><br>Drop the Excel file here or tap to choose</div><input type="file" id="dFile" accept=".xlsx,.xls,.csv" class="hide">' +
+      '<div class="row" style="margin-top:8px"><button class="ghost" id="dTpl"><i class="ti ti-download"></i> Template</button></div><div id="dRes" class="res"></div></div>';
+
+    var rf = document.getElementById('rF'), cur = null;
+    function est(o) {
+      var L = n(o.L), W = n(o.W), H = n(o.H), heat = o.t == 'heat', sp, warn = [], area = L * W;
+      if (nf) {
+        if (heat) { var ft = H / 0.3048, f = 0.34; for (var i = 0; i < NH.length; i++) if (ft <= NH[i][0] + 0.05) { f = NH[i][1]; break; }
+          sp = n(o.hs || 15.2) * f; if (ft > 30.05) warn.push('Ceiling over 9.1 m (30 ft): outside the NFPA 72 heat table. Use another detection method.');
+          else if (f < 1) warn.push('Heat spacing reduced to ' + Math.round(f * 100) + ' % for a ' + fm(H, 1) + ' m ceiling.'); }
+        else { sp = 9.1; if (H > 9.1) warn.push('High ceiling: consider beam or aspirating detection and stratification (engineering judgement).'); }
+      } else {
+        var r = heat ? 5.3 : 7.5; sp = r * Math.SQRT2;
+        var lim = heat ? 9 : 10.5; if (H > lim) warn.push('Ceiling over ' + lim + ' m: above the BS 5839-1 limit for point ' + (heat ? 'heat' : 'smoke') + ' detectors. Use beam or aspirating detection.');
+      }
+      var cols = Math.max(1, Math.ceil(L / sp)), rws = Math.max(1, Math.ceil(W / sp)), qty = area > 0 ? cols * rws : 0;
+      if (nf && (L / cols > sp + 1e-9 || W / rws > sp + 1e-9)) warn.push('Check spacing.');
+      return { nm: o.nm, L: L, W: W, H: H, t: heat ? 'Heat' : 'Smoke', sp: sp, cols: cols, rws: rws, qty: qty, area: area, warn: warn };
+    }
+    E.bind(rf, 'room_' + std, function (o) {
+      cur = est(o);
+      document.getElementById('rK').innerHTML = '<div class="kpi ok"><div class="l">Detectors needed</div><div class="v">' + cur.qty + '</div></div><div class="kpi"><div class="l">Layout</div><div class="v">' + cur.cols + ' × ' + cur.rws + '</div></div><div class="kpi"><div class="l">Spacing used</div><div class="v">' + fm(cur.sp, 1) + ' m</div></div><div class="kpi"><div class="l">Area per detector</div><div class="v">' + fm(cur.qty ? cur.area / cur.qty : 0, 0) + ' m²</div></div>';
+      document.getElementById('rX').innerHTML = (cur.warn.map(function (w) { return '<div class="err">' + esc(w) + '</div>'; }).join('')) +
+        'Quick estimate for a flat, open ceiling. Add detectors for beams, ducts, voids, corridors and room shape. ' + (nf ? 'Keep detectors at least 100 mm (4 in) from walls and 0.9 m (3 ft) from supply diffusers.' : 'Keep detectors at least 500 mm from walls and 1 m from air inlets.');
+    });
+    function rTable() {
+      var t = document.getElementById('rT'), tot = 0;
+      rooms.forEach(function (r) { tot += r.qty; });
+      t.innerHTML = '<tr><th>Room</th><th>Size (m)</th><th>Ceiling</th><th>Type</th><th>Spacing</th><th>Qty</th><th></th></tr>' + rooms.map(function (r, i) {
+        return '<tr><td>' + esc(r.nm) + '</td><td>' + fm(r.L, 1) + ' × ' + fm(r.W, 1) + '</td><td>' + fm(r.H, 1) + ' m</td><td>' + r.t + '</td><td>' + fm(r.sp, 1) + ' m</td><td><b>' + r.qty + '</b>' + (r.warn.length ? ' <span class="pill warn">check</span>' : '') + '</td><td class="x"><button class="ghost" data-x="' + i + '" style="padding:3px 8px;color:var(--bad)" aria-label="Delete"><i class="ti ti-x"></i></button></td></tr>';
+      }).join('') + (rooms.length ? '<tr><th colspan="5">Total</th><th>' + tot + '</th><th></th></tr>' : '<tr><td colspan="7" class="muted">No rooms yet. Fill in a room above and tap "Add to room list".</td></tr>');
+      t.querySelectorAll('[data-x]').forEach(function (b) { b.onclick = function () { rooms.splice(+b.dataset.x, 1); E.put('fire_rooms', rooms); rTable(); }; });
+      document.getElementById('rN').textContent = rooms.length ? '(' + rooms.length + ' rooms, ' + tot + ' detectors)' : '';
+    }
+    rTable();
+    document.getElementById('rAdd').onclick = function () { if (cur && cur.qty) { rooms.push(cur); E.put('fire_rooms', rooms); rTable(); } };
+    document.getElementById('rClr').onclick = function () { rooms = []; E.put('fire_rooms', rooms); rTable(); };
+    document.getElementById('rXl').onclick = function () { E.xlsx('Fire detectors per room', [['Rooms', [['Room', 'Length m', 'Width m', 'Ceiling m', 'Type', 'Spacing m', 'Qty', 'Notes']].concat(rooms.map(function (r) { return [r.nm, r.L, r.W, r.H, r.t, +r.sp.toFixed(2), r.qty, r.warn.join(' ')]; }))]]); };
+
+    var drop = document.getElementById('dDrop'), file = document.getElementById('dFile');
+    drop.onclick = function () { file.click(); };
+    drop.ondragover = function (e) { e.preventDefault(); drop.classList.add('over'); };
+    drop.ondragleave = function () { drop.classList.remove('over'); };
+    drop.ondrop = function (e) { e.preventDefault(); drop.classList.remove('over'); if (e.dataTransfer.files[0]) check(e.dataTransfer.files[0]); };
+    file.onchange = function () { if (this.files[0]) check(this.files[0]); this.value = ''; };
+    document.getElementById('dTpl').onclick = function () { E.xlsx('Fire device list template', [['Devices', [['Loop', 'Address', 'Type', 'Location', 'Zone'], [1, 1, 'Smoke detector', 'Office 101', 'Z01'], [1, 2, 'Heat detector', 'Kitchen', 'Z01'], [1, 3, 'Manual call point', 'Exit 1', 'Z01'], [1, 4, 'Isolator', 'Riser', ''], [1, 5, 'Sounder', 'Corridor', 'Z01'], [2, 1, 'Input module', 'AHU-01 trip', 'Z02']]]]); };
+    function check(f) {
+      var out = document.getElementById('dRes'); out.innerHTML = '<p class="note">Reading file...</p>';
+      E.readSheet(f, function (err, rows) {
+        if (err || !rows.length) { out.innerHTML = '<div class="err">Could not read that file. Use the template columns.</div>'; return; }
+        var mx = n(document.getElementById('dMx').value), lim = n(document.getElementById('dIs').value), sp = n(document.getElementById('dSp').value) / 100;
+        var loops = {}, seen = {}, issues = [], boq = {}, bad = 0;
+        rows.forEach(function (r, i) {
+          var lp = String(E.col(r, ['loop', 'line', 'circuit'])).trim(), ad = n(E.col(r, ['address', 'addr', 'add'])), ty = String(E.col(r, ['type', 'devicetype', 'device'])).trim() || 'Unknown';
+          if (!lp && !ad) return;
+          boq[ty] = (boq[ty] || 0) + 1;
+          var L = loops[lp] = loops[lp] || { n: 0, iso: 0, run: 0, maxRun: 0 };
+          var iso = /isol/i.test(ty);
+          if (iso) { L.iso++; L.run = 0; } else { L.n++; L.run++; if (L.run > L.maxRun) L.maxRun = L.run; }
+          var k = lp + '|' + ad;
+          if (seen[k]) { issues.push(['Duplicate address', 'Loop ' + lp + ' address ' + ad + ' (rows ' + seen[k] + ' and ' + (i + 2) + ')']); bad++; } else seen[k] = i + 2;
+          if (!ad || ad < 1 || ad > mx) { issues.push(['Address out of range', 'Loop ' + lp + ' row ' + (i + 2) + ': address "' + E.col(r, ['address', 'addr']) + '"']); bad++; }
+        });
+        var lr = Object.keys(loops).sort(function (a, b) { return n(a) - n(b); }).map(function (k) {
+          var L = loops[k], used = L.n / mx, st = L.n > mx ? 'bad' : used > 1 - sp ? 'warn' : 'ok';
+          if (L.n > mx) issues.push(['Loop over limit', 'Loop ' + k + ': ' + L.n + ' devices, limit ' + mx]);
+          if (!L.iso && L.n > lim) issues.push(['No isolators', 'Loop ' + k + ' has ' + L.n + ' devices and no isolators in the list']);
+          else if (L.maxRun > lim) issues.push(['Too many devices between isolators', 'Loop ' + k + ': ' + L.maxRun + ' in one section (limit ' + lim + '), in list order']);
+          return [k, L.n, L.iso, L.maxRun, Math.round(used * 100) + ' %', st];
+        });
+        var tot = rows.length;
+        out.innerHTML = '<div class="kpis"><div class="kpi"><div class="l">Devices</div><div class="v">' + tot + '</div></div><div class="kpi"><div class="l">Loops</div><div class="v">' + lr.length + '</div></div><div class="kpi ' + (issues.length ? 'bad' : 'ok') + '"><div class="l">Issues</div><div class="v">' + issues.length + '</div></div></div>' +
+          '<h3 style="font-size:14px">Issues</h3>' + (issues.length ? '<div class="tbl" style="max-height:260px"><table><tr><th>Issue</th><th>Where</th></tr>' + issues.map(function (x) { return '<tr><td><span class="pill bad">' + esc(x[0]) + '</span></td><td>' + esc(x[1]) + '</td></tr>'; }).join('') + '</table></div>' : '<p style="color:var(--ok)"><i class="ti ti-check"></i> No issues found.</p>') +
+          '<h3 style="font-size:14px">Loops</h3><div class="tbl" style="max-height:260px"><table><tr><th>Loop</th><th>Devices</th><th>Isolators</th><th>Biggest section</th><th>Used</th></tr>' + lr.map(function (x) { return '<tr><td>' + esc(x[0]) + '</td><td>' + x[1] + '</td><td>' + x[2] + '</td><td>' + x[3] + '</td><td><span class="pill ' + x[5] + '">' + x[4] + '</span></td></tr>'; }).join('') + '</table></div>' +
+          '<h3 style="font-size:14px">BOQ by device type</h3><div class="tbl" style="max-height:260px"><table><tr><th>Type</th><th>Qty</th></tr>' + Object.keys(boq).sort().map(function (k) { return '<tr><td>' + esc(k) + '</td><td>' + boq[k] + '</td></tr>'; }).join('') + '</table></div>' +
+          '<div class="row" style="margin-top:8px"><button class="ghost" id="dXl"><i class="ti ti-file-spreadsheet"></i> Excel report</button></div>';
+        document.getElementById('dXl').onclick = function () { E.xlsx('Fire device list check', [['Issues', [['Issue', 'Where']].concat(issues)], ['Loops', [['Loop', 'Devices', 'Isolators', 'Biggest section', 'Used']].concat(lr.map(function (x) { return x.slice(0, 5); }))], ['BOQ', [['Type', 'Qty']].concat(Object.keys(boq).sort().map(function (k) { return [k, boq[k]]; }))]]); };
+      });
+    }
+  }
+
+  /* ================= Commissioning ================= */
+  var COM = {
+    refLabel: 'Panel / loop ref', devWord: 'device', tagLabel: 'Loop / address', importCols: 'Loop/Address or Tag, Type, Location',
+    sysTitle: 'Panel and system tests', devTitle: 'Device tests',
+    sys: function (std) {
+      var a = ['Mains fail: fault shows and system runs on battery', 'Battery disconnect: fault shows', 'Battery voltage (V)', 'Charger output voltage (V)', 'Earth fault: fault shows',
+        'Loop open circuit: fault shows, devices still report', 'Loop short circuit: isolators work, rest of loop still reports', 'Sounder circuit open / short: fault shows',
+        'Silence, reset and lamp test work', 'Panel date, time and event log correct', 'Zone / device text matches the drawings',
+        'Cause and effect: AHU shutdown', 'Cause and effect: lift recall', 'Cause and effect: door release / access control', 'Cause and effect: smoke dampers / pressurization fans',
+        'Fire signal to BMS / graphics', 'Signal to monitoring / Civil Defense', 'Sound level in each area (dBA)', 'Visual alarm (strobe) coverage'];
+      return std == 'nfpa' ? a.concat(['Battery standby test or calculation checked (24 h + 5 min)', 'NFPA 72 record of completion filled']) : a.concat(['Battery standby test or calculation checked (24 h + 30 min)', 'Zone plan at the panel', 'BS 5839-1 commissioning certificate filled']);
+    },
+    types: ['Smoke detector', 'Heat detector', 'Multi-sensor detector', 'Manual call point', 'Sounder', 'Sounder / strobe', 'Strobe (visual)', 'Beam detector', 'Aspirating (ASD)', 'Duct detector', 'Input module', 'Output / relay module', 'Flow switch', 'Tamper switch', 'Isolator'],
+    devTests: ['Operates', 'Correct address and text', 'Outputs / C&E']
+  };
+
+  /* ================= Training cards ================= */
+  var CARDS = [
+    { s: 'n', q: 'NFPA 72 secondary power for a general alarm system', a: '24 h standby + 5 min alarm', w: ['24 h standby + 30 min alarm', '12 h standby + 5 min alarm', '72 h standby + 15 min alarm'], n: 'Voice evacuation systems need 15 min in alarm after the 24 h standby.' },
+    { s: 'n', q: 'NFPA 72 alarm time for an emergency voice / alarm system (EVAC)', a: '15 minutes', w: ['5 minutes', '30 minutes', '60 minutes'] },
+    { s: 'b', q: 'BS 5839-1 standby time for a normal installation', a: '24 h standby + 30 min alarm', w: ['24 h standby + 5 min alarm', '12 h standby + 30 min alarm', '48 h standby + 15 min alarm'], n: '72 h where a fault may not be noticed and repaired quickly (for example an unoccupied building).' },
+    { s: 'b', q: 'BS 5839-1 battery formula ageing factor', a: '1.25', w: ['1.10', '1.50', '2.00'], n: 'C = 1.25 × (T1 × I1 + D × T2 × I2), with D = 1.75.' },
+    { s: '*', q: 'End-of-discharge voltage used in 24 V voltage drop calculations', a: '20.4 V', w: ['24.0 V', '18.0 V', '27.6 V'], n: '85 % of 24 V: the worst-case supply at the end of battery standby.' },
+    { s: 'n', q: 'NFPA 72 nominal smoke detector spacing on a smooth ceiling', a: '9.1 m (30 ft)', w: ['7.5 m (25 ft)', '10.6 m (35 ft)', '15.2 m (50 ft)'], n: 'Every point on the ceiling must be within 0.7 × spacing (6.4 m) of a detector.' },
+    { s: 'b', q: 'BS 5839-1 maximum horizontal distance to a point smoke detector', a: '7.5 m', w: ['5.3 m', '9.1 m', '10.6 m'], n: 'Gives a 10.6 m square grid.' },
+    { s: 'b', q: 'BS 5839-1 maximum horizontal distance to a point heat detector', a: '5.3 m', w: ['7.5 m', '4.5 m', '6.4 m'], n: 'Gives a 7.5 m square grid.' },
+    { s: 'b', q: 'BS 5839-1 max ceiling height for point smoke detectors', a: '10.5 m', w: ['7.5 m', '9.0 m', '15 m'], n: 'Point heat detectors: 9 m (Class A1). Use beam or aspirating detection above that.' },
+    { s: 'n', q: 'NFPA 72 heat detector spacing at a 6.1 m (20 ft) ceiling', a: '64 % of listed spacing', w: ['100 % of listed spacing', '84 % of listed spacing', '34 % of listed spacing'], n: 'The reduction table runs from 100 % at 3 m (10 ft) to 34 % at 9.1 m (30 ft).' },
+    { s: 'n', q: 'NFPA 72 minimum distance of a ceiling detector from a side wall', a: '100 mm (4 in)', w: ['500 mm', '300 mm', '25 mm'] },
+    { s: 'b', q: 'BS 5839-1 minimum distance of a detector from walls and partitions', a: '500 mm', w: ['100 mm', '300 mm', '1 m'] },
+    { s: 'n', q: 'NFPA 72: distance of smoke detectors from a supply air diffuser', a: 'At least 0.9 m (3 ft)', w: ['At least 0.3 m (1 ft)', 'At least 1.5 m (5 ft)', 'No limit'] },
+    { s: 'b', q: 'BS 5839-1: distance of detectors from air inlets / supply grilles', a: 'At least 1 m', w: ['At least 0.5 m', 'At least 2 m', 'No limit'] },
+    { s: 'b', q: 'BS 5839-1 smoke detector depth below a flat ceiling', a: '25 mm to 600 mm', w: ['0 mm to 150 mm', '100 mm to 1 m', '25 mm to 150 mm'], n: 'Heat detectors: 25 mm to 150 mm.' },
+    { s: 'n', q: 'NFPA 72 public mode sounder level', a: '15 dB above average ambient', w: ['5 dB above average ambient', '65 dBA fixed', '25 dB above average ambient'], n: 'Maximum 110 dBA at the minimum hearing distance.' },
+    { s: 'b', q: 'BS 5839-1 minimum sounder level in general areas', a: '65 dBA (or 5 dB above noise)', w: ['55 dBA', '75 dBA', '85 dBA'], n: 'Sleeping areas: 75 dBA at the bed head.' },
+    { s: 'n', q: 'NFPA 72 sounder level in sleeping areas', a: '75 dBA at the pillow (or 15 dB above ambient)', w: ['65 dBA at the pillow', '85 dBA at the pillow', '60 dBA at the door'] },
+    { s: '*', q: 'Flash rate for visual alarms (strobes / VADs)', a: '0.5 to 2 Hz', w: ['3 to 5 Hz', '0.1 to 0.5 Hz', '5 to 10 Hz'], n: 'Faster flashing can trigger photosensitive seizures.' },
+    { s: 'n', q: 'NFPA 72 manual pull station mounting height', a: '1.07 to 1.22 m (42 to 48 in)', w: ['1.4 m ± 200 mm', '0.9 to 1.0 m', '1.5 to 1.8 m'] },
+    { s: 'b', q: 'BS 5839-1 manual call point mounting height', a: '1.4 m ± 200 mm', w: ['1.07 to 1.22 m', '1.0 m ± 100 mm', '1.8 m'] },
+    { s: 'n', q: 'NFPA 72 max travel distance to a manual pull station', a: '61 m (200 ft)', w: ['45 m', '30 m', '100 m'], n: 'And within 1.5 m (5 ft) of each exit door.' },
+    { s: 'b', q: 'BS 5839-1 max travel distance to a manual call point', a: '45 m', w: ['61 m', '30 m', '25 m'], n: '25 m where users have limited mobility or there is a high fire risk.' },
+    { s: 'b', q: 'BS 5839-1 maximum floor area of one detection zone', a: '2,000 m²', w: ['1,000 m²', '5,000 m²', '10,000 m²'], n: 'Search distance in a zone no more than 60 m. One zone should not cover more than one floor (unless the building is under 300 m²).' },
+    { s: 'n', q: 'NFPA 72: max addressable devices lost by one fault on a loop', a: '50 devices', w: ['32 devices', '100 devices', '20 devices'], n: 'Use short-circuit isolators to meet this.' },
+    { s: 'b', q: 'Common EN 54 practice: max devices between short-circuit isolators', a: '32 devices', w: ['50 devices', '64 devices', '20 devices'] },
+    { s: 'n', q: 'NFPA 90A: AHUs above this airflow need duct smoke detectors', a: '944 L/s (2,000 cfm)', w: ['472 L/s (1,000 cfm)', '2,360 L/s (5,000 cfm)', '7,080 L/s (15,000 cfm)'], n: 'The detector stops the AHU: a key fire alarm to BMS interface.' },
+    { s: 'n', q: 'Which code does SBC 801 (Saudi Fire Code) use for fire alarm design and testing?', a: 'NFPA 72', w: ['BS 5839-1', 'EN 54-14', 'NFPA 101 only'] },
+    { s: '*', q: 'Minimum voltage for most UL-listed 24 V notification appliances', a: '16 V', w: ['20.4 V', '12 V', '18 V'], n: 'Check the actual data sheet: some EN 54-3 sounders work down to 18 V.' },
+    { s: '*', q: 'Copper resistance of 1.5 mm² cable (per conductor)', a: 'About 12.1 Ω/km', w: ['About 7.4 Ω/km', 'About 18.1 Ω/km', 'About 4.6 Ω/km'], n: 'Loop resistance is twice this (out and back).' },
+    { s: 'n', q: 'NFPA 72 interval for functional testing of smoke detectors', a: 'Every year', w: ['Every month', 'Every 5 years', 'Every 10 years'], n: 'Sensitivity testing: within 1 year of install, then every 2 years.' },
+    { s: 'b', q: 'BS 5839-1 routine user test of a manual call point', a: 'Every week (a different call point each time)', w: ['Every month', 'Every 6 months', 'Every year'], n: 'Servicing by a competent person at least every 6 months.' }
+  ];
+
+  ELV.init({ key: 'fire', name: 'Fire alarm', std: { nfpa: 'NFPA 72 / SBC 801', bs: 'BS 5839-1 / EN 54' }, calc: calc, design: design, com: COM, cards: CARDS });
+})();
+</script>
+<script>window.MZ_TOOL="Fire alarm";</script><!-- Mohamed Zakaria tools: shared login screen (email code) and activity logger.
+     Set window.MZ_TOOL = 'Tool name' before including this. Events go to the hub's log (Google Sheet). -->
+<style>
+#mzlg{position:fixed;inset:0;z-index:99999;background:rgba(8,20,38,.92);display:flex;align-items:center;justify-content:center;padding:16px;font-family:'DM Sans',system-ui,sans-serif}
+#mzlg .bx{background:#fff;color:#14202f;border-radius:16px;max-width:380px;width:100%;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+#mzlg h2{margin:0 0 4px;font-size:20px}
+#mzlg p{margin:0 0 16px;color:#5d6b7d;font-size:13px;line-height:1.5}
+#mzlg label{display:block;font-size:12px;color:#5d6b7d;margin:10px 0 4px}
+#mzlg input{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid #d6dde8;border-radius:9px}
+#mzlg button{width:100%;margin-top:16px;font:inherit;font-weight:600;font-size:15px;padding:12px;border:none;border-radius:10px;background:#0b1f3a;color:#fff;cursor:pointer}
+#mzlg .er{color:#b42323;font-size:13px;min-height:18px;margin-top:8px}
+#mzlg .nt{font-size:11px;color:#7b8798;margin-top:12px;line-height:1.4}
+#mzme{position:fixed;right:10px;bottom:10px;z-index:9999;background:#0b1f3a;color:#fff;font:12px 'DM Sans',system-ui,sans-serif;padding:6px 10px;border-radius:20px;display:none;align-items:center;gap:8px;opacity:.9}
+#mzme a{color:#f2a516;cursor:pointer;text-decoration:none}
+</style>
+<div id="mzlg" style="display:none"><form class="bx" id="mzlf" autocomplete="on">
+  <h2>Welcome</h2>
+  <div id="mzs1">
+  <p>Mohamed Zakaria tools are for the project team. Tell us who you are and we'll email you a 6-digit code.</p>
+  <label for="mzn">Full name *</label><input id="mzn" name="name" autocomplete="name" required maxlength="80">
+  <label for="mzc">Company *</label><input id="mzc" name="organization" autocomplete="organization" required maxlength="80">
+  <label for="mze">Work email *</label><input id="mze" name="email" type="email" autocomplete="email" required maxlength="120">
+  </div>
+  <div id="mzs2" style="display:none">
+  <p>We sent a code to <b id="mzto"></b>. It expires in 10 minutes. Check your spam folder if you don't see it.</p>
+  <label for="mzk">6-digit code *</label><input id="mzk" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}">
+  <div style="font-size:12px;margin-top:8px"><a id="mzre" style="color:#1f5fae;cursor:pointer">Send a new code</a> · <a id="mzbk" style="color:#1f5fae;cursor:pointer">Change email</a></div>
+  </div>
+  <div class="er" id="mzer"></div>
+  <button type="submit" id="mzgo">Email me a code</button>
+  <div class="nt">Your name, company and what you do in the tools (pages opened, file names, buttons used) are logged for access control. File contents are never sent.</div>
+</form></div>
+<div id="mzme"><span id="mzwho"></span><a id="mzout">Log out</a></div>
+<script>
+(function(){
+  var LOG_URL = 'https://script.google.com/macros/s/AKfycby-eXTtRmtSANs6RhXNKge28mqydNLKMsjGfY71a9M1Enlt8Ok8imIAqnb-yZguAWbytw/exec';
+  var KEY = 'mz_user_v2', TOOL = window.MZ_TOOL || document.title || 'Tool', DAYS = 14;
+  var sid = Math.random().toString(36).slice(2, 10), t0 = Date.now(), act = Date.now(), user = null, last = {}, pend = null, busy = false;
+  function $(id){ return document.getElementById(id); }
+  function load(){ try { var u = JSON.parse(localStorage.getItem(KEY)); if (u && u.email && u.tok && Date.now() - u.ts < DAYS * 864e5) return u; } catch (e) {} return null; }
+  function save(u){ try { localStorage.setItem(KEY, JSON.stringify(u)); localStorage.removeItem('mz_user_v1'); } catch (e) {} }
+  function enc(u){ try { return btoa(unescape(encodeURIComponent(JSON.stringify({ n: u.name, c: u.company, e: u.email, t: u.tok })))); } catch (e) { return ''; } }
+  function dec(s){ try { var o = JSON.parse(decodeURIComponent(escape(atob(s)))); if (o.e && o.t) return { name: o.n, company: o.c, email: o.e, tok: o.t, ts: Date.now() }; } catch (e) {} return null; }
+  /* Calls the hub (JSONP), used for the email code */
+  function call(q, cb){
+    var name = 'mzcb' + Math.random().toString(36).slice(2, 9), sc = document.createElement('script'), done = false;
+    var tm = setTimeout(function(){ if (!done) { done = true; cb({ ok: false, msg: 'No answer from the server. Check your connection and try again.' }); } }, 25000);
+    window[name] = function(r){ if (done) return; done = true; clearTimeout(tm); try { delete window[name]; } catch (e) {} sc.remove(); cb(r || {}); };
+    sc.onerror = function(){ window[name]({ ok: false, msg: 'Could not reach the server. Try again.' }); };
+    sc.src = LOG_URL + '?' + q + '&cb=' + name + '&_=' + Date.now(); document.head.appendChild(sc);
+  }
+  function mins(){ return Math.max(0, Math.round((Math.min(Date.now(), act + 60000) - t0) / 60000)); }
+  function send(action, detail, beacon){
+    if (!user) return;
+    var ev = { tool: TOOL, action: action, detail: String(detail || '').slice(0, 500), name: user.name, company: user.company, email: user.email, tok: user.tok, sid: sid, ua: navigator.userAgent.slice(0, 160) };
+    var body = JSON.stringify(ev);
+    try {
+      if (beacon && navigator.sendBeacon) { navigator.sendBeacon(LOG_URL, new Blob([body], { type: 'text/plain' })); return; }
+      fetch(LOG_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: body, keepalive: true });
+    } catch (e) {}
+  }
+  window.mzLog = function(action, detail){ var k = action + '|' + detail, n = Date.now(); if (last[k] && n - last[k] < 2500) return; last[k] = n; send(action, detail); };
+  ['click', 'keydown', 'scroll', 'touchstart', 'change'].forEach(function(ev){ document.addEventListener(ev, function(){ act = Date.now(); }, { passive: true, capture: true }); });
+  function start(how){
+    $('mzlg').style.display = 'none';
+    $('mzwho').textContent = user.name + ' · ' + user.company;
+    $('mzme').style.display = 'flex';
+    if (how) send('login', how);
+    send('open', TOOL);
+    document.querySelectorAll('a[href*="script.google.com/macros/s/"]').forEach(function(a){
+      a.addEventListener('click', function(){ try { var u = new URL(a.href); u.searchParams.set('u', enc(user)); a.href = u.toString(); } catch (e) {} });
+    });
+  }
+  function step(n){ $('mzs1').style.display = n == 1 ? '' : 'none'; $('mzs2').style.display = n == 2 ? '' : 'none'; $('mzgo').textContent = n == 1 ? 'Email me a code' : 'Verify and continue'; $('mzer').textContent = ''; setTimeout(function(){ (n == 1 ? $('mzn') : $('mzk')).focus(); }, 50); }
+  function sendCode(){
+    if (busy) return; busy = true; $('mzer').textContent = 'Sending the code...';
+    call('otp=send&email=' + encodeURIComponent(pend.email) + '&name=' + encodeURIComponent(pend.name), function(r){
+      busy = false;
+      if (r.ok) { $('mzto').textContent = pend.email; step(2); } else $('mzer').textContent = r.msg || 'Could not send the code.';
+    });
+  }
+  $('mzlf').addEventListener('submit', function(e){
+    e.preventDefault(); if (busy) return;
+    if ($('mzs2').style.display == 'none') {
+      var n = $('mzn').value.trim(), c = $('mzc').value.trim(), m = $('mze').value.trim().toLowerCase();
+      if (!n || !c || !m) { $('mzer').textContent = 'Fill in your name, company and email.'; return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)) { $('mzer').textContent = 'Check your email address.'; $('mze').focus(); return; }
+      pend = { name: n, company: c, email: m }; sendCode(); return;
+    }
+    var k = $('mzk').value.replace(/\D/g, '');
+    if (k.length != 6) { $('mzer').textContent = 'Enter the 6 digits from the email.'; return; }
+    busy = true; $('mzer').textContent = 'Checking...';
+    call('otp=check&email=' + encodeURIComponent(pend.email) + '&code=' + k, function(r){
+      busy = false;
+      if (!r.ok) { $('mzer').textContent = r.msg || 'Wrong code.'; return; }
+      user = { name: pend.name, company: pend.company, email: pend.email, tok: r.tok, ts: Date.now() }; save(user); start('email code');
+    });
+  });
+  $('mzre').addEventListener('click', function(){ if (pend) sendCode(); });
+  $('mzbk').addEventListener('click', function(){ step(1); });
+  $('mzout').addEventListener('click', function(){ send('logout', mins() + ' min'); try { localStorage.removeItem(KEY); } catch (e) {} user = null; $('mzme').style.display = 'none'; ask(); });
+  function ask(){ $('mzlg').style.display = 'flex'; try { var o = JSON.parse(localStorage.getItem('mz_user_v1') || '{}'); if (o.name && !$('mzn').value) { $('mzn').value = o.name; $('mzc').value = o.company || ''; $('mze').value = o.email || ''; } } catch (e) {} step(1); }
+  user = load();
+  function viaUrl(cb){ try { google.script.url.getLocation(function(l){ cb(l && l.parameter && l.parameter.u); }); } catch (e) { cb(null); } }
+  if (user) start(''); else viaUrl(function(u){ var p = u && dec(u); if (p) { user = p; save(user); start('link from hub'); } else ask(); });
+  /* Generic activity: files chosen and buttons used (inside [data-mz-ignore] is skipped) */
+  document.addEventListener('change', function(e){
+    var t = e.target; if (!t || t.type !== 'file' || !t.files || !t.files.length) return;
+    window.mzLog('file', t.files.length + ' file(s): ' + [].map.call(t.files, function(f){ return f.name; }).join(', '));
+  }, true);
+  document.addEventListener('drop', function(e){
+    var f = e.dataTransfer && e.dataTransfer.files; if (!f || !f.length) return;
+    window.mzLog('file', f.length + ' file(s) dropped: ' + [].map.call(f, function(x){ return x.name; }).join(', '));
+  }, true);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('button, a.btn, a.go, [role=button]');
+    if (!b || b.closest('#mzlg, #mzme, [data-mz-ignore]')) return;
+    var txt = (b.innerText || b.getAttribute('aria-label') || b.value || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+    var card = b.closest('.card, article, .panel'), ttl = card && card.querySelector('b, h2, h3');
+    if (txt) window.mzLog('click', txt + (ttl ? ' → ' + ttl.innerText.replace(/\s+/g, ' ').trim().slice(0, 60) : ''));
+  }, true);
+  window.addEventListener('pagehide', function(){ if (user) send('close', mins() + ' min active', true); });
+})();
+</script>
+
+</body></html>
